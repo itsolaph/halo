@@ -135,6 +135,17 @@ def _register_builtins():
     register_environment("code_contests", lambda c: CodeContestsEnvironment(**c))
     register_environment("codeforces", lambda c: CodeContestsEnvironment(**{"output_comparison": "tokens", **c}))
     register_environment("exam_qa", lambda c: ExamQAEnvironment(**c))
+    _register_invariant_gym()
+
+
+def _register_invariant_gym():
+    """InvariantGym (Foundry invariant suites graded by mutant kills) when its package is installed; the Ray actors
+    import this module, so the registration has to live here and not in the entry script."""
+    try:
+        from invariantgym.halo_env import InvariantGymEnvironment
+    except ImportError:
+        return
+    register_environment("invariant_gym", lambda c: InvariantGymEnvironment(**c))
 
 
 _register_builtins()
