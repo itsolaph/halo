@@ -13,5 +13,10 @@ cfg = yaml.safe_load(open(src))
 cfg["dataset"] = f"{data}/hf"
 yaml.safe_dump(cfg, open(f"{data}/sft.yaml", "w"))
 EOF
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python3 scripts/training/sft.py "$DATA/sft.yaml" \
-  --chat_template=$IG/configs/gemma4-nothink-sft.jinja --report_to=none "$@"
+# The adapter was trained with the Halo that ships in the image (halo:hopper-1.3.0, /workspace/halo). That library is
+# what `import halo` finds, so its own sft.py is used with it; this fork's newer sft.py calls APIs the image lacks.
+SFT=scripts/training/sft.py
+[ -f /workspace/halo/scripts/training/sft.py ] && SFT=/workspace/halo/scripts/training/sft.py
+echo "sft script: $SFT; halo library: $(python3 -c 'import halo, os; print(os.path.dirname(halo.__file__))')"
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python3 "$SFT" "$DATA/sft.yaml" \
+  --chat_template="$PWD/$IG/configs/gemma4-nothink-sft.jinja" --report_to=none "$@"
