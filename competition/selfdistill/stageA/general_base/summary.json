@@ -1,0 +1,23 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "label": "base",
+  "decoding": "greedy, thinking off",
+  "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.8927911275415896,
+    "prompt_loose": 0.9094269870609981
+  },
+  "gsm8k": {
+    "n": 500,
+    "acc": 0.968
+  },
+  "mmlu": {
+    "n": 500,
+    "acc": 0.846
+  },
+  "bfcl": {
+    "n": 400,
+    "acc": 0.96
+  },
+  "secs": 216
+}

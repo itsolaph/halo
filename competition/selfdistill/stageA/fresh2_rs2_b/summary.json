@@ -1,0 +1,23 @@
+{
+  "model": "rs2",
+  "label": "rs2",
+  "seed": 0,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 95,
+      "kill_rate": 0.4666666666666667,
+      "valid_suite": 0.5263157894736842,
+      "compile": 0.7684210526315789,
+      "first_turn_valid": 0.042105263157894736,
+      "kill_rate_if_valid": 0.8866666666666667,
+      "mean_turns": 2.6736842105263157
+    }
+  },
+  "secs": 1971
+}

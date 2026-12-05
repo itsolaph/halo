@@ -1,0 +1,88 @@
+{
+ "retrain_fresh380": {
+  "base": {
+   "kill": 34.95,
+   "pass": 40.5,
+   "delta": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0
+  },
+  "ck12": {
+   "kill": 44.8,
+   "pass": 50.8,
+   "delta": 9.86,
+   "ci_lo": 4.01,
+   "ci_hi": 15.44
+  },
+  "rs42": {
+   "kill": 42.12,
+   "pass": 47.4,
+   "delta": 7.17,
+   "ci_lo": 1.29,
+   "ci_hi": 13.14
+  },
+  "rs1": {
+   "kill": 46.1,
+   "pass": 51.6,
+   "delta": 11.15,
+   "ci_lo": 5.44,
+   "ci_hi": 16.85
+  },
+  "rs2": {
+   "kill": 47.6,
+   "pass": 53.4,
+   "delta": 12.65,
+   "ci_lo": 6.9,
+   "ci_hi": 18.4
+  }
+ },
+ "general": {
+  "base": {
+   "model": "google/gemma-4-26B-A4B-it",
+   "label": "base",
+   "decoding": "greedy, thinking off",
+   "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.8927911275415896,
+    "prompt_loose": 0.9094269870609981
+   },
+   "gsm8k": {
+    "n": 500,
+    "acc": 0.968
+   },
+   "mmlu": {
+    "n": 500,
+    "acc": 0.846
+   },
+   "bfcl": {
+    "n": 400,
+    "acc": 0.96
+   },
+   "secs": 216
+  },
+  "ck12": {
+   "model": "ck12",
+   "label": "ck12",
+   "decoding": "greedy, thinking off",
+   "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.88909426987061,
+    "prompt_loose": 0.9075785582255084
+   },
+   "gsm8k": {
+    "n": 500,
+    "acc": 0.964
+   },
+   "mmlu": {
+    "n": 500,
+    "acc": 0.832
+   },
+   "bfcl": {
+    "n": 400,
+    "acc": 0.96
+   },
+   "secs": 211
+  }
+ },
+ "mmlu_sign_p": 0.0654296875
+}

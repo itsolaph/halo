@@ -24,11 +24,13 @@ ap.add_argument("--dry-run", action="store_true")
 ap.add_argument("--timeout", default="40m")
 ap.add_argument("--run", default="sft-selfdistill", help="checkpoint folder name in the bucket")
 ap.add_argument("--data", default="data/selfdistill", help="dataset folder under invariantgym/ (stats.json + hf/)")
+ap.add_argument("--seed", type=int, default=-1, help="training seed (-1 = config default, transformers 42)")
 ap.add_argument("--epochs", type=float, default=0, help="override num_train_epochs (0 = keep the config's 3)")
 args = ap.parse_args()
 RUN = args.run
-A = "selfdistill" if RUN == "sft-selfdistill" else RUN   # asset folder in the bucket
+A = "selfdistill" if RUN.startswith("sft-selfdistill") and args.data == "data/selfdistill" else RUN   # asset folder in the bucket
 EPOCHS = f'cfg["num_train_epochs"] = {args.epochs}' if args.epochs else "pass"
+SEED = f'cfg["seed"] = {args.seed}; cfg["data_seed"] = {args.seed}' if args.seed >= 0 else "pass"
 
 api = HfApi(token=os.environ["HF_TOKEN"])
 add = [(str(IGYM / "configs" / CFG), f"assets/{A}/{CFG}"),
@@ -52,6 +54,7 @@ cfg["chat_template"] = "/tmp/sd/{TPL}"
 cfg["output_dir"] = "/outputs/checkpoints/{RUN}"
 cfg["report_to"] = []
 {EPOCHS}
+{SEED}
 yaml.safe_dump(cfg, open("/tmp/cfg.yaml", "w"))
 '
 mkdir -p /outputs/logs/{RUN}

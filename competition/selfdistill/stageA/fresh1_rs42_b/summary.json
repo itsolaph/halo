@@ -1,0 +1,23 @@
+{
+  "model": "rs42",
+  "label": "rs42",
+  "seed": 1,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 97,
+      "kill_rate": 0.447594501718213,
+      "valid_suite": 0.4948453608247423,
+      "compile": 0.7628865979381443,
+      "first_turn_valid": 0.09278350515463918,
+      "kill_rate_if_valid": 0.9045138888888888,
+      "mean_turns": 2.6082474226804124
+    }
+  },
+  "secs": 1931
+}

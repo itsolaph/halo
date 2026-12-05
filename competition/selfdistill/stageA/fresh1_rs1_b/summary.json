@@ -1,0 +1,23 @@
+{
+  "model": "rs1",
+  "label": "rs1",
+  "seed": 1,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 97,
+      "kill_rate": 0.4536082474226804,
+      "valid_suite": 0.5051546391752577,
+      "compile": 0.8247422680412371,
+      "first_turn_valid": 0.07216494845360824,
+      "kill_rate_if_valid": 0.8979591836734694,
+      "mean_turns": 2.6288659793814433
+    }
+  },
+  "secs": 1926
+}

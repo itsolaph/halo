@@ -1,0 +1,19 @@
+model        kill   pass   vs base
+base          34.9   40.5  
+adapter       44.8   50.8   +9.9 (CI  +4.1 .. +15.6) p=0.0008
+retrain_s42   42.1   47.4   +7.2 (CI  +1.3 .. +13.1) p=0.0173
+retrain_s1    46.1   51.6  +11.2 (CI  +5.3 .. +17.0) p=0.0003
+retrain_s2    47.6   53.4  +12.7 (CI  +7.0 .. +18.5) p=0.0000
+mean of the three retrains: +10.33 pp
+  escrow_fsm    adapter=+14.0  retrain_s42= +1.7  retrain_s1= +8.8  retrain_s2=+14.0
+  fixed_point   adapter=+16.4  retrain_s42=+24.2  retrain_s1=+18.8  retrain_s2=+22.4
+  interval_map  adapter= +6.9  retrain_s42= +4.2  retrain_s1=+12.2  retrain_s2=+12.0
+  tally_vote    adapter= +3.5  retrain_s42= +2.0  retrain_s1= +6.3  retrain_s2= +4.2
+
+general check (greedy, thinking off)
+  ifeval  n=541  base  89.3  adapter  88.9  right only for adapter  8, only for base 10, sign test p=0.815
+  gsm8k   n=500  base  96.8  adapter  96.4  right only for adapter  0, only for base  2, sign test p=0.500
+  mmlu    n=500  base  84.6  adapter  83.2  right only for adapter  2, only for base  9, sign test p=0.065
+  bfcl    n=400  base  96.0  adapter  96.0  right only for adapter  1, only for base  1, sign test p=1.000
+
+grader audit: {"suites": 60, "regrade_identical": 58, "differ": ["gen_tally_vote_9041_912b8e", "gen_tally_vote_9081_4be75e"], "null_mutant_copies": 180, "null_mutant_kills": 0, "hollow_suites": 4, "hollow_kills": 0}

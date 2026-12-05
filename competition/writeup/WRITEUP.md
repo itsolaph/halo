@@ -18,7 +18,9 @@ On 380 contracts from four contract families the model never trained on, generat
 | episodes ending with a suite that passes | 40.5% | 50.8% |
 | episodes ending with a file that compiles | 73.4% | 80.5% |
 
-The difference in kill rate is +9.9 points (95% CI +4.1 to +15.7, paired by contract, p = 0.0008). GSM8K and MMLU spot checks did not move.
+The difference in kill rate is +9.9 points (95% CI +4.1 to +15.7, paired by contract, p = 0.0008).
+
+After that result was in, I checked whether it survives a retrain. Training the same recipe from scratch three more times gave +7.2, +11.2 and +12.7 on the same 380 contracts, every interval above zero. On a general check of 1,941 items (IFEval, GSM8K, MMLU and BFCL function calls) the adapter stays within 1.4 points of the base model on each benchmark.
 
 Three other things I tried did not work, and they are in here too: distilling from a stronger teacher model, GRPO on its own, and a second round of self-distillation with three times the data.
 
@@ -131,9 +133,34 @@ By family:
 
 Two families carry the result. On the other two the direction is positive and the interval includes zero.
 
+### Does the recipe hold up if you train it again
+
+The fresh-contract test says this one adapter is better. It does not say the recipe is. The SFT run is twelve optimizer steps, and a different shuffle of 262 rows could plausibly land somewhere else. So I retrained it from scratch three times with the same data, config and code, changing only the seed, and scored each checkpoint at step 12 on the same 380 fresh contracts, with the same decoding seeds and the same eval code as the numbers above. These runs were not part of the pre-registration and they do not replace anything. The submitted adapter stays the one chosen before any fresh contract existed.
+
+| model | kill rate | difference vs base | 95% CI | p |
+|---|---|---|---|---|
+| base | 34.9% | | | |
+| submitted adapter | 44.8% | +9.9 | +4.1 to +15.7 | 0.0008 |
+| retrain, seed 42 | 42.1% | +7.2 | +1.3 to +13.1 | 0.017 |
+| retrain, seed 1 | 46.1% | +11.2 | +5.3 to +17.0 | 0.0003 |
+| retrain, seed 2 | 47.6% | +12.7 | +7.0 to +18.5 | < 0.0001 |
+
+All three retrains beat the base model with intervals clear of zero, and their mean gain is +10.3, so the submitted adapter sits in the middle of the spread and was not a lucky draw. Seed 42 is the seed the original run used, and it still came out 2.7 points lower than the original. The difference comes from nondeterministic GPU kernels in training, and it tells you how far apart two runs of the same command can land. The per-family pattern repeats too: fixed-point math gains the most in every run (+16 to +24) and vote tally the least (+2 to +6).
+
 ### Did it break anything else
 
-On 100 GSM8K and 100 MMLU items, base and adapter both score 0.95 and 0.84. That is a small check, enough to rule out a collapse and not much more.
+The judges' general check covers instruction following, knowledge, math and tool use, so I ran one benchmark for each on base and adapter, served the same way as the task eval (greedy, thinking off):
+
+| benchmark | items | base | adapter | right only for base / only for adapter |
+|---|---|---|---|---|
+| IFEval, prompt-level strict | 541 | 89.3% | 88.9% | 10 / 8 |
+| GSM8K | 500 | 96.8% | 96.4% | 2 / 0 |
+| MMLU | 500 | 84.6% | 83.2% | 9 / 2 |
+| BFCL v3 simple, function calls | 400 | 96.0% | 96.0% | 1 / 1 |
+
+GSM8K and MMLU items are a fixed random sample of the test splits (seed 7). IFEval is scored with lm-eval's checker. BFCL is a JSON-prompt version of its AST check, not the official harness: the model gets the function schema and has to answer with one call, which counts if the name matches and every argument is one of BFCL's accepted values.
+
+The adapter is slightly lower on three of the four. The largest gap is MMLU, 1.4 points, where 9 items flipped against the adapter and 2 in its favour (sign test p = 0.065). I read that as a small real cost on knowledge questions that this sample cannot pin down, not as a collapse. The script is `invariantgym/general_check.py`.
 
 ## What did not work
 
@@ -223,14 +250,23 @@ The mutants a suite is scored on are the ones a reference suite kills, and those
 
 What I did not do: rerun any model. The numbers in this writeup are the pre-registered ones, scored once with the old grader, and the table above is those same answers regraded. A fresh run on the fixed grader would also give the model a repair turn in the few cases where the old grader accepted a wrong test, so it can land a little differently from either row. I also did not recheck the checkpoint-selection evals, which I do not quote as results.
 
+### Checking that a kill is a kill
+
+A mutation score is only worth something if every kill is a test failing because of the injected bug. After the fix I audited that directly (`selfdistill/grader_audit.py`) on 60 passing suites picked at random from the fresh evals, 30 from each model:
+
+- Regraded against the same mutants, 58 of 60 got the same stage and the same kill count. The other two are the two base-model suites from the bug above, which now fail on the original contract.
+- Each suite also ran against three "mutants" that are byte-for-byte copies of the original contract. Across 180 such copies there were 0 kills, so nothing in the harness kills on its own.
+- I read the failure reason of every killing test. Each one is a failed assertion, a broken invariant, or a revert from one of the contract's own `require` checks that the test did not expect (or an expected one that never came). None came from a build error or a timeout, which the grader scores as no kill.
+- Two hollow suites on each of two families, one that asserts a constant and one that only deploys the contract, kill 0 of 24.
+
 ## Limits
 
-- One decoding seed per fresh contract. The interval comes from 380 contracts, not from repeated runs of the same contract. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun will give a slightly different number.
+- One decoding seed per fresh contract. The interval comes from 380 contracts, not from repeated runs of the same contract. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun will give a slightly different number. Training is not bit-reproducible either: the same seed gave +9.9 once and +7.2 the second time.
 - The contracts are generated. They are small, single-file, and come from 14 templates. Two real-bug targets exist in the repo and are too few to say anything; I have not shown that the gain carries to production contracts.
 - Half of episodes still fail. The adapter raises the floor and leaves most of the hard cases where they were.
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.
 - The generator drops 5 to 25% of draws, depending on family, when its own reference suite fails on the contract. Fixed-point math has 80 fresh contracts instead of 100 for that reason.
-- The general-ability check is 200 items.
+- The general check is greedy and one pass per item. The MMLU drop of 1.4 points is not significant on 500 items, and it is not ruled out either.
 
 ## How to reproduce
 
@@ -266,7 +302,18 @@ python3 writeup/layout_check_train.py    # the same check on the training rows
 GRADER=fixed python3 writeup/layout_check.py   # the stored answers on the fixed grader
 python3 writeup/reference_check.py       # the reference suites on the fixed grader
 python tests/test_layout_parity.py       # run from competition/invariantgym; regression test for the fix
+python3 writeup/stability.py             # the three retrains, the general check and the grader audit
+python3 selfdistill/grader_audit.py      # reruns the grader audit (needs forge on PATH)
 ```
+
+The general check against any served model (vLLM on port 8000, adapter loaded as `tuned`):
+
+```bash
+cd competition/invariantgym
+python -m invariantgym.general_check --model tuned --out results/general_tuned
+```
+
+The retrains are the same SFT command with `seed` and `data_seed` set in the config; `hf_launch_selfdistill.py --seed` and `hf_eval_stageA.py` are the HF Jobs launchers I used.
 
 Artifacts:
 
@@ -287,11 +334,14 @@ Artifacts:
 | OpenZeppelin Contracts | 5.4.0 (`c64a1edb`) | nine libraries as training targets | MIT |
 | Qwen3-Coder, Qwen3-30B-A3B-Instruct-2507 | via API | teacher suites for the SFT run that failed; not in the submitted adapter's data | Apache-2.0 |
 | Claude Sonnet 5.5, DeepSeek V4 Pro | via API | reference suites that decide which mutants count as killable; never trained on | n/a |
-| GSM8K, MMLU | 100 items each | general-ability check | MIT |
+| GSM8K, MMLU | 500 test items each | general-ability check | MIT |
+| IFEval (google/IFEval) | 541 prompts | general-ability check | Apache-2.0 |
+| lm-evaluation-harness | IFEval checker | scoring IFEval | MIT |
+| BFCL v3 simple (gorilla-llm) | 400 items | general-ability check, function calls | Apache-2.0 |
 
 ## Platforms used
 
-- **Hugging Face.** Jobs: all training and every evaluation ran on H200 nodes. The SFT run behind the submitted adapter took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The two full GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer) and ran 2 h 52 min and 1 h 10 min before we stopped them, about 16 H200-hours. Short pilots on three H200s (one rollout server) added about 6 more, so GRPO came to roughly 22 H200-hours. Those jobs were cancelled, and the Jobs API records no end time for cancelled jobs, so these runtimes are read from the first and last log lines on each job page. Hub and Buckets: adapters, datasets, checkpoints, rollouts and eval rows.
+- **Hugging Face.** Jobs: all training and every evaluation ran on H200 nodes. The SFT run behind the submitted adapter took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The two full GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer) and ran 2 h 52 min and 1 h 10 min before we stopped them, about 16 H200-hours. Short pilots on three H200s (one rollout server) added about 6 more, so GRPO came to roughly 22 H200-hours. Those jobs were cancelled, and the Jobs API records no end time for cancelled jobs, so these runtimes are read from the first and last log lines on each job page. The three retrains and the checks after the main result took five more jobs and about 70 H200-minutes. Hub and Buckets: adapters, datasets, checkpoints, rollouts and eval rows.
 - **White Circle.** The `hollow_tests` checklist (four policies) scored every GRPO rollout as 30% of the reward. The same scores filtered the self-distillation set: 71 of 527 passing episodes were dropped as hollow.
 - **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration, and the base-model probe that found the thinking-budget problem.
 - **Nebius.** Token Factory: Qwen3-30B-A3B as a second teacher, and a small DeepSeek V4 Pro baseline on the real-bug targets. AI Cloud: two attempts to run GRPO on spot nodes (8x H100, then H200). The first ran out of memory before its first checkpoint and the second was preempted twice, so nothing from Nebius GPUs is in the result.

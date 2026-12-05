@@ -1,0 +1,23 @@
+{
+  "model": "ck12",
+  "label": "ck12",
+  "decoding": "greedy, thinking off",
+  "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.88909426987061,
+    "prompt_loose": 0.9075785582255084
+  },
+  "gsm8k": {
+    "n": 500,
+    "acc": 0.964
+  },
+  "mmlu": {
+    "n": 500,
+    "acc": 0.832
+  },
+  "bfcl": {
+    "n": 400,
+    "acc": 0.96
+  },
+  "secs": 211
+}
