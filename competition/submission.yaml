@@ -128,7 +128,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "White Circle: hollow_tests policy checklist scored every GRPO rollout (30% of reward) and filtered the self-distillation set (71 of 527 passing episodes dropped). OpenRouter: Qwen3-Coder teacher rollouts, Claude Sonnet 5.5 and DeepSeek V4 Pro reference suites that define the killable mutants, base-model reasoning probe. Nebius Token Factory: Qwen3-30B-A3B second teacher and a DeepSeek V4 Pro baseline."          # which partner platforms you used, and for what
-  url: "TODO: writeup Space URL"           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/olaphlol/invariantgym-writeup"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -157,7 +157,7 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["Gambit mutation generator (Certora, Apache-2.0)", "Foundry forge-std (MIT/Apache-2.0)", "OpenZeppelin Contracts 5.4.0 libraries as training targets (MIT)"]       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "TODO: HF Space URL"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/olaphlol/invariantgym-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and

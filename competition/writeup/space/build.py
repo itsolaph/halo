@@ -1,0 +1,98 @@
+"""Render ../WRITEUP.md and ../numbers.json into a static index.html for the Hugging Face Space."""
+import html
+import json
+import re
+from pathlib import Path
+
+import markdown
+
+HERE = Path(__file__).resolve().parent
+md_text = (HERE.parent / "WRITEUP.md").read_text()
+nums = json.loads((HERE.parent / "numbers.json").read_text())
+
+# Title and the lines before "## Summary" become the hero; the rest is the article.
+lines = md_text.splitlines()
+title = lines[0].lstrip("# ").strip()
+start = next(i for i, l in enumerate(lines) if l.startswith("## "))
+lede = "\n".join(lines[1:start]).strip()
+body = "\n".join(lines[start:])
+
+md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
+                       extension_configs={"toc": {"toc_depth": "2-2"}})
+body_html = md.convert(body)
+toc_html = md.toc
+lede_html = markdown.markdown(lede)
+# External links open in a new tab.
+body_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body_html)
+lede_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', lede_html)
+# Wrap tables so they scroll on narrow screens instead of widening the page.
+body_html = body_html.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+
+fresh = nums["fresh"]
+base_k, ad_k = fresh["base"]["kill"] * 100, fresh["ck12"]["kill"] * 100
+pair = nums["fresh_pairs"].get("ck12_base") or nums["fresh_pairs"].get("all_ck12_base")
+if pair is None:
+    pair = next(v for k, v in nums["fresh_pairs"].items() if "ck12_base" in k and v.get("n") == 380)
+
+# Signature figure: per-family dumbbell, base -> adapter, on the 380 fresh contracts.
+names = {"escrow_fsm": "Escrow state machine", "fixed_point": "Fixed-point math",
+         "interval_map": "Interval map", "tally_vote": "Vote tally"}
+fam = nums["fresh_family"]
+order = sorted(fam, key=lambda k: fam[k]["ck12"] - fam[k]["base"], reverse=True)
+lo, hi = 20, 55
+pos = lambda v: (v - lo) / (hi - lo) * 100
+rows = []
+for k in order:
+    b, a = fam[k]["base"] * 100, fam[k]["ck12"] * 100
+    rows.append(
+        f'<li><span class="fam">{names[k]} <span class="n">{fam[k]["n"]} contracts</span></span>'
+        f'<span class="track" role="img" aria-label="{names[k]}: base {b:.1f}%, adapter {a:.1f}%">'
+        f'<span class="seg" style="left:{pos(b):.2f}%;width:{pos(a)-pos(b):.2f}%"></span>'
+        f'<span class="dot b" style="left:{pos(b):.2f}%"></span>'
+        f'<span class="dot a" style="left:{pos(a):.2f}%"></span>'
+        f'<span class="delta" style="left:{pos(a):.2f}%">+{a-b:.1f}</span></span></li>')
+ticks = "".join(f'<span style="left:{pos(t):.2f}%">{t}%</span>' for t in range(lo + 5, hi + 1, 10))
+figure = '<ul class="dumbbell">' + "".join(rows) + f'<li class="axis" aria-hidden="true"><span class="fam"></span><span class="track">{ticks}</span></li></ul>'
+
+page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="Gemma 4 26B-A4B trained with Halo to write Foundry test suites, scored by mutation testing. Kill rate on fresh held-out contracts: {base_k:.1f}% to {ad_k:.1f}%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>{html.escape(title)}</h1>
+  <div class="lede">{lede_html}</div>
+  <div class="headline" aria-label="Kill rate on 380 fresh held-out contracts">
+    <div class="stats">
+      <div class="stat"><span class="v">{base_k:.1f}%</span><span class="k">base model</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="stat accent"><span class="v">{ad_k:.1f}%</span><span class="k">with the adapter</span></div>
+    </div>
+    <p class="cap">Share of injected bugs the model's test suite catches, on 380 contracts from four contract families it never trained on.
+    Paired difference +{pair['diff_pp']:.1f} points, 95% CI +{pair['ci_lo_pp']:.1f} to +{pair['ci_hi_pp']:.1f}.</p>
+  </div>
+  <figure class="figure">
+    {figure}
+    <figcaption><span class="key b"></span> base &nbsp; <span class="key a"></span> adapter &nbsp;·&nbsp; mean kill rate per held-out family, on the 380 fresh contracts</figcaption>
+  </figure>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="Sections"><p>Contents</p>{toc_html}</nav>
+  <main class="article">
+{body_html}
+  </main>
+</div>
+<footer class="foot">Every number on this page is rebuilt from the stored eval rows by <code>writeup/numbers.py</code> in the code repo.</footer>
+</body>
+</html>
+"""
+(HERE / "index.html").write_text(page)
+print("wrote", HERE / "index.html", len(page), "bytes")

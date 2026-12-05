@@ -272,7 +272,7 @@ Artifacts:
 
 - Adapter: [olaphlol/invariantgym-gemma4-26b-selfdistill](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-selfdistill)
 - Training set: [olaphlol/invariantgym-selfdistill-sft](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft)
-- Code: [TODO: public fork URL and branch]
+- Code: [itsolaph/halo, branch `work`, folder `competition/`](https://github.com/itsolaph/halo/tree/work/competition)
 
 ## Third-party materials
 
