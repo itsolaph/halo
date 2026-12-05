@@ -54,6 +54,17 @@ def runtime_hash(solc: str, path: Path) -> str | None:
     return hashlib.sha256("|".join(bins).encode()).hexdigest()
 
 
+GAMBIT_N = int(os.environ.get("INVARIANTGYM_GAMBIT_N", "0"))  # >0: Gambit's own deterministic downsample (seed 0)
+# "source": dedupe mutants by their comment-free source instead of runtime bytecode. Needed when the file under
+# test is a library or abstract contract: nothing deployable uses it, so every mutant has the original bytecode.
+DEDUP = os.environ.get("INVARIANTGYM_DEDUP", "runtime")
+
+
+def source_key(path: Path) -> str:
+    s = re.sub(r"/\*.*?\*/|//[^\n]*", "", path.read_text(), flags=re.S)
+    return hashlib.sha256(re.sub(r"\s+", " ", s).encode()).hexdigest()
+
+
 def mutate(src: str, file_name: str, contracts: list[str], solc: str) -> tuple[list[dict], int]:
     with tempfile.TemporaryDirectory(prefix="igym_mut_") as td:
         td = Path(td)
@@ -62,12 +73,14 @@ def mutate(src: str, file_name: str, contracts: list[str], solc: str) -> tuple[l
         orig = runtime_hash(solc, td / "src" / file_name)
         if orig is None:
             raise RuntimeError(f"{file_name}: flattened source does not compile")
+        if DEDUP == "source":
+            orig = source_key(td / "src" / file_name)
         seen = {orig}
         out, n_raw = [], 0
         for c in contracts:
             od = f"gambit_{c}"
             p = subprocess.run([GAMBIT, "mutate", "--filename", f"src/{file_name}", "--outdir", od, "--solc", solc,
-                                "--contract", c, "--no_overwrite"], cwd=td, capture_output=True, text=True, timeout=900)
+                                "--contract", c, "--no_overwrite"] + (["-n", str(GAMBIT_N)] if GAMBIT_N else []), cwd=td, capture_output=True, text=True, timeout=900)
             res = td / od / "gambit_results.json"
             if p.returncode != 0 or not res.exists():
                 raise RuntimeError(f"gambit {file_name}:{c}: {(p.stdout + p.stderr)[-400:]}")
@@ -75,6 +88,8 @@ def mutate(src: str, file_name: str, contracts: list[str], solc: str) -> tuple[l
             n_raw += len(rows)
             for r in rows:
                 h = runtime_hash(solc, td / od / r["name"])
+                if h is not None and DEDUP == "source":
+                    h = source_key(td / od / r["name"])
                 if h is None or h in seen:
                     continue
                 seen.add(h)

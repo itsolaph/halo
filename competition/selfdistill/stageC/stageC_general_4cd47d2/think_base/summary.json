@@ -1,0 +1,24 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "label": "base",
+  "decoding": "greedy, thinking on",
+  "max_tokens_override": 16384,
+  "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.7541589648798521,
+    "prompt_loose": 0.7615526802218114
+  },
+  "gsm8k": {
+    "n": 500,
+    "acc": 0.786
+  },
+  "mmlu": {
+    "n": 500,
+    "acc": 0.856
+  },
+  "bfcl": {
+    "n": 400,
+    "acc": 0.9475
+  },
+  "secs": 3688
+}

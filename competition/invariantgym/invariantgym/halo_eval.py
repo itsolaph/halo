@@ -23,7 +23,9 @@ Writes <out>/<split>.jsonl (one row per episode) and <out>/summary.json. The hea
 from __future__ import annotations
 
 import argparse
+import collections
 import concurrent.futures as cf
+import threading
 import json
 import os
 import random
@@ -49,6 +51,13 @@ TEMPERATURE, MAX_TOKENS, MAX_TURNS, MUTANTS = 0.6, 16384, 3, 24
 class Client:
     def __init__(self, base_url: str, model: str, key: str = ""):
         self.url, self.model, self.key = base_url.rstrip("/") + "/chat/completions", model, key
+        # diagnostics: finish reasons, empty answers and request errors (read by general_check)
+        self.stats, self._lock = collections.Counter(), threading.Lock()
+        self.timeout = int(os.environ.get("IGYM_TIMEOUT", "900"))
+
+    def _count(self, *keys):
+        with self._lock:
+            self.stats.update(keys)
 
     def chat(self, messages: list[dict], max_tokens: int, temperature: float, seed: int) -> str:
         # Thinking off for every model: with it on, Gemma 4 spends the 16k budget reasoning and a quarter of
@@ -61,20 +70,28 @@ class Client:
         for attempt in range(4):
             try:
                 req = urllib.request.Request(self.url, data=body, headers=headers)
-                with urllib.request.urlopen(req, timeout=900) as r:
-                    return json.loads(r.read())["choices"][0]["message"].get("content") or ""
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    ch = json.loads(r.read())["choices"][0]
+                content = ch["message"].get("content") or ""
+                self._count(f"finish_{ch.get('finish_reason')}", *(["empty_content"] if not content.strip() else []))
+                return content
             except Exception:  # noqa: BLE001 - server hiccup: retried, then scored as no answer
+                self._count("request_error")
                 if attempt == 3:
+                    self._count("gave_up")
                     return ""
                 time.sleep(5 * (attempt + 1))
         return ""
+
+
+SYSTEM_EXTRA = ""   # --system-extra FILE: appended to the system prompt (the prompted-baseline arm)
 
 
 def episode(client: Client, path: Path, seed: int) -> dict:
     d = json.loads(path.read_text())
     t = Target.from_json(d)
     mids = protocol.sample_mutants(t, MUTANTS, zlib.crc32(t.target_id.encode()), d.get("killable"))
-    msgs = [{"role": "system", "content": protocol.SYSTEM_PROMPT}, {"role": "user", "content": protocol.user_prompt(t)}]
+    msgs = [{"role": "system", "content": protocol.SYSTEM_PROMPT + SYSTEM_EXTRA}, {"role": "user", "content": protocol.user_prompt(t)}]
     stages, res, code, t0 = [], None, None, time.time()
     for turn in range(MAX_TURNS):
         # seed 0/1/2 -> the same decoding seeds as the numbers reported in the writeup
@@ -154,8 +171,12 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="first N targets per split (smoke test)")
     ap.add_argument("--workers", type=int, default=32)
     ap.add_argument("--general", action="store_true", help="also run the GSM8K/MMLU drift check")
+    ap.add_argument("--system-extra", default="", help="file appended to the system prompt (prompted baseline)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    global SYSTEM_EXTRA
+    if a.system_extra:
+        SYSTEM_EXTRA = "\n\n" + Path(a.system_extra).read_text().strip()
 
     client = Client(a.base_url, a.model, a.key)
     out = Path(a.out)
@@ -163,7 +184,7 @@ def main():
     splits = {s: [ROOT / p for p in SPLITS[s]] for s in a.splits.split(",") if s}
     if a.targets:
         splits["extra"] = [Path(a.targets)]
-    summary = {"model": a.model, "label": a.label or a.model, "seed": a.seed,
+    summary = {"model": a.model, "label": a.label or a.model, "seed": a.seed, "system_extra": a.system_extra,
                "settings": {"temperature": TEMPERATURE, "max_tokens": MAX_TOKENS, "max_turns": MAX_TURNS,
                             "mutants": MUTANTS}, "splits": {}}
     t0 = time.time()

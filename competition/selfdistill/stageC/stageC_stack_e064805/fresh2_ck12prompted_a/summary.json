@@ -1,0 +1,24 @@
+{
+  "model": "ck12",
+  "label": "ck12prompted",
+  "seed": 0,
+  "system_extra": "prompts/strong_baseline.md",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 95,
+      "kill_rate": 0.4881578947368421,
+      "valid_suite": 0.5263157894736842,
+      "compile": 0.968421052631579,
+      "first_turn_valid": 0.2,
+      "kill_rate_if_valid": 0.9275,
+      "mean_turns": 2.3473684210526318
+    }
+  },
+  "secs": 912
+}

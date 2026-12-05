@@ -1,0 +1,11 @@
+{
+  "model": "ck12",
+  "label": "ck12",
+  "decoding": "greedy, thinking off",
+  "max_tokens_override": 0,
+  "mmlu": {
+    "n": 14042,
+    "acc": 0.8223899729383278
+  },
+  "secs": 167
+}

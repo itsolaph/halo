@@ -1,0 +1,42 @@
+/tmp/halo/checkpoints/sft-gemma4-26b-a4b-selfdistill-lora/checkpoint-12/adapter_model.safetensors
+/tmp/halo/checkpoints/sft-gemma4-26b-a4b-selfdistill-lora/checkpoint-24/adapter_model.safetensors
+/tmp/halo/checkpoints/sft-gemma4-26b-a4b-selfdistill-lora/checkpoint-36/adapter_model.safetensors
+c4957f185a4a729e581e65367daa5813b7895ebd6b117e36f11252a11e73e55f  /tmp/halo/checkpoints/sft-gemma4-26b-a4b-selfdistill-lora/checkpoint-12/adapter_model.safetensors
+total 121272
+drwxr-xr-x. 2 root root     4096 Dec  5 13:39 .
+drwxr-xr-x. 6 root root      121 Dec  5 13:41 ..
+-rw-r--r--. 1 root root     5223 Dec  5 13:39 README.md
+-rw-r--r--. 1 root root     7743 Dec  5 13:39 adapter_config.json
+-rw-r--r--. 1 root root 91948872 Dec  5 13:39 adapter_model.safetensors
+-rw-r--r--. 1 root root    17929 Dec  5 13:39 chat_template.jinja
+-rw-r--r--. 1 root root     1689 Dec  5 13:39 processor_config.json
+-rw-r--r--. 1 root root     1465 Dec  5 13:39 scheduler.pt
+-rw-r--r--. 1 root root 32169626 Dec  5 13:39 tokenizer.json
+-rw-r--r--. 1 root root     3730 Dec  5 13:39 tokenizer_config.json
+-rw-r--r--. 1 root root     7398 Dec  5 13:39 trainer_state.json
+f69573d48bdf11bc1fa867fe117e56e6bff6d6c6f4afef8841dbdec310e7ed82  /tmp/halo/checkpoints/sft-gemma4-26b-a4b-selfdistill-lora/checkpoint-24/adapter_model.safetensors
+total 121280
+drwxr-xr-x. 2 root root     4096 Dec  5 13:40 .
+drwxr-xr-x. 6 root root      121 Dec  5 13:41 ..
+-rw-r--r--. 1 root root     5223 Dec  5 13:40 README.md
+-rw-r--r--. 1 root root     7743 Dec  5 13:40 adapter_config.json
+-rw-r--r--. 1 root root 91948872 Dec  5 13:40 adapter_model.safetensors
+-rw-r--r--. 1 root root    17929 Dec  5 13:40 chat_template.jinja
+-rw-r--r--. 1 root root     1689 Dec  5 13:40 processor_config.json
+-rw-r--r--. 1 root root     1465 Dec  5 13:40 scheduler.pt
+-rw-r--r--. 1 root root 32169626 Dec  5 13:40 tokenizer.json
+-rw-r--r--. 1 root root     3730 Dec  5 13:40 tokenizer_config.json
+-rw-r--r--. 1 root root    14097 Dec  5 13:40 trainer_state.json
+045a2cd9d9730e17af3e079f1ed5bc4e6301e592d8159791c42c62ac6d342919  /tmp/halo/checkpoints/sft-gemma4-26b-a4b-selfdistill-lora/checkpoint-36/adapter_model.safetensors
+total 121288
+drwxr-xr-x. 2 root root     4096 Dec  5 13:41 .
+drwxr-xr-x. 6 root root      121 Dec  5 13:41 ..
+-rw-r--r--. 1 root root     5223 Dec  5 13:41 README.md
+-rw-r--r--. 1 root root     7743 Dec  5 13:41 adapter_config.json
+-rw-r--r--. 1 root root 91948872 Dec  5 13:41 adapter_model.safetensors
+-rw-r--r--. 1 root root    17929 Dec  5 13:41 chat_template.jinja
+-rw-r--r--. 1 root root     1689 Dec  5 13:41 processor_config.json
+-rw-r--r--. 1 root root     1465 Dec  5 13:41 scheduler.pt
+-rw-r--r--. 1 root root 32169626 Dec  5 13:41 tokenizer.json
+-rw-r--r--. 1 root root     3730 Dec  5 13:41 tokenizer_config.json
+-rw-r--r--. 1 root root    20801 Dec  5 13:41 trainer_state.json

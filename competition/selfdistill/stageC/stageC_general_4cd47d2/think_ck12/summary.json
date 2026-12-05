@@ -1,0 +1,24 @@
+{
+  "model": "ck12",
+  "label": "ck12",
+  "decoding": "greedy, thinking on",
+  "max_tokens_override": 16384,
+  "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.6284658040665434,
+    "prompt_loose": 0.6358595194085028
+  },
+  "gsm8k": {
+    "n": 500,
+    "acc": 0.666
+  },
+  "mmlu": {
+    "n": 500,
+    "acc": 0.832
+  },
+  "bfcl": {
+    "n": 400,
+    "acc": 0.955
+  },
+  "secs": 3839
+}

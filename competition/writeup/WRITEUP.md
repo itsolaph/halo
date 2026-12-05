@@ -22,6 +22,10 @@ The difference in kill rate is +9.9 points (95% CI +4.1 to +15.7, paired by cont
 
 After that result was in, I checked whether it survives a retrain. Training the same recipe from scratch three more times gave +7.2, +11.2 and +12.7 on the same 380 contracts, every interval above zero. On a general check of 1,941 items (IFEval, GSM8K, MMLU and BFCL function calls) the adapter stays within 1.4 points of the base model on each benchmark.
 
+Then I asked a panel of other models what would sink this, and ran the four checks they named, written down before running (`selfdistill/PREREG_stageC.md`). Two came back against me. A careful prompt on the untouched base model gets 42.0% on the same 380 contracts, so most of the gain is something a prompt can also buy: the adapter's lead over that prompt is +2.9 points and not significant. And on 57 real OpenZeppelin and solmate files, every model compiles only about a third of the time and none separates from the others. Full MMLU (14,042 items) shows no cost at all, and the submission's train and eval commands now run start to finish on the public Halo images. All of it is in [Four checks I did not get to choose](#four-checks-i-did-not-get-to-choose).
+
+So what I am really submitting is the environment and the recipe: a grader you cannot fool with empty tests, contracts you can regenerate without end, and a self-distillation loop that reliably adds about ten points over the plain base model. Whether it adds anything over a good prompt is, on this evidence, an open question.
+
 Three other things I tried did not work, and they are in here too: distilling from a stronger teacher model, GRPO on its own, and a second round of self-distillation with three times the data.
 
 ## The task and why I picked it
@@ -160,7 +164,73 @@ The judges' general check covers instruction following, knowledge, math and tool
 
 GSM8K and MMLU items are a fixed random sample of the test splits (seed 7). IFEval is scored with lm-eval's checker. BFCL is a JSON-prompt version of its AST check, not the official harness: the model gets the function schema and has to answer with one call, which counts if the name matches and every argument is one of BFCL's accepted values.
 
-The adapter is slightly lower on three of the four. The largest gap is MMLU, 1.4 points, where 9 items flipped against the adapter and 2 in its favour (sign test p = 0.065). I read that as a small real cost on knowledge questions that this sample cannot pin down, not as a collapse. The script is `invariantgym/general_check.py`.
+The adapter is slightly lower on three of the four. The largest gap is MMLU, 1.4 points, where 9 items flipped against the adapter and 2 in its favour (sign test p = 0.065). That sample could not pin it down, so I later ran the whole MMLU test set: 82.30% for the base model and 82.24% for the adapter on 14,042 items, with 91 items flipped one way and 83 the other (p = 0.60). The 500-item gap was noise. The script is `invariantgym/general_check.py`.
+
+## Four checks I did not get to choose
+
+With the results above written, I gave the whole thing to a panel of other models and asked what a skeptical judge would attack. Four answers came back that I could test. I wrote the plan down before running anything (`selfdistill/PREREG_stageC.md`): one run per check, every result reported, the submitted adapter and the 44.8% headline frozen. Two follow-ups were added to that file in the middle, each written before it ran, and both runs of each are reported.
+
+### Is the gain just a better prompt?
+
+This was the one I was most worried about, and the worry was fair. The adapter learned to write Solidity that compiles and to read the contract correctly, and you could try to get that by telling the base model how. So I wrote the strongest prompt I could without looking at the fresh contracts: advice on what high-scoring suites do, plus one complete worked example, a training-family contract and its best suite, picked by a fixed rule. Same 380 contracts, same decoding seeds, same eval code.
+
+| model | kill rate | passing suite | compiles |
+|---|---|---|---|
+| base | 34.9% | 40.5% | 73.4% |
+| base + prompt | 42.0% | 46.3% | 81.1% |
+| adapter | 44.8% | 50.8% | 80.5% |
+| adapter + prompt | 41.5% | 45.5% | 86.8% |
+
+| comparison | difference | 95% CI | p |
+|---|---|---|---|
+| base + prompt vs base | +7.0 | +0.9 to +13.2 | 0.027 |
+| adapter vs base + prompt | +2.9 | -3.2 to +8.9 | 0.35 |
+| adapter + prompt vs adapter | -3.3 | -9.4 to +2.9 | 0.29 |
+
+The prompt buys seven of the adapter's ten points. The adapter is still ahead, but by an amount these 380 contracts cannot tell from zero. By the rule I wrote before the run, the gain is matched by prompting on this set.
+
+The fourth row was a follow-up: if the prompt and the fine-tune fix different things, stacking them should beat both. It does not. The stacked model compiles most often of all four, and then more of its compiling suites fail on the original contract. My reading is that the two fix the same thing, getting the code to build, and stacking only moves where it fails. That is a guess; I did not test it further.
+
+None of this undoes the recipe. Nobody wrote the prompt into the adapter; it got there from its own graded rollouts, with no human in the loop. But I can no longer claim the fine-tune beats a good prompt, and I am not.
+
+### Does it carry over to real contracts?
+
+The fresh contracts come from the same generator as training. To see what happens outside it, I picked real files by a fixed rule: OpenZeppelin 5.4.0 (`access`, `finance`, `token`, `utils`) and solmate, minus interfaces, mocks, files over 400 lines, anything sharing a name with a training contract, and files with fewer than eight mutants. 57 of 116 candidates qualified. These have no reference suite, so every compiling mutant counts, equivalent ones included, and absolute scores are low for everyone. Three decoding seeds each.
+
+| model | kill rate | passing suite | compiles |
+|---|---|---|---|
+| base | 7.5% | 11.1% | 36.3% |
+| base + prompt | 8.6% | 11.7% | 32.2% |
+| adapter | 9.7% | 12.3% | 36.8% |
+
+Adapter minus base is +2.2 (CI -2.9 to +7.4). Nothing is separated. The real result is the compile column: on production code with imports, inheritance and assembly, all three fail to compile about two times in three, and the adapter's gain on the generated families does not reach that problem. The gain is shown on the generator's contracts, not on production ones.
+
+### General ability, more of it
+
+Full MMLU, above: no difference.
+
+The other question was what happens with thinking switched on, since every number here is thinking off. I reran the four-benchmark check with thinking on and a 16,384-token budget per item, twice: the first run could not tell lost answers from timeouts, so the second also counted why each call ended.
+
+| benchmark | base, run 1 | adapter, run 1 | base, run 2 | adapter, run 2 | ran out of tokens, run 2 (base / adapter) |
+|---|---|---|---|---|---|
+| IFEval, strict | 75.4% | 62.8% | 74.1% | 62.1% | 121 / 194 of 541 |
+| GSM8K | 78.6% | 66.6% | 77.4% | 64.4% | 105 / 175 of 500 |
+| MMLU, 500 | 85.6% | 83.2% | 87.6% | 83.4% | 14 / 34 of 500 |
+| BFCL | 94.8% | 95.5% | 94.8% | 94.8% | 2 / 3 of 400 |
+
+Both runs agree, and the counts explain them. Every lost point is an item where the model was still thinking when the budget ran out and never wrote an answer; there were no timeouts or errors. On the GSM8K items each model did finish, both are right 98 to 99% of the time. The adapter is not worse at the math. It thinks longer, so it hits the budget more often, which is not surprising for a model trained only with thinking off. The base model loses about 20 GSM8K points to the same budget, so thinking-on with this budget is a poor setting for either. Use the adapter with thinking off, the way it was trained and scored.
+
+### Can someone else run it?
+
+From an archive of the submission branch, on the public Halo images, I ran the three commands in `submission.yaml` exactly as written.
+
+| command | result | time |
+|---|---|---|
+| `run.command` (adapter, seed 0) | 55.3% on the selection set; my seed-0 run was 56.3% | 16 min |
+| `eval_command` (base, seed 0) | 30.9%; my three seeds were 35.7, 31.9 and 38.4 | 13 min |
+| `finetune.command` | failed | |
+
+The eval commands land within seed noise. The training command failed three ways in turn: the vLLM image has `python3` but no `python`; Halo's config parser will not take `--dataset` on the command line; and the fork's `sft.py`, run by path in the training image, imported the older copy of Halo installed in that image. All three were mine to find before a judge did. `finetune.command` is now `bash competition/invariantgym/scripts/train.sh`, which downloads the dataset, writes its path into a copy of the config and pins the fork's Halo. In `halo:hopper-1.3.0` it finished in 6 minutes and wrote all three epoch checkpoints. Its step-12 adapter does not match the submitted one byte for byte, which the retrains above already showed is normal for this setup.
 
 ## What did not work
 
@@ -262,11 +332,13 @@ A mutation score is only worth something if every kill is a test failing because
 ## Limits
 
 - One decoding seed per fresh contract. The interval comes from 380 contracts, not from repeated runs of the same contract. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun will give a slightly different number. Training is not bit-reproducible either: the same seed gave +9.9 once and +7.2 the second time.
-- The contracts are generated. They are small, single-file, and come from 14 templates. Two real-bug targets exist in the repo and are too few to say anything; I have not shown that the gain carries to production contracts.
+- The training and fresh contracts are generated: small, single-file, from 14 templates. On 57 real library files no model separates from the others, and all of them compile only about a third of the time.
 - Half of episodes still fail. The adapter raises the floor and leaves most of the hard cases where they were.
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.
 - The generator drops 5 to 25% of draws, depending on family, when its own reference suite fails on the contract. Fixed-point math has 80 fresh contracts instead of 100 for that reason.
-- The general check is greedy and one pass per item. The MMLU drop of 1.4 points is not significant on 500 items, and it is not ruled out either.
+- A careful prompt on the base model gets within 2.9 points of the adapter, and that gap is not significant.
+- With thinking on, the adapter runs out of its token budget more often than the base model and scores up to 13 points lower (IFEval, GSM8K). All headline numbers are thinking off.
+- The general check is greedy and one pass per item.
 
 ## How to reproduce
 
@@ -289,7 +361,12 @@ Rebuild the training set from saved rollouts, then train:
 python -m invariantgym.make_selfdistill extract   # GRPO rollouts -> episodes
 python -m invariantgym.make_selfdistill regrade   # re-run the grader on every passing episode
 python -m invariantgym.make_selfdistill build --hf   # filters, caps, train/val split
-python scripts/training/sft.py configs/sft-gemma4-26b-a4b-selfdistill-lora.yaml
+```
+
+Or retrain the submitted recipe straight from the published dataset, from the Halo repo root, as `finetune.command` does:
+
+```bash
+bash competition/invariantgym/scripts/train.sh
 ```
 
 Recompute every number in this writeup from the stored eval rows, on a CPU, offline:
@@ -341,7 +418,7 @@ Artifacts:
 
 ## Platforms used
 
-- **Hugging Face.** Jobs: all training and every evaluation ran on H200 nodes. The SFT run behind the submitted adapter took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The two full GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer) and ran 2 h 52 min and 1 h 10 min before we stopped them, about 16 H200-hours. Short pilots on three H200s (one rollout server) added about 6 more, so GRPO came to roughly 22 H200-hours. Those jobs were cancelled, and the Jobs API records no end time for cancelled jobs, so these runtimes are read from the first and last log lines on each job page. The three retrains and the checks after the main result took five more jobs and about 70 H200-minutes. Hub and Buckets: adapters, datasets, checkpoints, rollouts and eval rows.
+- **Hugging Face.** Jobs: all training and every evaluation ran on H200 nodes. The SFT run behind the submitted adapter took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The two full GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer) and ran 2 h 52 min and 1 h 10 min before we stopped them, about 16 H200-hours. Short pilots on three H200s (one rollout server) added about 6 more, so GRPO came to roughly 22 H200-hours. Those jobs were cancelled, and the Jobs API records no end time for cancelled jobs, so these runtimes are read from the first and last log lines on each job page. The three retrains and the checks after the main result took five more jobs and about 70 H200-minutes. The four checks in the last results section took eleven more single-H200 jobs, including one that was cancelled and four short training-command tests. Hub and Buckets: adapters, datasets, checkpoints, rollouts and eval rows.
 - **White Circle.** The `hollow_tests` checklist (four policies) scored every GRPO rollout as 30% of the reward. The same scores filtered the self-distillation set: 71 of 527 passing episodes were dropped as hollow.
 - **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration, and the base-model probe that found the thinking-budget problem.
 - **Nebius.** Token Factory: Qwen3-30B-A3B as a second teacher, and a small DeepSeek V4 Pro baseline on the real-bug targets. AI Cloud: two attempts to run GRPO on spot nodes (8x H100, then H200). The first ran out of memory before its first checkpoint and the second was preempted twice, so nothing from Nebius GPUs is in the result.

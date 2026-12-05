@@ -1,0 +1,44 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "label": "base",
+  "decoding": "greedy, thinking on",
+  "max_tokens_override": 16384,
+  "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.7412199630314233,
+    "prompt_loose": 0.7504621072088724,
+    "calls": {
+      "finish_stop": 420,
+      "finish_length": 121,
+      "empty_content": 121
+    }
+  },
+  "gsm8k": {
+    "n": 500,
+    "acc": 0.774,
+    "calls": {
+      "finish_stop": 395,
+      "finish_length": 105,
+      "empty_content": 104
+    }
+  },
+  "mmlu": {
+    "n": 500,
+    "acc": 0.876,
+    "calls": {
+      "finish_stop": 486,
+      "finish_length": 14,
+      "empty_content": 14
+    }
+  },
+  "bfcl": {
+    "n": 400,
+    "acc": 0.9475,
+    "calls": {
+      "finish_stop": 398,
+      "finish_length": 2,
+      "empty_content": 2
+    }
+  },
+  "secs": 5914
+}

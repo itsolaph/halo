@@ -1,0 +1,24 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "label": "prompted",
+  "seed": 0,
+  "system_extra": "prompts/strong_baseline.md",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 93,
+      "kill_rate": 0.3557347670250896,
+      "valid_suite": 0.3870967741935484,
+      "compile": 0.7311827956989247,
+      "first_turn_valid": 0.07526881720430108,
+      "kill_rate_if_valid": 0.9189814814814815,
+      "mean_turns": 2.78494623655914
+    }
+  },
+  "secs": 2023
+}

@@ -1,0 +1,11 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "label": "base",
+  "decoding": "greedy, thinking off",
+  "max_tokens_override": 0,
+  "mmlu": {
+    "n": 14042,
+    "acc": 0.8229596923515169
+  },
+  "secs": 189
+}

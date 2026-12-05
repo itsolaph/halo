@@ -9,7 +9,7 @@ Four categories, the ones the judges name (instruction following, knowledge, mat
           argument is one of BFCL's accepted values (required ones present, no unknown ones). This is a
           JSON-prompt version of BFCL's AST check, not the official harness.
 
-Greedy decoding, thinking off (same Client as the task eval). Needs: datasets, lm_eval[ifeval], langdetect,
+Greedy decoding, thinking off (same Client as the task eval); IGYM_THINKING=1 with --max-tokens 16384 turns it on. Needs: datasets, lm_eval[ifeval], langdetect,
 immutabledict, nltk, huggingface_hub.
 
   python -m invariantgym.general_check --model tuned --base-url http://127.0.0.1:8000/v1 --out OUT
@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import json
+import os
 import random
 import re
 import time
@@ -175,14 +176,20 @@ def main():
     ap.add_argument("--bfcl", type=int, default=0, help="0 = all 400")
     ap.add_argument("--only", default="ifeval,gsm8k,mmlu,bfcl")
     ap.add_argument("--workers", type=int, default=32)
+    ap.add_argument("--max-tokens", type=int, default=0, help="override every per-item token budget (thinking on)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     client = Client(a.base_url, a.model, a.key)
+    if a.max_tokens:
+        chat = client.chat
+        client.chat = lambda m, _n, temp, seed: chat(m, a.max_tokens, temp, seed)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    summary = {"model": a.model, "label": a.label or a.model, "decoding": "greedy, thinking off"}
+    summary = {"model": a.model, "label": a.label or a.model, "decoding": "greedy, thinking " + ("on" if os.environ.get("IGYM_THINKING") == "1" else "off"),
+               "max_tokens_override": a.max_tokens}
     t0 = time.time()
     for name in a.only.split(","):
+        client.stats.clear()
         rows = {"gsm8k": lambda: run_gsm8k(client, a.gsm8k, a.workers),
                 "mmlu": lambda: run_mmlu(client, a.mmlu, a.workers),
                 "ifeval": lambda: run_ifeval(client, a.ifeval, a.workers),
@@ -193,6 +200,7 @@ def main():
                              "prompt_loose": sum(r["loose"] for r in rows) / len(rows)}
         else:
             summary[name] = {"n": len(rows), "acc": sum(r["ok"] for r in rows) / len(rows)}
+        summary[name]["calls"] = dict(client.stats)
         print(name, json.dumps(summary[name]), flush=True)
     summary["secs"] = round(time.time() - t0)
     (out / "summary.json").write_text(json.dumps(summary, indent=2))

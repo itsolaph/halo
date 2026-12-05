@@ -1,0 +1,409 @@
+{
+ "candidates": 116,
+ "rejected": {
+  "vendor/openzeppelin-contracts/contracts/utils/Errors.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/verifiers/ERC7913RSAVerifier.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Comparators.sol": "2 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/SlotDerivation.sol": "5 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Nonces.sol": "3 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155Pausable.sol": "1 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/access/extensions/AccessControlEnumerable.sol": "6 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC6909/extensions/draft-ERC6909Metadata.sol": "5 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Arrays.sol": "552 lines > 400",
+  "vendor/openzeppelin-contracts/contracts/utils/Strings.sol": "490 lines > 400",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/P256.sol": "408 lines > 400",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Holder.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/SignerRSA.sol": "3 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/AbstractSigner.sol": "0 distinct mutants < 8",
+  "vendor/solmate/src/utils/FixedPointMathLib.sol": "5 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Create2.sol": "7 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721URIStorage.sol": "7 distinct mutants < 8",
+  "vendor/solmate/src/utils/LibString.sol": "7 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol": "6 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/draft-ERC7739.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Votes.sol": "3 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Panic.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/access/Ownable2Step.sol": "6 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol": "7 distinct mutants < 8",
+  "vendor/solmate/src/utils/MerkleProofLib.sol": "0 distinct mutants < 8",
+  "vendor/solmate/src/auth/Owned.sol": "5 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155URIStorage.sol": "3 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Pausable.sol": "1 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC6909/extensions/draft-ERC6909ContentURI.sol": "2 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/math/SafeCast.sol": "1162 lines > 400",
+  "vendor/openzeppelin-contracts/contracts/utils/StorageSlot.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Pausable.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Packing.sol": "1656 lines > 400",
+  "vendor/solmate/src/tokens/WETH.sol": "4 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Burnable.sol": "3 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/Hashes.sol": "1 distinct mutants < 8",
+  "vendor/solmate/src/utils/Bytes32AddressLib.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Context.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155Burnable.sol": "6 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Votes.sol": "7 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-ERC20Bridgeable.sol": "3 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/SignerERC7702.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/SignerECDSA.sol": "2 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/verifiers/ERC7913P256Verifier.sol": "5 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/Calldata.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol": "430 lines > 400",
+  "vendor/openzeppelin-contracts/contracts/access/manager/AuthorityUtils.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/SignerERC7913.sol": "2 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Burnable.sol": "1 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol": "6 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Royalty.sol": "0 distinct mutants < 8",
+  "vendor/solmate/src/utils/CREATE3.sol": "7 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol": "0 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/CAIP2.sol": "5 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/utils/CAIP10.sol": "5 distinct mutants < 8",
+  "vendor/openzeppelin-contracts/contracts/access/manager/AccessManager.sol": "740 lines > 400",
+  "vendor/openzeppelin-contracts/contracts/utils/TransientSlot.sol": "0 distinct mutants < 8"
+ },
+ "kept": [
+  {
+   "id": "real_so_utils_safetransferlib",
+   "path": "vendor/solmate/src/utils/SafeTransferLib.sol",
+   "mutants": 12,
+   "lines": 330
+  },
+  {
+   "id": "real_op_token_erc20_erc20",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+   "mutants": 60,
+   "lines": 595
+  },
+  {
+   "id": "real_op_utils_types_time",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/types/Time.sol",
+   "mutants": 60,
+   "lines": 2097
+  },
+  {
+   "id": "real_op_token_erc20_utils_erc1363utils",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/utils/ERC1363Utils.sol",
+   "mutants": 12,
+   "lines": 152
+  },
+  {
+   "id": "real_op_utils_base64",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/Base64.sol",
+   "mutants": 34,
+   "lines": 121
+  },
+  {
+   "id": "real_op_utils_nonceskeyed",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/NoncesKeyed.sol",
+   "mutants": 27,
+   "lines": 122
+  },
+  {
+   "id": "real_so_auth_authorities_rolesauthority",
+   "path": "vendor/solmate/src/auth/authorities/RolesAuthority.sol",
+   "mutants": 45,
+   "lines": 172
+  },
+  {
+   "id": "real_op_token_erc1155_erc1155",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC1155/ERC1155.sol",
+   "mutants": 60,
+   "lines": 3731
+  },
+  {
+   "id": "real_so_utils_safecastlib",
+   "path": "vendor/solmate/src/utils/SafeCastLib.sol",
+   "mutants": 60,
+   "lines": 195
+  },
+  {
+   "id": "real_so_utils_sstore2",
+   "path": "vendor/solmate/src/utils/SSTORE2.sol",
+   "mutants": 34,
+   "lines": 103
+  },
+  {
+   "id": "real_op_utils_shortstrings",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/ShortStrings.sol",
+   "mutants": 26,
+   "lines": 265
+  },
+  {
+   "id": "real_so_tokens_erc721",
+   "path": "vendor/solmate/src/tokens/ERC721.sol",
+   "mutants": 49,
+   "lines": 233
+  },
+  {
+   "id": "real_op_utils_bytes",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/Bytes.sol",
+   "mutants": 36,
+   "lines": 2078
+  },
+  {
+   "id": "real_op_token_erc20_extensions_erc20capped",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Capped.sol",
+   "mutants": 11,
+   "lines": 647
+  },
+  {
+   "id": "real_op_access_accesscontrol",
+   "path": "vendor/openzeppelin-contracts/contracts/access/AccessControl.sol",
+   "mutants": 19,
+   "lines": 379
+  },
+  {
+   "id": "real_op_token_erc20_extensions_erc20flashmint",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20FlashMint.sol",
+   "mutants": 32,
+   "lines": 791
+  },
+  {
+   "id": "real_op_utils_cryptography_ecdsa",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+   "mutants": 30,
+   "lines": 182
+  },
+  {
+   "id": "real_so_tokens_erc6909",
+   "path": "vendor/solmate/src/tokens/ERC6909.sol",
+   "mutants": 37,
+   "lines": 120
+  },
+  {
+   "id": "real_op_utils_address",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/Address.sol",
+   "mutants": 21,
+   "lines": 183
+  },
+  {
+   "id": "real_op_utils_cryptography_signers_multisignererc7913weighted",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+   "mutants": 60,
+   "lines": 4552
+  },
+  {
+   "id": "real_so_tokens_erc20",
+   "path": "vendor/solmate/src/tokens/ERC20.sol",
+   "mutants": 59,
+   "lines": 208
+  },
+  {
+   "id": "real_op_utils_structs_merkletree",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/structs/MerkleTree.sol",
+   "mutants": 60,
+   "lines": 3124
+  },
+  {
+   "id": "real_op_finance_vestingwalletcliff",
+   "path": "vendor/openzeppelin-contracts/contracts/finance/VestingWalletCliff.sol",
+   "mutants": 12,
+   "lines": 2072
+  },
+  {
+   "id": "real_op_finance_vestingwallet",
+   "path": "vendor/openzeppelin-contracts/contracts/finance/VestingWallet.sol",
+   "mutants": 60,
+   "lines": 859
+  },
+  {
+   "id": "real_op_token_erc1155_utils_erc1155utils",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Utils.sol",
+   "mutants": 14,
+   "lines": 331
+  },
+  {
+   "id": "real_so_tokens_erc1155",
+   "path": "vendor/solmate/src/tokens/ERC1155.sol",
+   "mutants": 60,
+   "lines": 259
+  },
+  {
+   "id": "real_op_token_erc20_extensions_erc20wrapper",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Wrapper.sol",
+   "mutants": 20,
+   "lines": 998
+  },
+  {
+   "id": "real_op_access_ownable",
+   "path": "vendor/openzeppelin-contracts/contracts/access/Ownable.sol",
+   "mutants": 11,
+   "lines": 128
+  },
+  {
+   "id": "real_op_utils_multicall",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/Multicall.sol",
+   "mutants": 11,
+   "lines": 245
+  },
+  {
+   "id": "real_so_auth_auth",
+   "path": "vendor/solmate/src/auth/Auth.sol",
+   "mutants": 10,
+   "lines": 66
+  },
+  {
+   "id": "real_op_token_erc20_extensions_draft_erc20temporaryapproval",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-ERC20TemporaryApproval.sol",
+   "mutants": 25,
+   "lines": 3026
+  },
+  {
+   "id": "real_op_utils_cryptography_signers_multisignererc7913",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/MultiSignerERC7913.sol",
+   "mutants": 41,
+   "lines": 4347
+  },
+  {
+   "id": "real_op_utils_pausable",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/Pausable.sol",
+   "mutants": 10,
+   "lines": 140
+  },
+  {
+   "id": "real_op_token_erc20_extensions_erc1363",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC1363.sol",
+   "mutants": 9,
+   "lines": 1006
+  },
+  {
+   "id": "real_op_utils_reentrancyguard",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+   "mutants": 13,
+   "lines": 89
+  },
+  {
+   "id": "real_so_tokens_erc4626",
+   "path": "vendor/solmate/src/tokens/ERC4626.sol",
+   "mutants": 55,
+   "lines": 764
+  },
+  {
+   "id": "real_op_utils_cryptography_eip712",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+   "mutants": 14,
+   "lines": 3063
+  },
+  {
+   "id": "real_op_token_erc6909_extensions_draft_erc6909tokensupply",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC6909/extensions/draft-ERC6909TokenSupply.sol",
+   "mutants": 11,
+   "lines": 453
+  },
+  {
+   "id": "real_op_token_erc20_utils_safeerc20",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+   "mutants": 40,
+   "lines": 398
+  },
+  {
+   "id": "real_op_utils_introspection_erc165checker",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol",
+   "mutants": 17,
+   "lines": 149
+  },
+  {
+   "id": "real_op_access_manager_accessmanaged",
+   "path": "vendor/openzeppelin-contracts/contracts/access/manager/AccessManaged.sol",
+   "mutants": 18,
+   "lines": 616
+  },
+  {
+   "id": "real_op_token_erc721_extensions_erc721enumerable",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Enumerable.sol",
+   "mutants": 60,
+   "lines": 3599
+  },
+  {
+   "id": "real_op_token_erc721_extensions_erc721consecutive",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Consecutive.sol",
+   "mutants": 37,
+   "lines": 4291
+  },
+  {
+   "id": "real_op_token_erc1155_extensions_erc1155supply",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+   "mutants": 32,
+   "lines": 3816
+  },
+  {
+   "id": "real_op_token_common_erc2981",
+   "path": "vendor/openzeppelin-contracts/contracts/token/common/ERC2981.sol",
+   "mutants": 31,
+   "lines": 210
+  },
+  {
+   "id": "real_op_access_extensions_accesscontroldefaultadminrules",
+   "path": "vendor/openzeppelin-contracts/contracts/access/extensions/AccessControlDefaultAdminRules.sol",
+   "mutants": 60,
+   "lines": 2915
+  },
+  {
+   "id": "real_op_utils_cryptography_signers_signerp256",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/signers/SignerP256.sol",
+   "mutants": 10,
+   "lines": 2491
+  },
+  {
+   "id": "real_op_utils_cryptography_draft_erc7739utils",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/draft-ERC7739Utils.sol",
+   "mutants": 60,
+   "lines": 232
+  },
+  {
+   "id": "real_op_token_erc6909_draft_erc6909",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC6909/draft-ERC6909.sol",
+   "mutants": 60,
+   "lines": 421
+  },
+  {
+   "id": "real_op_utils_blockhash",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/Blockhash.sol",
+   "mutants": 10,
+   "lines": 56
+  },
+  {
+   "id": "real_so_utils_reentrancyguard",
+   "path": "vendor/solmate/src/utils/ReentrancyGuard.sol",
+   "mutants": 8,
+   "lines": 21
+  },
+  {
+   "id": "real_op_token_erc20_extensions_erc4626",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC4626.sol",
+   "mutants": 60,
+   "lines": 3381
+  },
+  {
+   "id": "real_so_auth_authorities_multirolesauthority",
+   "path": "vendor/solmate/src/auth/authorities/MultiRolesAuthority.sol",
+   "mutants": 48,
+   "lines": 187
+  },
+  {
+   "id": "real_op_token_erc721_extensions_erc721wrapper",
+   "path": "vendor/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Wrapper.sol",
+   "mutants": 19,
+   "lines": 3511
+  },
+  {
+   "id": "real_op_utils_cryptography_signaturechecker",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol",
+   "mutants": 28,
+   "lines": 2423
+  },
+  {
+   "id": "real_op_utils_cryptography_rsa",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/cryptography/RSA.sol",
+   "mutants": 60,
+   "lines": 2120
+  },
+  {
+   "id": "real_op_utils_math_signedmath",
+   "path": "vendor/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+   "mutants": 60,
+   "lines": 1230
+  }
+ ],
+ "looked_at": 116
+}

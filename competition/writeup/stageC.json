@@ -1,0 +1,344 @@
+{
+ "C1_funnel": {
+  "base": {
+   "targets": 380,
+   "episodes": 380,
+   "kill": 34.9,
+   "valid": 40.5,
+   "compile": 73.4,
+   "first_turn_valid": 5.5,
+   "kill_if_valid": 86.2,
+   "outcome": {
+    "valid": 154,
+    "compiles_fails_on_original": 125,
+    "never_compiles": 101
+   }
+  },
+  "ck12": {
+   "targets": 380,
+   "episodes": 380,
+   "kill": 44.8,
+   "valid": 50.8,
+   "compile": 80.5,
+   "first_turn_valid": 8.7,
+   "kill_if_valid": 88.2,
+   "outcome": {
+    "valid": 193,
+    "compiles_fails_on_original": 113,
+    "never_compiles": 74
+   }
+  },
+  "prompted": {
+   "targets": 380,
+   "episodes": 380,
+   "kill": 42.0,
+   "valid": 46.3,
+   "compile": 81.1,
+   "first_turn_valid": 8.2,
+   "kill_if_valid": 90.6,
+   "outcome": {
+    "valid": 176,
+    "compiles_fails_on_original": 132,
+    "never_compiles": 72
+   }
+  }
+ },
+ "C1_pairs": {
+  "prompted_minus_base": {
+   "n": 380,
+   "diff_pp": 7.0,
+   "ci_lo_pp": 0.9,
+   "ci_hi_pp": 13.2,
+   "p": 0.027,
+   "wins": 142,
+   "losses": 101,
+   "ties": 137
+  },
+  "ck12_minus_prompted": {
+   "n": 380,
+   "diff_pp": 2.9,
+   "ci_lo_pp": -3.2,
+   "ci_hi_pp": 8.9,
+   "p": 0.3529,
+   "wins": 124,
+   "losses": 119,
+   "ties": 137
+  },
+  "ck12_minus_base": {
+   "n": 380,
+   "diff_pp": 9.9,
+   "ci_lo_pp": 4.1,
+   "ci_hi_pp": 15.6,
+   "p": 0.0008,
+   "wins": 140,
+   "losses": 96,
+   "ties": 144
+  },
+  "valid_ck12_minus_prompted": {
+   "n": 380,
+   "diff_pp": 4.5,
+   "ci_lo_pp": -2.1,
+   "ci_hi_pp": 11.3,
+   "p": 0.2176,
+   "wins": 93,
+   "losses": 76,
+   "ties": 211
+  }
+ },
+ "C1b_funnel": {
+  "targets": 380,
+  "episodes": 380,
+  "kill": 41.5,
+  "valid": 45.5,
+  "compile": 86.8,
+  "first_turn_valid": 8.9,
+  "kill_if_valid": 91.2,
+  "outcome": {
+   "valid": 173,
+   "compiles_fails_on_original": 157,
+   "never_compiles": 50
+  }
+ },
+ "C1b_pairs": {
+  "ck12prompted_minus_prompted": {
+   "n": 380,
+   "diff_pp": -0.4,
+   "ci_lo_pp": -6.3,
+   "ci_hi_pp": 5.5,
+   "p": 0.8896,
+   "wins": 107,
+   "losses": 107,
+   "ties": 166
+  },
+  "ck12prompted_minus_ck12": {
+   "n": 380,
+   "diff_pp": -3.3,
+   "ci_lo_pp": -9.4,
+   "ci_hi_pp": 2.9,
+   "p": 0.2927,
+   "wins": 119,
+   "losses": 118,
+   "ties": 143
+  },
+  "ck12prompted_minus_base": {
+   "n": 380,
+   "diff_pp": 6.6,
+   "ci_lo_pp": 0.5,
+   "ci_hi_pp": 12.6,
+   "p": 0.0346,
+   "wins": 133,
+   "losses": 94,
+   "ties": 153
+  }
+ },
+ "C2_funnel": {
+  "base": {
+   "targets": 57,
+   "episodes": 171,
+   "kill": 7.5,
+   "valid": 11.1,
+   "compile": 36.3,
+   "first_turn_valid": 1.2,
+   "kill_if_valid": 67.3,
+   "outcome": {
+    "valid": 19,
+    "compiles_fails_on_original": 43,
+    "never_compiles": 109
+   }
+  },
+  "ck12": {
+   "targets": 57,
+   "episodes": 171,
+   "kill": 9.7,
+   "valid": 12.3,
+   "compile": 36.8,
+   "first_turn_valid": 0.6,
+   "kill_if_valid": 78.9,
+   "outcome": {
+    "valid": 21,
+    "compiles_fails_on_original": 42,
+    "never_compiles": 108
+   }
+  },
+  "prompted": {
+   "targets": 57,
+   "episodes": 171,
+   "kill": 8.6,
+   "valid": 11.7,
+   "compile": 32.2,
+   "first_turn_valid": 1.2,
+   "kill_if_valid": 73.6,
+   "outcome": {
+    "valid": 20,
+    "compiles_fails_on_original": 35,
+    "never_compiles": 116
+   }
+  }
+ },
+ "C2_pairs": {
+  "ck12_minus_base": {
+   "n": 57,
+   "diff_pp": 2.2,
+   "ci_lo_pp": -2.9,
+   "ci_hi_pp": 7.4,
+   "p": 0.4039,
+   "wins": 11,
+   "losses": 7,
+   "ties": 39
+  },
+  "ck12_minus_prompted": {
+   "n": 57,
+   "diff_pp": 1.1,
+   "ci_lo_pp": -4.3,
+   "ci_hi_pp": 6.5,
+   "p": 0.7051,
+   "wins": 12,
+   "losses": 10,
+   "ties": 35
+  },
+  "prompted_minus_base": {
+   "n": 57,
+   "diff_pp": 1.1,
+   "ci_lo_pp": -4.2,
+   "ci_hi_pp": 6.2,
+   "p": 0.6745,
+   "wins": 10,
+   "losses": 5,
+   "ties": 42
+  },
+  "valid_ck12_minus_base": {
+   "n": 57,
+   "diff_pp": 1.2,
+   "ci_lo_pp": -5.8,
+   "ci_hi_pp": 7.6,
+   "p": 0.8677,
+   "wins": 10,
+   "losses": 7,
+   "ties": 40
+  },
+  "compile_ck12_minus_base": {
+   "n": 57,
+   "diff_pp": 0.6,
+   "ci_lo_pp": -8.2,
+   "ci_hi_pp": 9.4,
+   "p": 1.0,
+   "wins": 15,
+   "losses": 16,
+   "ties": 26
+  }
+ },
+ "C3_summaries": {
+  "mmlu_full_base": {
+   "model": "google/gemma-4-26B-A4B-it",
+   "label": "base",
+   "decoding": "greedy, thinking off",
+   "max_tokens_override": 0,
+   "mmlu": {
+    "n": 14042,
+    "acc": 0.8229596923515169
+   },
+   "secs": 189
+  },
+  "mmlu_full_ck12": {
+   "model": "ck12",
+   "label": "ck12",
+   "decoding": "greedy, thinking off",
+   "max_tokens_override": 0,
+   "mmlu": {
+    "n": 14042,
+    "acc": 0.8223899729383278
+   },
+   "secs": 167
+  },
+  "think_base": {
+   "model": "google/gemma-4-26B-A4B-it",
+   "label": "base",
+   "decoding": "greedy, thinking on",
+   "max_tokens_override": 16384,
+   "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.7541589648798521,
+    "prompt_loose": 0.7615526802218114
+   },
+   "gsm8k": {
+    "n": 500,
+    "acc": 0.786
+   },
+   "mmlu": {
+    "n": 500,
+    "acc": 0.856
+   },
+   "bfcl": {
+    "n": 400,
+    "acc": 0.9475
+   },
+   "secs": 3688
+  },
+  "think_ck12": {
+   "model": "ck12",
+   "label": "ck12",
+   "decoding": "greedy, thinking on",
+   "max_tokens_override": 16384,
+   "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.6284658040665434,
+    "prompt_loose": 0.6358595194085028
+   },
+   "gsm8k": {
+    "n": 500,
+    "acc": 0.666
+   },
+   "mmlu": {
+    "n": 500,
+    "acc": 0.832
+   },
+   "bfcl": {
+    "n": 400,
+    "acc": 0.955
+   },
+   "secs": 3839
+  }
+ },
+ "C3_flips": {
+  "mmlu_full": {
+   "n": 14042,
+   "base": 82.3,
+   "ck12": 82.24,
+   "base_right_ck12_wrong": 91,
+   "ck12_right_base_wrong": 83,
+   "sign_p": 0.5958
+  },
+  "think_ifeval": {
+   "n": 541,
+   "base": 75.42,
+   "ck12": 62.85,
+   "base_right_ck12_wrong": 83,
+   "ck12_right_base_wrong": 15,
+   "sign_p": 0.0
+  },
+  "think_gsm8k": {
+   "n": 500,
+   "base": 78.6,
+   "ck12": 66.6,
+   "base_right_ck12_wrong": 75,
+   "ck12_right_base_wrong": 15,
+   "sign_p": 0.0
+  },
+  "think_mmlu": {
+   "n": 500,
+   "base": 85.6,
+   "ck12": 83.2,
+   "base_right_ck12_wrong": 17,
+   "ck12_right_base_wrong": 5,
+   "sign_p": 0.0169
+  },
+  "think_bfcl": {
+   "n": 400,
+   "base": 94.75,
+   "ck12": 95.5,
+   "base_right_ck12_wrong": 0,
+   "ck12_right_base_wrong": 3,
+   "sign_p": 0.25
+  }
+ }
+}

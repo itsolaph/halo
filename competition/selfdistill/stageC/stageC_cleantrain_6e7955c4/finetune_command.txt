@@ -1,0 +1,1 @@
+finetune.command: bash competition/invariantgym/scripts/train.sh

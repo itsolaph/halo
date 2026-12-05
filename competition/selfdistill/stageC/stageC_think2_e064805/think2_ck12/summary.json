@@ -1,0 +1,44 @@
+{
+  "model": "ck12",
+  "label": "ck12",
+  "decoding": "greedy, thinking on",
+  "max_tokens_override": 16384,
+  "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.6210720887245841,
+    "prompt_loose": 0.6266173752310537,
+    "calls": {
+      "finish_stop": 347,
+      "finish_length": 194,
+      "empty_content": 194
+    }
+  },
+  "gsm8k": {
+    "n": 500,
+    "acc": 0.644,
+    "calls": {
+      "finish_stop": 325,
+      "finish_length": 175,
+      "empty_content": 175
+    }
+  },
+  "mmlu": {
+    "n": 500,
+    "acc": 0.834,
+    "calls": {
+      "finish_stop": 466,
+      "finish_length": 34,
+      "empty_content": 34
+    }
+  },
+  "bfcl": {
+    "n": 400,
+    "acc": 0.9475,
+    "calls": {
+      "finish_stop": 397,
+      "finish_length": 3,
+      "empty_content": 3
+    }
+  },
+  "secs": 7140
+}
