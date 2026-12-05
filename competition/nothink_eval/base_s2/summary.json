@@ -1,0 +1,41 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "label": "base",
+  "seed": 2,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "unseen_families": {
+      "episodes": 111,
+      "kill_rate": 0.3843843843843844,
+      "valid_suite": 0.44144144144144143,
+      "compile": 0.6576576576576577,
+      "first_turn_valid": 0.04504504504504504,
+      "kill_rate_if_valid": 0.8707482993197279,
+      "mean_turns": 2.7117117117117115
+    },
+    "curated": {
+      "episodes": 7,
+      "kill_rate": 0.3630952380952381,
+      "valid_suite": 0.42857142857142855,
+      "compile": 0.8571428571428571,
+      "first_turn_valid": 0.0,
+      "kill_rate_if_valid": 0.8472222222222222,
+      "mean_turns": 2.7142857142857144
+    },
+    "real_bugs": {
+      "episodes": 2,
+      "kill_rate": 0.0,
+      "valid_suite": 0.0,
+      "compile": 1.0,
+      "first_turn_valid": 0.0,
+      "kill_rate_if_valid": 0.0,
+      "mean_turns": 3.0
+    }
+  },
+  "secs": 1623
+}
