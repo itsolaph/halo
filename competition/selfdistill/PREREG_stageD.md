@@ -49,3 +49,7 @@ not a replay.
 
 - No new training, no new checkpoint, no change to the adapter or to `submission.yaml` numbers.
 - No pooling of D1 with earlier fresh sets into the headline.
+
+## Target set, fixed before any model ran
+
+191 contracts kept by the generator. `stageD/targets_sha256.txt` lists each file; its own sha256 is `044af42caff395bb89263fe48a5dae14ade48275a50c58ee531a728c01951ca1`.
