@@ -1,0 +1,203 @@
+[
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9030_e493c1",
+  "family": "gen:escrow_fsm",
+  "rec_passed": false,
+  "rec_kill": 0.0,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": false,
+  "b_pass": false,
+  "a_fail": [
+   "invariantEscrow()",
+   "test_DepositFlow()",
+   "test_Fuzz_DepositTime()",
+   "test_Reclaim()"
+  ],
+  "b_fail": [
+   "invariantEscrow()",
+   "test_DepositFlow()",
+   "test_Fuzz_DepositTime()",
+   "test_Reclaim()"
+  ],
+  "n_tests": 11
+ },
+ {
+  "model": "ck12",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9030_e493c1",
+  "family": "gen:escrow_fsm",
+  "rec_passed": true,
+  "rec_kill": 1.0,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": false,
+  "b_pass": false,
+  "a_fail": [
+   "test_Constructor_Revert()"
+  ],
+  "b_fail": [
+   "test_Constructor_Revert()"
+  ],
+  "n_tests": 15
+ },
+ {
+  "model": "r2",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9030_e493c1",
+  "family": "gen:escrow_fsm",
+  "rec_passed": true,
+  "rec_kill": 0.7916666666666666,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": true,
+  "b_pass": true,
+  "a_fail": [],
+  "b_fail": [],
+  "n_tests": 17
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9000_e89545",
+  "family": "gen:escrow_fsm",
+  "rec_passed": false,
+  "rec_kill": 0.0,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": false,
+  "b_pass": false,
+  "a_fail": [
+   "test_DeadlineEnforcement()"
+  ],
+  "b_fail": [
+   "test_DeadlineEnforcement()"
+  ],
+  "n_tests": 8
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9001_1829d9",
+  "family": "gen:escrow_fsm",
+  "rec_passed": false,
+  "rec_kill": 0.0,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": false,
+  "b_pass": false,
+  "a_fail": [
+   "test_IsPastDeadline()",
+   "test_PayIn_Reverts_Expired()"
+  ],
+  "b_fail": [
+   "test_IsPastDeadline()",
+   "test_PayIn_Reverts_Expired()"
+  ],
+  "n_tests": 22
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9002_84c61f",
+  "family": "gen:escrow_fsm",
+  "rec_passed": true,
+  "rec_kill": 0.7083333333333334,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": true,
+  "b_pass": true,
+  "a_fail": [],
+  "b_fail": [],
+  "n_tests": 19
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9003_3cc164",
+  "family": "gen:escrow_fsm",
+  "rec_passed": true,
+  "rec_kill": 0.625,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": true,
+  "b_pass": true,
+  "a_fail": [],
+  "b_fail": [],
+  "n_tests": 10
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9006_dd4465",
+  "family": "gen:escrow_fsm",
+  "rec_passed": true,
+  "rec_kill": 0.5833333333333334,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": true,
+  "b_pass": true,
+  "a_fail": [],
+  "b_fail": [],
+  "n_tests": 14
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9007_cc2b8b",
+  "family": "gen:escrow_fsm",
+  "rec_passed": true,
+  "rec_kill": 0.6666666666666666,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": true,
+  "b_pass": true,
+  "a_fail": [],
+  "b_fail": [],
+  "n_tests": 19
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9009_608a89",
+  "family": "gen:escrow_fsm",
+  "rec_passed": false,
+  "rec_kill": 0.0,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": false,
+  "b_pass": false,
+  "a_fail": [
+   "invariantEscrow()"
+  ],
+  "b_fail": [
+   "invariantEscrow()"
+  ],
+  "n_tests": 17
+ },
+ {
+  "model": "base",
+  "set": "fresh1",
+  "target_id": "gen_escrow_fsm_9010_f1c647",
+  "family": "gen:escrow_fsm",
+  "rec_passed": false,
+  "rec_kill": 0.0,
+  "uses_new_target": true,
+  "status": "ok",
+  "a_pass": false,
+  "b_pass": false,
+  "a_fail": [
+   "test_ReclaimPath()",
+   "test_RolePermissions()",
+   "test_TimeChecks()"
+  ],
+  "b_fail": [
+   "test_ReclaimPath()",
+   "test_RolePermissions()",
+   "test_TimeChecks()"
+  ],
+  "n_tests": 9
+ }
+]

@@ -1,0 +1,38 @@
+== grpo-gemma4-26b-nothink rows 874 train 832 eval 42
+Counter({'reward/compile': 832, 'reward/hollow_tests': 832, 'reward/objective': 832, 'reward/pass': 832, 'reward/repair': 832, 'reward/turn_shaping': 832})
+   reward/compile [(0.0, 217), (0.05, 615)] 
+   reward/hollow_tests [(0.0, 89), (0.15, 3), (0.22, 101), (0.3, 639)] 
+   reward/objective [(0.0, 553), (0.33, 1), (0.54, 2), (0.58, 2), (0.62, 1), (0.67, 3), (0.69, 8), (0.71, 7), (0.75, 8), (0.79, 13), (0.81, 1), (0.83, 6)] ...
+   reward/pass [(0.0, 553), (0.1, 279)] 
+   reward/repair [(-0.06, 600), (-0.03, 169), (-0.0, 63)] 
+   reward/turn_shaping [(0.0, 832)] 
+ pass>0: 279  obj>=0.6: 274  obj>=0.8: 234 obj==1: 128
+ distinct targets all: 78  with good rows: 73  top: [('oz_bit_maps', 13), ('synth_base_codec', 12), ('oz_enumerable_map', 9), ('oz_heap', 8), ('gen_quota_ledger_0017_64dc29', 7)]
+ families good: {'gen_quota_ledger': 32, 'gen_sorted_set': 44, 'gen_bitset_flags': 14, 'gen_multiset_counter': 30, 'synth_matrix2': 1, 'synth_packed_flags': 6, 'gen_vesting_schedule': 11, 'gen_ring_queue': 9, 'synth_token_bucket': 1, 'gen_checkpoint_history': 22, 'oz_checkpoints': 2, 'oz_merkle_proof': 2, 'oz_bit_maps': 13, 'oz_heap': 8, 'gen_versioned_kv': 26, 'oz_circular_buffer': 4, 'synth_bounded_stack': 1, 'gen_min_heap': 16, 'synth_base_codec': 12, 'oz_enumerable_map': 9, 'synth_interval_counter': 5, 'gen_rate_limiter': 6}
+ families all: {'gen_quota_ledger': 56, 'gen_sorted_set': 80, 'gen_bitset_flags': 32, 'gen_multiset_counter': 72, 'synth_matrix2': 16, 'oz_math_lib': 32, 'synth_packed_flags': 8, 'gen_vesting_schedule': 40, 'gen_ring_queue': 48, 'synth_token_bucket': 8, 'gen_checkpoint_history': 64, 'oz_checkpoints': 32, 'oz_merkle_proof': 32, 'oz_bit_maps': 24, 'oz_heap': 24, 'gen_versioned_kv': 64, 'oz_circular_buffer': 24, 'gen_rate_limiter': 48, 'synth_bounded_stack': 24, 'gen_min_heap': 40, 'synth_base_codec': 16, 'oz_enumerable_map': 24, 'synth_interval_counter': 24}
+ assistant turns among pass: {2: 117, 3: 115, 1: 47}
+ role tags: Counter({'user': 827, 'assistant': 827, 'FAIL': 214})
+ completion chars median: 21776
+   SEG [user] Contract file: `src/AllowanceLedger.sol` (import it as "../src/AllowanceLedger.sol").\n\n```solidity\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\n/// @title AllowanceLedger\n/// @notice Abstract quota boo ... 3728
+   SEG [assistant] ```solidity\n// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport {Test} from "forge-std/Test.sol";\nimport "../src/AllowanceLedger.sol";\n\ncontract AllowanceLedgerTest is Test {\n    AllowanceLedger  ... 8482
+   SEG [user] Compilation failed:\nError: Compiler run failed:\nError (3546): Expected type name\n  --> test/Gym.t.sol:15:9:\n   |\n15 |         enum ActionType { Allocate, Use, Authorize, DelegateSpend }\n   |         ^^^^\n\nError (3 ... 435
+   SEG [assistant] ```solidity\n// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport {Test} from "forge-std/Test.sol";\nimport "../src/AllowanceLedger.sol";\n\ncontract AllowanceLedgerTest is Test {\n    AllowanceLedger  ... 5853
+== grpo-gemma4-26b-full rows 714 train 672 eval 42
+Counter({'reward/compile': 672, 'reward/hollow_tests': 672, 'reward/objective': 672, 'reward/pass': 672, 'reward/repair': 672, 'reward/turn_shaping': 672})
+   reward/compile [(0.0, 92), (0.05, 580)] 
+   reward/hollow_tests [(0.0, 10), (0.22, 2), (0.3, 660)] 
+   reward/objective [(0.0, 424), (0.12, 1), (0.21, 1), (0.42, 2), (0.46, 1), (0.67, 6), (0.69, 4), (0.71, 7), (0.75, 7), (0.79, 5), (0.83, 10), (0.88, 14)] ...
+   reward/pass [(0.0, 424), (0.1, 248)] 
+   reward/repair [(-0.06, 483), (-0.03, 119), (-0.0, 70)] 
+   reward/turn_shaping [(0.0, 672)] 
+ pass>0: 248  obj>=0.6: 243  obj>=0.8: 214 obj==1: 107
+ distinct targets all: 65  with good rows: 59  top: [('oz_bit_maps', 16), ('synth_base_codec', 14), ('oz_merkle_proof', 12), ('synth_matrix2', 11), ('gen_vesting_schedule_0014_caddeb', 8)]
+ families good: {'gen_quota_ledger': 24, 'gen_sorted_set': 13, 'gen_bitset_flags': 8, 'gen_multiset_counter': 24, 'synth_matrix2': 11, 'oz_math_lib': 5, 'synth_packed_flags': 3, 'gen_vesting_schedule': 34, 'gen_ring_queue': 6, 'synth_token_bucket': 2, 'gen_checkpoint_history': 8, 'oz_merkle_proof': 12, 'gen_versioned_kv': 17, 'oz_circular_buffer': 3, 'gen_rate_limiter': 25, 'oz_bit_maps': 16, 'synth_base_codec': 14, 'gen_min_heap': 9, 'synth_interval_counter': 1, 'oz_enumerable_map': 5, 'synth_bounded_stack': 1, 'oz_heap': 2}
+ families all: {'gen_quota_ledger': 48, 'gen_sorted_set': 48, 'gen_bitset_flags': 16, 'gen_multiset_counter': 56, 'synth_matrix2': 16, 'oz_math_lib': 32, 'synth_packed_flags': 8, 'gen_vesting_schedule': 40, 'gen_ring_queue': 40, 'synth_token_bucket': 8, 'gen_checkpoint_history': 64, 'oz_checkpoints': 32, 'oz_merkle_proof': 24, 'oz_heap': 16, 'gen_versioned_kv': 48, 'oz_circular_buffer': 16, 'gen_rate_limiter': 48, 'synth_bounded_stack': 16, 'oz_bit_maps': 16, 'synth_base_codec': 16, 'gen_min_heap': 32, 'synth_interval_counter': 16, 'oz_enumerable_map': 16}
+ assistant turns among pass: {2: 110, 1: 70, 3: 68}
+ role tags: Counter({'user': 799, 'assistant': 799, 'FAIL': 313})
+ completion chars median: 70961
+   SEG [user] Contract file: `src/AllowanceLedger.sol` (import it as "../src/AllowanceLedger.sol").\n\n```solidity\n// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\n/// @title AllowanceLedger\n/// @notice Abstract quota boo ... 3728
+   SEG [assistant] ```solidity\n// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport {Test} from "forge-std/Test.sol";\nimport {Assert} from "forge-std/Assert.sol";\nimport "../src/AllowanceLedger.sol";\n\ncontract Allow ... 33946
+   SEG [user] Compilation failed:\nError: Compiler run failed:\nError (6275): Source "lib/forge-std/src/Assert.sol" not found: File not found. Searched the following locations: "/tmp/igym_ju9aifls".\nParserError: Source "lib/forge ... 915
+   SEG [assistant] ```solidity\n// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\nimport {Test} from "forge-std/Test.sol";\nimport "../src/AllowanceLedger.sol";\n\ncontract AllowanceLedgerTest is Test {\n    AllowanceLedger  ... 17034

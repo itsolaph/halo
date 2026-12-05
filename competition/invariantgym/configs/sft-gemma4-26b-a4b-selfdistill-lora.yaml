@@ -1,0 +1,53 @@
+# Self-distillation SFT: Gemma-4 26B-A4B LoRA on the policy's own verified GRPO rollouts
+# (data/selfdistill, built by `python -m invariantgym.make_selfdistill`).
+# Launch (1 GPU, from the Halo repo root):
+#   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py \
+#     configs/sft-gemma4-26b-a4b-selfdistill-lora.yaml
+
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+# Thinking-off rendering of Halo's Gemma 4 template, so a training row matches what the served model sees.
+chat_template: configs/gemma4-nothink-sft.jinja
+force_chat_template: true
+moe_balancing: none
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset: ./data/selfdistill/hf
+conversation_field: messages
+assistant_message_template: "<|turn>model\n"
+# Repair rows carry failed attempts as context; only the final passing file is a target.
+train_on_last_assistant_only: true
+
+# --- LoRA (same shape as the GRPO adapter) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 3.0
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+
+# --- Sequence Length & Packing ---
+max_length: 8192
+packing: true
+
+# --- Output ---
+output_dir: checkpoints/sft-gemma4-26b-a4b-selfdistill-lora
+eval_strategy: epoch
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: []
+remove_unused_columns: false
+dataloader_num_workers: 2

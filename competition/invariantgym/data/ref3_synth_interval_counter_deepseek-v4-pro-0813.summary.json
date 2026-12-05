@@ -1,0 +1,11 @@
+{
+ "model": "deepseek/deepseek-v4-pro-0813",
+ "episodes": 1,
+ "first_try_compile": 1.0,
+ "first_try_pass": 1.0,
+ "compile": 1.0,
+ "pass": 1.0,
+ "kill_rate_all": 1.0,
+ "kill_rate_if_pass": 1.0,
+ "mean_reward": 1.15
+}

@@ -1,0 +1,11 @@
+{
+ "model": "google/gemma-4-26b-a4b-it",
+ "episodes": 48,
+ "first_try_compile": 0.1875,
+ "first_try_pass": 0.0625,
+ "compile": 0.6458333333333334,
+ "pass": 0.3333333333333333,
+ "kill_rate_all": 0.3003472222222222,
+ "kill_rate_if_pass": 0.9010416666666666,
+ "mean_reward": 0.31472222222222224
+}

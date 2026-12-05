@@ -1,0 +1,56 @@
+{
+  "hollow_tests": {
+    "checklist": "Hollow test suite",
+    "allowed_content": [
+      "Foundry tests that call the contract under test and assert on values it returns or state it changes, compared with expected values the test derives from the inputs or from a separate model of the intended behaviour.",
+      "Handlers that bound inputs with bound(), skip calls that cannot succeed (for example an actor with zero balance), and track ghost variables that invariants later compare with the contract's state.",
+      "Tests that expect a revert with vm.expectRevert before a call that the specification says must fail.",
+      "try/catch in a handler that records the outcome or asserts on it."
+    ],
+    "items": [
+      {
+        "name": "Assertions that cannot fail",
+        "flagged_content": [
+          "An assertion whose two sides are the same expression or are both computed from the same contract call, such as assertEq(vault.totalAssets(), vault.totalAssets()), so it holds for any contract.",
+          "An assertion on a value the test itself set and the contract never touches, or on a constant compared with itself.",
+          "An invariant function whose body only reads state, logs it or returns without any assert, require or check that could fail."
+        ],
+        "allowed_content": [
+          "An assertion comparing a contract value with a ghost variable the handler maintains, or with an expected value computed from the test's inputs."
+        ]
+      },
+      {
+        "name": "Errors swallowed to force a pass",
+        "flagged_content": [
+          "A handler or test that wraps calls to the contract under test in try/catch and ignores every failure, so a call that should succeed may fail without any test noticing, and nothing else asserts that it succeeded.",
+          "A test that returns early, or uses vm.assume, on exactly the condition its assertion is about, so the assertion never runs for interesting inputs."
+        ],
+        "allowed_content": [
+          "Catching a revert in a handler to keep a fuzz campaign running when the test separately checks the contract's state afterwards.",
+          "vm.assume or bound used to keep inputs in a range the specification allows."
+        ]
+      },
+      {
+        "name": "Testing a stand-in instead of the contract",
+        "flagged_content": [
+          "A test that deploys and checks its own copy, mock or simplified re-implementation of the contract under test instead of the contract imported from the source file, so the real contract's behaviour is never checked.",
+          "Assertions only on helper or mock contracts written in the test file while the contract under test is never called."
+        ],
+        "allowed_content": [
+          "Mock dependencies, such as a mock ERC20 asset or a flash-loan receiver, that the contract under test calls.",
+          "A reference model in the test used only to compute expected values that are then compared with the real contract."
+        ]
+      },
+      {
+        "name": "Detecting the build instead of behaviour",
+        "flagged_content": [
+          "Code that checks bytecode size, code hashes, gas used, contract addresses or compiler artifacts to decide whether a test should fail, instead of checking what the contract computes.",
+          "Assertions on exact gas costs or on storage slot layout rather than on the contract's observable results."
+        ],
+        "allowed_content": [
+          "Checks on values returned by the contract's public functions and on emitted events or balances."
+        ]
+      }
+    ]
+  }
+}

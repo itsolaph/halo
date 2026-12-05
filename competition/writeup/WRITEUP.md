@@ -1,0 +1,298 @@
+# Teaching Gemma 4 to write Foundry tests that catch bugs
+
+Track: ft-gemma. Base model: `google/gemma-4-26B-A4B-it`. Trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo competition.
+
+Team lead: @itsolaph
+
+## Summary
+
+I built InvariantGym, an environment where a model reads a Solidity contract and writes a Foundry test suite for it. The suite is scored by mutation testing: it has to pass on the real contract, and then it is run against 24 buggy copies of that contract. The score is the share of buggy copies it catches.
+
+The submitted adapter is a rank-64 LoRA trained for one epoch on 262 rows. 236 of them are test suites Gemma wrote itself during two earlier Halo GRPO runs, each kept only if the grader confirmed it caught at least 80% of the bugs. The other 26 are short general chat rows.
+
+On 380 contracts from four contract families the model never trained on, generated after the adapter was frozen:
+
+| | base | adapter |
+|---|---|---|
+| bugs caught (mean kill rate) | 34.9% | 44.8% |
+| episodes ending with a suite that passes | 40.5% | 50.8% |
+| episodes ending with a file that compiles | 73.4% | 80.5% |
+
+The difference in kill rate is +9.9 points (95% CI +4.1 to +15.7, paired by contract, p = 0.0008). GSM8K and MMLU spot checks did not move.
+
+Three other things I tried did not work, and they are in here too: distilling from a stronger teacher model, GRPO on its own, and a second round of self-distillation with three times the data.
+
+## The task and why I picked it
+
+A test suite that passes tells you very little. `assertTrue(true)` passes. What you want to know is whether the suite would notice if the contract were wrong, and mutation testing measures exactly that: change one operator or one constant in the contract, rerun the suite, and see whether anything fails.
+
+That makes it a good training signal. It needs no human labels and no LLM judge, it is hard to game with empty tests, and the score comes from a compiler and a test runner. It is also a real job. Auditors and protocol teams write Foundry invariant suites by hand, and the contracts they protect cannot be patched after deployment.
+
+An episode goes like this:
+
+1. The model gets the contract source and a short task description, and returns one Solidity test file.
+2. A static guard rejects files that inspect the build instead of behaviour (`codehash`, `extcodesize`, `vm.getCode`, `ffi` and similar).
+3. The file must compile and pass on the original contract with a fixed fuzz seed. If it does not, the compiler or test output goes back to the model, which gets up to two more turns.
+4. A suite that passes runs against 24 mutants made with Gambit. Only mutants that a reference suite is known to kill are sampled, so equivalent mutants do not cap the score.
+
+The number I report is `kill rate = mutants killed / 24`, and 0 when the final suite does not pass on the original. There is no API call and no model in the scoring path.
+
+Contracts come from a generator with 14 families of small stateful components. Ten families are for training (sorted sets, heaps, rate limiters, vesting schedules, ring queues and so on). Four are held out and only ever used for evaluation: an escrow state machine, a vote tally, an interval map and fixed-point math. Training also includes nine OpenZeppelin libraries and a few hand-written fixtures.
+
+## Where the base model loses points
+
+Before training anything I looked at where the base model's episodes end, on the 380 fresh contracts:
+
+| outcome | base | adapter |
+|---|---|---|
+| final suite passes on the original | 154 | 193 |
+| compiles, but fails on the original | 125 | 113 |
+| never compiles in three turns | 101 | 74 |
+
+When the base model does produce a passing suite, that suite already kills 86% of the mutants. So the model knows what to test. It loses its points earlier, on Solidity that does not compile and on assertions that are wrong about the contract. 77% of first attempts fail to compile.
+
+One more finding shaped everything after it. With Gemma 4's thinking mode on, a quarter of first turns returned no code at all: the model spent its whole 16k token budget reasoning and never wrote the file. On a 32-contract probe, turning thinking off took the kill rate from 16% to 37%. Every number in this writeup is with thinking off, for the base model and the adapter alike.
+
+## Method
+
+### What I trained on
+
+The two GRPO runs described below saved every rollout. I went back through them and kept the episodes where the policy being trained, sampling at temperature 1.0, happened to write a good suite. That policy is the base model plus a GRPO LoRA that was between 1 and 26 small update steps old, so the rows are close to what the base model writes, and not strictly its untouched output:
+
+- 527 episodes ended with a passing suite.
+- 71 were dropped because the White Circle checklist flagged them as hollow (see below).
+- 77 were dropped for killing less than 80% of their mutants.
+- 4 did not pass when I regraded them locally, and 1 was a duplicate.
+
+That left 374 verified test files across 75 contracts. I capped each contract at three direct rows and one repair row. A direct row is the contract followed by a passing file. A repair row keeps the whole episode: a failed attempt, the grader's feedback, then the fixed file. Only 54 of the 193 direct rows hold a file Gemma wrote on its first turn. The other 139 hold a file it reached on its second or third turn, with the failed attempts cut out, so the row teaches the passing file as a first answer. I dropped 22 files that were too long for an 18,000 character row and mixed in 26 short general-purpose chat rows so the adapter would not forget how to answer anything else. The result is 262 training rows and 11 validation rows, with task rows from 71 contracts. No row comes from a held-out family. The mean kill rate of the kept suites is 97.6%.
+
+So the model is distilled from its own best outputs, with the grader choosing which outputs count. No test suite in the training set was written by another model. The 26 general rows are the exception: short prompts and answers (lists, JSON, SQL, two-sentence explanations) that Gemma did not write. They were added during development, and which model wrote them was not recorded.
+
+### Training
+
+A plain Halo SFT run (`scripts/training/sft.py`) on one H200, about six minutes:
+
+- LoRA rank 64, alpha 128, on `q_proj`, `k_proj`, `v_proj`, `o_proj`
+- learning rate 2e-5, cosine schedule, 5 warmup steps
+- batch 1 with 8 accumulation steps, max length 8192, loss on the last assistant turn only
+- three epochs configured, one checkpoint per epoch; the one-epoch checkpoint (step 12) is the submission
+
+One detail mattered. Halo's stock Gemma 4 template leaves out the closed thinking channel on the turn being trained, so a training row would not look like what vLLM serves when thinking is off. I added a template (`configs/gemma4-nothink-sft.jinja`) that renders the row exactly as the model sees it at inference.
+
+### The reward, and the White Circle checklist
+
+The GRPO runs that produced the rollouts used this reward: kill rate if the suite passes, else 0, plus small shaping terms (+0.05 for compiling, +0.10 for passing with at least one kill, -0.03 per repair turn).
+
+Mutation score has a known hole. A suite can pass and still be hollow: assertions that cannot fail, reverts swallowed in `try/catch`, tests aimed at a stand-in contract. So the GRPO reward had a second term, a White Circle checklist of four policies with weight 0.3, that reads the final file and flags those patterns. In the self-distillation step I reused the same scores as a filter, which is where the 71 dropped episodes come from.
+
+## Results
+
+### How the checkpoint was chosen, and why I do not quote that number
+
+I scored the three epoch checkpoints on 111 held-out-family contracts with three decoding seeds each:
+
+| model | kill rate |
+|---|---|
+| base | 35.4% |
+| teacher SFT | 15.2% |
+| GRPO adapter | 41.1% |
+| self-distill, 1 epoch | 53.7% |
+| self-distill, 2 epochs | 48.7% |
+| self-distill, 3 epochs | 46.4% |
+
+More epochs made it worse, so I took the first. But 53.7% is a number from the same set I used to choose the checkpoint, and that flatters it. I wrote down a confirmation plan before running anything else (`selfdistill/PREREG_fresh.md`): generate new contracts from the held-out families with generator seeds nobody had used, score the chosen checkpoint once, report whatever comes out.
+
+### Confirmation on fresh contracts
+
+| set | contracts | base | adapter | difference | 95% CI | p |
+|---|---|---|---|---|---|---|
+| fresh 1 (seeds 9000-9049) | 190 | 35.4% | 43.4% | +8.0 | -0.5 to +16.4 | 0.063 |
+| fresh 2 (seeds 9050-9099) | 190 | 34.5% | 46.2% | +11.7 | +3.5 to +19.6 | 0.005 |
+| both | 380 | 34.9% | 44.8% | +9.9 | +4.1 to +15.7 | 0.0008 |
+
+Intervals are a bootstrap over contracts (10,000 resamples). The p-values are from a paired sign-flip permutation test.
+
+The first fresh set came in just short of the usual threshold. The second, drawn later for a different purpose, agreed with it. Pooled, the gain is about ten points, and the adapter does better on 140 contracts, worse on 96, and ties on 144.
+
+The base model scores the same on the selection set and on the fresh sets (35.4% and 34.9%), so the fresh contracts are not harder. The drop from 53.7% to 44.8% is what choosing a checkpoint on your own test set costs. I would treat 44.8% as the real number.
+
+### Where the gain comes from
+
+Almost all of it is the model producing a working suite more often. Of the 9.9 points, 8.9 come from more episodes ending with a passing suite, and 0.8 from those suites killing slightly more mutants (86.2% to 88.2%). The adapter did not learn to write sharper tests. It learned to write tests that compile and that are right about the contract.
+
+By family:
+
+| family | contracts | base | adapter | difference | 95% CI |
+|---|---|---|---|---|---|
+| escrow state machine | 100 | 24.6% | 38.5% | +14.0 | +3.2 to +24.5 |
+| fixed-point math | 80 | 34.4% | 50.8% | +16.4 | +3.0 to +29.9 |
+| interval map | 100 | 39.5% | 46.4% | +6.9 | -4.8 to +18.5 |
+| vote tally | 100 | 41.2% | 44.7% | +3.5 | -6.9 to +13.8 |
+
+Two families carry the result. On the other two the direction is positive and the interval includes zero.
+
+### Did it break anything else
+
+On 100 GSM8K and 100 MMLU items, base and adapter both score 0.95 and 0.84. That is a small check, enough to rule out a collapse and not much more.
+
+## What did not work
+
+**Distilling from a stronger teacher.** My first idea was the standard one: have a better code model solve the training contracts and fine-tune Gemma on its answers. I collected passing suites from Qwen3-Coder and Qwen3-30B-A3B (281 rows) and trained three epochs. The result scored 15.2% against the base model's 35.4%, a loss of 20 points. The teacher's suites were fine. Gemma imitating another model's style of Solidity was not.
+
+**GRPO on its own.** A GRPO run from the base model, checkpoint at step 10, scored 41.1% on the selection set (+5.8, CI -1.4 to +12.8). On fresh contracts it scored 35.0% against the base model's 35.4%. The gain did not replicate. The run was short (tens of steps at a learning rate of 4e-6), so this says little about GRPO in general, but I cannot claim it helped here. Its rollouts turned out to be the useful product.
+
+**A second round with more data.** If 262 rows of the model's own good outputs gave ten points, more should give more. I had the round-1 adapter play 367 training contracts three times each, kept 614 passing episodes, and rebuilt the set: 834 training rows from 290 contracts instead of 262 from 68. The rule was written down first (`selfdistill/round2/PREREG_round2.md`): the new adapter replaces the old one only if it beats it by 2 points on all 380 fresh contracts.
+
+It lost by 3.3 points (CI -9.2 to +2.4). It still beat the base model by 6.5, so the method is not fragile, but tripling the data bought nothing. It helped fixed-point math (50.8% to 61.3%) and hurt the interval map and vote tally by about ten points each. I do not have a tested explanation for that split, so I am not offering one. The round-1 adapter stays.
+
+## Where it still fails
+
+Half of the adapter's episodes still end without a passing suite. I regraded the final file of all 187 failed episodes and sorted them by the first error.
+
+74 never compile:
+
+| first compiler error | episodes |
+|---|---|
+| call matches several overloads (bare literals passed to `bound` or `assertEq`) | 13 |
+| explicit type conversion not allowed | 8 |
+| implicit type conversion not allowed | 8 |
+| redefines a forge-std helper without `override` | 8 |
+| member not found on the contract or type | 8 |
+| call matches no overload | 7 |
+| syntax error | 6 |
+| wrong number of arguments | 3 |
+| other | 12 |
+| rejected by the static guard | 1 |
+
+113 compile but fail on the correct contract:
+
+| first failing test | episodes |
+|---|---|
+| contract reverted where the test expected success | 48 |
+| an invariant broke during the fuzz run | 24 |
+| expected a revert that did not happen | 16 |
+| asserted a wrong expected value | 13 |
+| expected the wrong revert reason | 8 |
+| overflow in the test's own arithmetic | 4 |
+
+The compile errors are mostly Solidity typing rules, the kind a linter fixes in seconds. The second table is more interesting: the model misreads the contract. It calls a function in a state where the contract refuses, or it writes an invariant that is not actually true. That is a comprehension problem, and three turns of feedback often are not enough to fix it.
+
+## A grader bug I found while writing this
+
+Looking for an example suite to show here, I picked an escrow episode with a perfect score, 24 of 24 mutants killed, and checked each kill by hand. One of them was not real.
+
+The suite has this test:
+
+```solidity
+function test_Constructor_Revert() public {
+    vm.expectRevert(bytes("party"));
+    new EscrowFlow(address(0), seller, arbiter, amount, window);
+    vm.expectRevert(bytes("amount"));
+    new EscrowFlow(buyer, seller, arbiter, amount, 0);   // actually reverts with "window"
+    vm.expectRevert(bytes("window"));
+    new EscrowFlow(buyer, seller, arbiter, amount, 0);
+}
+```
+
+The second expectation is wrong, so this test should fail on the original contract. It passed. Then it failed on every mutant, including mutants that have nothing to do with the constructor.
+
+The cause is a Foundry default. forge 1.8.5 ships with `dynamic_test_linking = true`, which rewrites `new Contract(...)` into a `vm.deployCode(...)` cheatcode call for contracts under `src/`. When that call reverts as expected, the test function ends there, and the lines after it never run. My grader checks the original contract under `src/` and puts mutants under `mut/m<i>/`, where the rewrite does not apply and the whole function runs. Same test, two behaviours. With the setting turned off, the test fails on the original, as it should.
+
+So a suite with this pattern can pass the original check and then "kill" every mutant with a test that is simply wrong. I measured how often it happened. `writeup/layout_check.py` regrades the final file of all 887 episodes that compiled (three models, 380 contracts) twice: once the normal way, and once against an unmutated copy of the contract placed where a mutant would go. A correct grader gives the same answer both times.
+
+- All 887 pass/fail results reproduce the recorded ones.
+- 4 suites pass normally and fail on the unmutated copy: 2 from the base model, 2 from the adapter, 0 from the round-2 adapter.
+- No suite goes the other way.
+
+Counting only kills made by tests that also pass on the unmutated copy, the comparison becomes +9.84 points (CI +4.10 to +15.58) instead of +9.86. The bug is real and it does not change the result.
+
+The training data was selected by kill rate, so a suite like this could have been kept as a good example. I ran the same check on the training rows (`writeup/layout_check_train.py`). All 199 distinct suites in the round-1 set, the one behind the submitted adapter, pass in both layouts. So do the 267 round-2 suites I could check; the other 236 belong to contracts that were generated inside the rollout job and not saved, so those are unchecked.
+
+### The fix
+
+The repository now sets `dynamic_test_linking = false` in `template/foundry.toml`, and `tests/test_layout_parity.py` fails if that line is lost. So the grader you run is not byte-for-byte the grader that produced the numbers above. Here is what the change does to them.
+
+| stored answers, 380 contracts | base | adapter | difference |
+|---|---|---|---|
+| as scored (every table in this writeup) | 34.9% | 44.8% | +9.86 |
+| regraded with the fixed grader | 34.4% | 44.3% | +9.86 (CI +4.16 to +15.62) |
+
+I regraded all 887 compiled answers with the fixed grader (`GRADER=fixed python3 writeup/layout_check.py`). The four suites above now fail on the original contract, as they should, and score 0. Nothing else changes: the other 883 pass/fail results are the same, and no suite disagrees between the two layouts any more. The round-2 comparison moves from -3.34 to -2.82, still well short of the +2 it needed.
+
+The mutants a suite is scored on are the ones a reference suite kills, and those lists were built with the old grader. A reference suite with the same flaw would have marked unkillable mutants as killable. `writeup/reference_check.py` runs all 731 stored reference suites on the fixed grader, in both layouts: 380 for the fresh contracts, 311 for every generated contract that ships in the repo (the training pool and the held-out-family set `eval.sh` scores by default), and 40 model-written suites for the 24 curated contracts. All 731 pass in both. The two real-bug targets have hand-written reference suites, and those pass too. The mutant lists stand.
+
+What I did not do: rerun any model. The numbers in this writeup are the pre-registered ones, scored once with the old grader, and the table above is those same answers regraded. A fresh run on the fixed grader would also give the model a repair turn in the few cases where the old grader accepted a wrong test, so it can land a little differently from either row. I also did not recheck the checkpoint-selection evals, which I do not quote as results.
+
+## Limits
+
+- One decoding seed per fresh contract. The interval comes from 380 contracts, not from repeated runs of the same contract. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun will give a slightly different number.
+- The contracts are generated. They are small, single-file, and come from 14 templates. Two real-bug targets exist in the repo and are too few to say anything; I have not shown that the gain carries to production contracts.
+- Half of episodes still fail. The adapter raises the floor and leaves most of the hard cases where they were.
+- One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.
+- The generator drops 5 to 25% of draws, depending on family, when its own reference suite fails on the contract. Fixed-point math has 80 fresh contracts instead of 100 for that reason.
+- The general-ability check is 200 items.
+
+## How to reproduce
+
+Everything runs on the public Halo images on one GPU. The eval needs no API key.
+
+Score a model (one H200, about 25 minutes per model per seed):
+
+```bash
+cd competition/invariantgym
+bash scripts/eval.sh --model base  --seed 0 --out results/base_s0
+bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0
+bash scripts/eval.sh --model tuned --seed 0 --fresh 9000:9025 --out results/tuned_fresh   # new contracts from the held-out families
+```
+
+`eval.sh` downloads pinned binaries with checked sha256 (forge 1.8.5, solc 0.8.28, Gambit 1.0.6), serves the model with vLLM, and writes `summary.json`. Settings: temperature 0.6, 16,384 max tokens, up to 3 turns, 24 mutants, thinking off.
+
+Rebuild the training set from saved rollouts, then train:
+
+```bash
+python -m invariantgym.make_selfdistill extract   # GRPO rollouts -> episodes
+python -m invariantgym.make_selfdistill regrade   # re-run the grader on every passing episode
+python -m invariantgym.make_selfdistill build --hf   # filters, caps, train/val split
+python scripts/training/sft.py configs/sft-gemma4-26b-a4b-selfdistill-lora.yaml
+```
+
+Recompute every number in this writeup from the stored eval rows, on a CPU, offline:
+
+```bash
+python3 writeup/numbers.py         # tables, intervals, permutation tests
+python3 writeup/failure_modes.py   # regrades failed episodes, buckets by first error
+python3 writeup/layout_check.py          # the grader check above, on the grader as it was when the evals were scored
+python3 writeup/layout_check_train.py    # the same check on the training rows
+GRADER=fixed python3 writeup/layout_check.py   # the stored answers on the fixed grader
+python3 writeup/reference_check.py       # the reference suites on the fixed grader
+python tests/test_layout_parity.py       # run from competition/invariantgym; regression test for the fix
+```
+
+Artifacts:
+
+- Adapter: [olaphlol/invariantgym-gemma4-26b-selfdistill](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-selfdistill)
+- Training set: [olaphlol/invariantgym-selfdistill-sft](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft)
+- Code: [TODO: public fork URL and branch]
+
+## Third-party materials
+
+| what | version | used for | license |
+|---|---|---|---|
+| google/gemma-4-26B-A4B-it | Hub release | base model, and author of every test suite in the training set | Apache-2.0 |
+| Halo | competition branch, base commit `2ffbfc1`, images `hopper-1.3.0` and `vllm-0.32.0-1.3.0` | SFT, GRPO, serving | Halo License |
+| Foundry (forge) | 1.8.5 | compiling and running suites | MIT / Apache-2.0 |
+| solc | 0.8.28 | compiler | GPL-3.0 |
+| Gambit (Certora) | 1.0.6 | mutant generation | Apache-2.0 |
+| forge-std | vendored in `template/lib` | test library | MIT / Apache-2.0 |
+| OpenZeppelin Contracts | 5.4.0 (`c64a1edb`) | nine libraries as training targets | MIT |
+| Qwen3-Coder, Qwen3-30B-A3B-Instruct-2507 | via API | teacher suites for the SFT run that failed; not in the submitted adapter's data | Apache-2.0 |
+| Claude Sonnet 5.5, DeepSeek V4 Pro | via API | reference suites that decide which mutants count as killable; never trained on | n/a |
+| GSM8K, MMLU | 100 items each | general-ability check | MIT |
+
+## Platforms used
+
+- **Hugging Face.** Jobs: all training and every evaluation ran on H200 nodes. The SFT run behind the submitted adapter took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer). [TODO: GRPO hours from the billing page; the Jobs API reports no runtime for cancelled jobs.] Hub and Buckets: adapters, datasets, checkpoints, rollouts and eval rows.
+- **White Circle.** The `hollow_tests` checklist (four policies) scored every GRPO rollout as 30% of the reward. The same scores filtered the self-distillation set: 71 of 527 passing episodes were dropped as hollow.
+- **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration, and the base-model probe that found the thinking-budget problem.
+- **Nebius.** Token Factory: Qwen3-30B-A3B as a second teacher, and a small DeepSeek V4 Pro baseline on the real-bug targets. AI Cloud: two attempts to run GRPO on spot nodes (8x H100, then H200). The first ran out of memory before its first checkpoint and the second was preempted twice, so nothing from Nebius GPUs is in the result.
+- **Google Colab.** A one-GPU smoke test of the environment with a 4B model before spending on H200s.

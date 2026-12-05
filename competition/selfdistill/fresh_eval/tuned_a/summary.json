@@ -1,0 +1,23 @@
+{
+  "model": "tuned",
+  "label": "tuned",
+  "seed": 0,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 93,
+      "kill_rate": 0.34050179211469533,
+      "valid_suite": 0.40860215053763443,
+      "compile": 0.7526881720430108,
+      "first_turn_valid": 0.021505376344086023,
+      "kill_rate_if_valid": 0.8333333333333334,
+      "mean_turns": 2.795698924731183
+    }
+  },
+  "secs": 653
+}

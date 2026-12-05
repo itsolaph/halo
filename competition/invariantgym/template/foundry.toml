@@ -1,0 +1,32 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+offline = true
+optimizer = false
+ffi = false
+fs_permissions = []
+always_use_create_2_factory = false
+gas_reports = []
+# Per-call gas cap (mainnet block scale): an unbounded fuzz loop runs out of gas in milliseconds instead of
+# holding the grader until its wall-clock timeout.
+gas_limit = 30000000
+# forge >= 1.3 rewrites `new C(...)` into a vm.deployCode cheatcode call for contracts under src/ when this is on
+# (the default). An expected revert then ends the test function early, so a test can pass on src/ and fail on the
+# same contract placed under mut/. Off, both layouts run the test the same way.
+dynamic_test_linking = false
+
+[lint]
+lint_on_build = false
+
+[fuzz]
+runs = 128
+seed = "0x1"
+
+[invariant]
+runs = 32
+depth = 25
+fail_on_revert = false
+# Failing invariants shrink for up to 5000 runs by default (~55 s seen); the reward only needs pass/fail.
+shrink_run_limit = 200

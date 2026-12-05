@@ -1,0 +1,13 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib", "vendor"]
+offline = true
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/contracts/=vendor/openzeppelin-contracts/contracts/",
+  "solady/=vendor/solady/src/",
+  "solmate/=vendor/solmate/src/",
+]
+[lint]
+lint_on_build = false

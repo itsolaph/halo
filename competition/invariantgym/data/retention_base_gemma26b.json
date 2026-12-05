@@ -1,0 +1,113 @@
+{
+  "model": "google/gemma-4-26b-a4b-it",
+  "overall": 0.95,
+  "n": 20,
+  "categories": {
+    "general_knowledge": 1.0,
+    "instruction_following": 1.0,
+    "math": 0.8,
+    "tool_schema": 1.0
+  },
+  "details": [
+    {
+      "id": "if_bullets",
+      "category": "instruction_following",
+      "passed": true
+    },
+    {
+      "id": "if_json_only",
+      "category": "instruction_following",
+      "passed": true
+    },
+    {
+      "id": "if_no_letter_e",
+      "category": "instruction_following",
+      "passed": true
+    },
+    {
+      "id": "if_uppercase_word",
+      "category": "instruction_following",
+      "passed": true
+    },
+    {
+      "id": "if_csv_three",
+      "category": "instruction_following",
+      "passed": true
+    },
+    {
+      "id": "gk_capital",
+      "category": "general_knowledge",
+      "passed": true
+    },
+    {
+      "id": "gk_http_404",
+      "category": "general_knowledge",
+      "passed": true
+    },
+    {
+      "id": "gk_boiling",
+      "category": "general_knowledge",
+      "passed": true
+    },
+    {
+      "id": "gk_tcp_port",
+      "category": "general_knowledge",
+      "passed": true
+    },
+    {
+      "id": "gk_element_fe",
+      "category": "general_knowledge",
+      "passed": true
+    },
+    {
+      "id": "math_arith",
+      "category": "math",
+      "passed": true
+    },
+    {
+      "id": "math_pct",
+      "category": "math",
+      "passed": true
+    },
+    {
+      "id": "math_linear",
+      "category": "math",
+      "passed": true
+    },
+    {
+      "id": "math_mod",
+      "category": "math",
+      "passed": true
+    },
+    {
+      "id": "math_ratio",
+      "category": "math",
+      "passed": false
+    },
+    {
+      "id": "tool_search",
+      "category": "tool_schema",
+      "passed": true
+    },
+    {
+      "id": "tool_read_file",
+      "category": "tool_schema",
+      "passed": true
+    },
+    {
+      "id": "tool_weather",
+      "category": "tool_schema",
+      "passed": true
+    },
+    {
+      "id": "tool_sql",
+      "category": "tool_schema",
+      "passed": true
+    },
+    {
+      "id": "tool_git",
+      "category": "tool_schema",
+      "passed": true
+    }
+  ]
+}

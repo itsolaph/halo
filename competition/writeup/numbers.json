@@ -1,0 +1,684 @@
+{
+ "old": {
+  "base": {
+   "targets": 111,
+   "episodes": 333,
+   "kill": 0.3536036036036036,
+   "valid": 0.4114114114114114,
+   "compile": 0.7177177177177178,
+   "first_turn_valid": 0.057057057057057055,
+   "first_turn_compile_fail": 0.7717717717717718,
+   "kill_if_valid": 0.8594890510948905,
+   "mutants_killed_per_episode": 8.486486486486486,
+   "mean_turns": 2.720720720720721,
+   "all_three_turns": 0.7777777777777778,
+   "mean_secs": 194.52642642642644,
+   "outcome": {
+    "valid": 137,
+    "compiles_fails_on_original": 102,
+    "never_compiles": 94
+   }
+  },
+  "teacher_sft": {
+   "targets": 111,
+   "episodes": 333,
+   "kill": 0.15165165165165165,
+   "valid": 0.16216216216216217,
+   "compile": 0.5675675675675675,
+   "first_turn_valid": 0.039039039039039033,
+   "first_turn_compile_fail": 0.8168168168168168,
+   "kill_if_valid": 0.9351851851851852,
+   "mutants_killed_per_episode": 3.6396396396396398,
+   "mean_turns": 2.8618618618618616,
+   "all_three_turns": 0.9009009009009009,
+   "mean_secs": 229.6966966966967,
+   "outcome": {
+    "valid": 54,
+    "compiles_fails_on_original": 135,
+    "never_compiles": 144
+   }
+  },
+  "grpo": {
+   "targets": 111,
+   "episodes": 333,
+   "kill": 0.4114114114114114,
+   "valid": 0.46846846846846846,
+   "compile": 0.7657657657657657,
+   "first_turn_valid": 0.05405405405405406,
+   "first_turn_compile_fail": 0.7867867867867868,
+   "kill_if_valid": 0.8782051282051282,
+   "mutants_killed_per_episode": 9.873873873873874,
+   "mean_turns": 2.7177177177177176,
+   "all_three_turns": 0.7717717717717718,
+   "mean_secs": 189.67207207207207,
+   "outcome": {
+    "valid": 156,
+    "compiles_fails_on_original": 99,
+    "never_compiles": 78
+   }
+  },
+  "ck12": {
+   "targets": 111,
+   "episodes": 333,
+   "kill": 0.5365365365365365,
+   "valid": 0.5915915915915916,
+   "compile": 0.8678678678678678,
+   "first_turn_valid": 0.10810810810810811,
+   "first_turn_compile_fail": 0.6756756756756757,
+   "kill_if_valid": 0.9069373942470389,
+   "mutants_killed_per_episode": 12.876876876876876,
+   "mean_turns": 2.5075075075075075,
+   "all_three_turns": 0.6156156156156156,
+   "mean_secs": 188.44144144144144,
+   "outcome": {
+    "valid": 197,
+    "compiles_fails_on_original": 92,
+    "never_compiles": 44
+   }
+  },
+  "ck24": {
+   "targets": 111,
+   "episodes": 333,
+   "kill": 0.4871121121121121,
+   "valid": 0.5345345345345345,
+   "compile": 0.852852852852853,
+   "first_turn_valid": 0.10810810810810811,
+   "first_turn_compile_fail": 0.7087087087087087,
+   "kill_if_valid": 0.9112827715355806,
+   "mutants_killed_per_episode": 11.69069069069069,
+   "mean_turns": 2.4924924924924925,
+   "all_three_turns": 0.6006006006006006,
+   "mean_secs": 188.81651651651651,
+   "outcome": {
+    "valid": 178,
+    "compiles_fails_on_original": 106,
+    "never_compiles": 49
+   }
+  },
+  "ck36": {
+   "targets": 111,
+   "episodes": 333,
+   "kill": 0.46383883883883886,
+   "valid": 0.5135135135135135,
+   "compile": 0.8438438438438439,
+   "first_turn_valid": 0.1111111111111111,
+   "first_turn_compile_fail": 0.6726726726726727,
+   "kill_if_valid": 0.9032651072124757,
+   "mutants_killed_per_episode": 11.132132132132131,
+   "mean_turns": 2.5615615615615615,
+   "all_three_turns": 0.6726726726726727,
+   "mean_secs": 184.2048048048048,
+   "outcome": {
+    "valid": 171,
+    "compiles_fails_on_original": 110,
+    "never_compiles": 52
+   }
+  }
+ },
+ "old_pairs": {
+  "grpo_base": {
+   "n": 111,
+   "diff_pp": 5.7807807807807805,
+   "ci_lo_pp": -1.401401401401402,
+   "ci_hi_pp": 12.787787787787789,
+   "p": 0.11609419529023549,
+   "wins": 49,
+   "losses": 44,
+   "ties": 18
+  },
+  "teacher_base": {
+   "n": 111,
+   "diff_pp": -20.195195195195197,
+   "ci_lo_pp": -27.014514514514516,
+   "ci_hi_pp": -13.35085085085085,
+   "p": 4.999750012499375e-05,
+   "wins": 24,
+   "losses": 67,
+   "ties": 20
+  },
+  "ck12_base": {
+   "n": 111,
+   "diff_pp": 18.293293293293296,
+   "ci_lo_pp": 12.012012012012011,
+   "ci_hi_pp": 24.474474474474476,
+   "p": 4.999750012499375e-05,
+   "wins": 70,
+   "losses": 24,
+   "ties": 17
+  },
+  "ck12_grpo": {
+   "n": 111,
+   "diff_pp": 12.512512512512513,
+   "ci_lo_pp": 5.492992992992994,
+   "ci_hi_pp": 19.56956956956957,
+   "p": 0.0004999750012499375,
+   "wins": 68,
+   "losses": 35,
+   "ties": 8
+  },
+  "ck24_ck12": {
+   "n": 111,
+   "diff_pp": -4.942442442442443,
+   "ci_lo_pp": -11.2987987987988,
+   "ci_hi_pp": 0.8633633633633625,
+   "p": 0.11734413279336033,
+   "wins": 44,
+   "losses": 50,
+   "ties": 17
+  },
+  "ck36_ck12": {
+   "n": 111,
+   "diff_pp": -7.26976976976977,
+   "ci_lo_pp": -13.6011011011011,
+   "ci_hi_pp": -1.138638638638639,
+   "p": 0.023948802559872008,
+   "wins": 41,
+   "losses": 52,
+   "ties": 18
+  }
+ },
+ "general": {
+  "base": {
+   "gsm8k": 0.95,
+   "mmlu": 0.84,
+   "n": 100
+  },
+  "grpo": {
+   "gsm8k": 0.95,
+   "mmlu": 0.84,
+   "n": 100
+  },
+  "teacher_sft": {
+   "gsm8k": 0.95,
+   "mmlu": 0.82,
+   "n": 100
+  },
+  "ck12": {
+   "gsm8k": 0.95,
+   "mmlu": 0.84,
+   "n": 100
+  },
+  "r2": {
+   "gsm8k": 0.95,
+   "mmlu": 0.83,
+   "n": 100
+  }
+ },
+ "fresh1": {
+  "base": {
+   "targets": 190,
+   "episodes": 190,
+   "kill": 0.3543859649122807,
+   "valid": 0.4105263157894737,
+   "compile": 0.7210526315789474,
+   "first_turn_valid": 0.07368421052631578,
+   "first_turn_compile_fail": 0.7631578947368421,
+   "kill_if_valid": 0.8632478632478632,
+   "mutants_killed_per_episode": 8.505263157894737,
+   "mean_turns": 2.6736842105263157,
+   "all_three_turns": 0.7473684210526316,
+   "mean_secs": 184.8884210526316,
+   "outcome": {
+    "valid": 78,
+    "compiles_fails_on_original": 59,
+    "never_compiles": 53
+   }
+  },
+  "grpo": {
+   "targets": 190,
+   "episodes": 190,
+   "kill": 0.35,
+   "valid": 0.4052631578947368,
+   "compile": 0.7421052631578947,
+   "first_turn_valid": 0.031578947368421054,
+   "first_turn_compile_fail": 0.8578947368421053,
+   "kill_if_valid": 0.8636363636363636,
+   "mutants_killed_per_episode": 8.4,
+   "mean_turns": 2.789473684210526,
+   "all_three_turns": 0.8210526315789474,
+   "mean_secs": 187.69526315789474,
+   "outcome": {
+    "valid": 77,
+    "compiles_fails_on_original": 64,
+    "never_compiles": 49
+   }
+  },
+  "ck12": {
+   "targets": 190,
+   "episodes": 190,
+   "kill": 0.43442982456140355,
+   "valid": 0.48947368421052634,
+   "compile": 0.8210526315789474,
+   "first_turn_valid": 0.10526315789473684,
+   "first_turn_compile_fail": 0.7,
+   "kill_if_valid": 0.8875448028673836,
+   "mutants_killed_per_episode": 10.426315789473684,
+   "mean_turns": 2.626315789473684,
+   "all_three_turns": 0.7315789473684211,
+   "mean_secs": 186.16842105263157,
+   "outcome": {
+    "valid": 93,
+    "compiles_fails_on_original": 63,
+    "never_compiles": 34
+   }
+  },
+  "r2": {
+   "targets": 190,
+   "episodes": 190,
+   "kill": 0.41206140350877196,
+   "valid": 0.4631578947368421,
+   "compile": 0.7789473684210526,
+   "first_turn_valid": 0.12105263157894737,
+   "first_turn_compile_fail": 0.6526315789473685,
+   "kill_if_valid": 0.8896780303030304,
+   "mutants_killed_per_episode": 9.889473684210527,
+   "mean_turns": 2.531578947368421,
+   "all_three_turns": 0.6526315789473685,
+   "mean_secs": 361.67526315789473,
+   "outcome": {
+    "valid": 88,
+    "compiles_fails_on_original": 60,
+    "never_compiles": 42
+   }
+  }
+ },
+ "fresh2": {
+  "base": {
+   "targets": 190,
+   "episodes": 190,
+   "kill": 0.3445175438596491,
+   "valid": 0.4,
+   "compile": 0.7473684210526316,
+   "first_turn_valid": 0.03684210526315789,
+   "first_turn_compile_fail": 0.7842105263157895,
+   "kill_if_valid": 0.8612938596491228,
+   "mutants_killed_per_episode": 8.26842105263158,
+   "mean_turns": 2.7736842105263158,
+   "all_three_turns": 0.8105263157894737,
+   "mean_secs": 390.8778947368421,
+   "outcome": {
+    "valid": 76,
+    "compiles_fails_on_original": 66,
+    "never_compiles": 48
+   }
+  },
+  "ck12": {
+   "targets": 190,
+   "episodes": 190,
+   "kill": 0.4616228070175438,
+   "valid": 0.5263157894736842,
+   "compile": 0.7894736842105263,
+   "first_turn_valid": 0.06842105263157895,
+   "first_turn_compile_fail": 0.7526315789473684,
+   "kill_if_valid": 0.8770833333333333,
+   "mutants_killed_per_episode": 11.078947368421053,
+   "mean_turns": 2.6210526315789475,
+   "all_three_turns": 0.6894736842105263,
+   "mean_secs": 378.9189473684211,
+   "outcome": {
+    "valid": 100,
+    "compiles_fails_on_original": 50,
+    "never_compiles": 40
+   }
+  },
+  "r2": {
+   "targets": 190,
+   "episodes": 190,
+   "kill": 0.41710526315789476,
+   "valid": 0.47368421052631576,
+   "compile": 0.8105263157894737,
+   "first_turn_valid": 0.042105263157894736,
+   "first_turn_compile_fail": 0.7052631578947368,
+   "kill_if_valid": 0.8805555555555555,
+   "mutants_killed_per_episode": 10.010526315789473,
+   "mean_turns": 2.6894736842105265,
+   "all_three_turns": 0.7315789473684211,
+   "mean_secs": 364.1036842105263,
+   "outcome": {
+    "valid": 90,
+    "compiles_fails_on_original": 64,
+    "never_compiles": 36
+   }
+  }
+ },
+ "fresh": {
+  "base": {
+   "targets": 380,
+   "episodes": 380,
+   "kill": 0.3494517543859649,
+   "valid": 0.4052631578947368,
+   "compile": 0.7342105263157894,
+   "first_turn_valid": 0.05526315789473684,
+   "first_turn_compile_fail": 0.7736842105263158,
+   "kill_if_valid": 0.8622835497835497,
+   "mutants_killed_per_episode": 8.386842105263158,
+   "mean_turns": 2.723684210526316,
+   "all_three_turns": 0.7789473684210526,
+   "mean_secs": 287.8831578947369,
+   "outcome": {
+    "valid": 154,
+    "compiles_fails_on_original": 125,
+    "never_compiles": 101
+   }
+  },
+  "ck12": {
+   "targets": 380,
+   "episodes": 380,
+   "kill": 0.44802631578947366,
+   "valid": 0.5078947368421053,
+   "compile": 0.8052631578947368,
+   "first_turn_valid": 0.0868421052631579,
+   "first_turn_compile_fail": 0.7263157894736842,
+   "kill_if_valid": 0.8821243523316062,
+   "mutants_killed_per_episode": 10.75263157894737,
+   "mean_turns": 2.623684210526316,
+   "all_three_turns": 0.7105263157894737,
+   "mean_secs": 282.54368421052635,
+   "outcome": {
+    "valid": 193,
+    "compiles_fails_on_original": 113,
+    "never_compiles": 74
+   }
+  },
+  "r2": {
+   "targets": 380,
+   "episodes": 380,
+   "kill": 0.4145833333333333,
+   "valid": 0.46842105263157896,
+   "compile": 0.7947368421052632,
+   "first_turn_valid": 0.08157894736842106,
+   "first_turn_compile_fail": 0.6789473684210526,
+   "kill_if_valid": 0.885065543071161,
+   "mutants_killed_per_episode": 9.95,
+   "mean_turns": 2.610526315789474,
+   "all_three_turns": 0.6921052631578948,
+   "mean_secs": 362.88947368421054,
+   "outcome": {
+    "valid": 178,
+    "compiles_fails_on_original": 124,
+    "never_compiles": 78
+   }
+  }
+ },
+ "fresh_pairs": {
+  "f1_ck12_base": {
+   "n": 190,
+   "diff_pp": 8.00438596491228,
+   "ci_lo_pp": -0.482456140350877,
+   "ci_hi_pp": 16.42543859649123,
+   "p": 0.06289685515724214,
+   "wins": 68,
+   "losses": 52,
+   "ties": 70
+  },
+  "f1_grpo_base": {
+   "n": 190,
+   "diff_pp": -0.43859649122807,
+   "ci_lo_pp": -9.144736842105264,
+   "ci_hi_pp": 8.377192982456142,
+   "p": 0.9235538223088846,
+   "wins": 55,
+   "losses": 57,
+   "ties": 78
+  },
+  "f1_ck12_grpo": {
+   "n": 190,
+   "diff_pp": 8.442982456140353,
+   "ci_lo_pp": -0.35087719298245634,
+   "ci_hi_pp": 17.083333333333332,
+   "p": 0.060696965151742416,
+   "wins": 76,
+   "losses": 46,
+   "ties": 68
+  },
+  "f2_ck12_base": {
+   "n": 190,
+   "diff_pp": 11.710526315789474,
+   "ci_lo_pp": 3.508771929824562,
+   "ci_hi_pp": 19.627192982456144,
+   "p": 0.004749762511874406,
+   "wins": 72,
+   "losses": 44,
+   "ties": 74
+  },
+  "ck12_base": {
+   "n": 380,
+   "diff_pp": 9.857456140350877,
+   "ci_lo_pp": 4.100877192982456,
+   "ci_hi_pp": 15.646929824561404,
+   "p": 0.0007999600019999,
+   "wins": 140,
+   "losses": 96,
+   "ties": 144
+  },
+  "ck12_base_valid": {
+   "n": 380,
+   "diff_pp": 10.263157894736842,
+   "ci_lo_pp": 3.684210526315789,
+   "ci_hi_pp": 16.842105263157894,
+   "p": 0.0033498325083745812,
+   "wins": 103,
+   "losses": 64,
+   "ties": 213
+  },
+  "ck12_base_compile": {
+   "n": 380,
+   "diff_pp": 7.105263157894736,
+   "ci_lo_pp": 1.3157894736842104,
+   "ci_hi_pp": 12.894736842105264,
+   "p": 0.019799010049497526,
+   "wins": 76,
+   "losses": 49,
+   "ties": 255
+  },
+  "r2_ck12": {
+   "n": 380,
+   "diff_pp": -3.344298245614035,
+   "ci_lo_pp": -9.166666666666668,
+   "ci_hi_pp": 2.3793859649122813,
+   "p": 0.2655867206639668,
+   "wins": 108,
+   "losses": 124,
+   "ties": 148
+  },
+  "r2_base": {
+   "n": 380,
+   "diff_pp": 6.513157894736842,
+   "ci_lo_pp": 0.3947368421052635,
+   "ci_hi_pp": 12.686403508771932,
+   "p": 0.03944802759862007,
+   "wins": 131,
+   "losses": 101,
+   "ties": 148
+  }
+ },
+ "fresh_family": {
+  "escrow_fsm": {
+   "n": 100,
+   "base": 0.24583333333333332,
+   "ck12": 0.38541666666666663,
+   "r2": 0.385
+  },
+  "fixed_point": {
+   "n": 80,
+   "base": 0.34427083333333336,
+   "ck12": 0.5078125,
+   "r2": 0.6130208333333333
+  },
+  "interval_map": {
+   "n": 100,
+   "base": 0.395,
+   "ck12": 0.4641666666666666,
+   "r2": 0.3695833333333334
+  },
+  "tally_vote": {
+   "n": 100,
+   "base": 0.4116666666666666,
+   "ck12": 0.44666666666666666,
+   "r2": 0.33041666666666664
+  }
+ },
+ "fresh_family_pairs": {
+  "escrow_fsm": {
+   "n": 100,
+   "diff_pp": 13.958333333333334,
+   "ci_lo_pp": 3.208333333333333,
+   "ci_hi_pp": 24.5,
+   "p": 0.013349332533373332,
+   "wins": 39,
+   "losses": 23,
+   "ties": 38
+  },
+  "fixed_point": {
+   "n": 80,
+   "diff_pp": 16.354166666666668,
+   "ci_lo_pp": 3.020833333333333,
+   "ci_hi_pp": 29.947916666666664,
+   "p": 0.021798910054497276,
+   "wins": 32,
+   "losses": 14,
+   "ties": 34
+  },
+  "interval_map": {
+   "n": 100,
+   "diff_pp": 6.916666666666667,
+   "ci_lo_pp": -4.791666666666667,
+   "ci_hi_pp": 18.458333333333332,
+   "p": 0.2423878806059697,
+   "wins": 37,
+   "losses": 29,
+   "ties": 34
+  },
+  "tally_vote": {
+   "n": 100,
+   "diff_pp": 3.5000000000000004,
+   "ci_lo_pp": -6.916666666666665,
+   "ci_hi_pp": 13.750000000000002,
+   "p": 0.5136243187840608,
+   "wins": 32,
+   "losses": 30,
+   "ties": 38
+  }
+ },
+ "decomposition": {
+  "total_pp": 9.857456140350878,
+  "validity_pp": 8.84975222146275,
+  "kill_if_valid_pp": 0.8040746295791332,
+  "interaction_pp": 0.20362928930900137,
+  "both_valid_targets": 90,
+  "both_valid_diff_pp": 1.435185185185186,
+  "invalid_to_valid": 103,
+  "valid_to_invalid": 64,
+  "valid_both": 90,
+  "invalid_both": 123
+ },
+ "round2_selection": {
+  "r2e1": 0.4776651651651651,
+  "r2e2": 0.46846846846846846,
+  "selected": "r2e1",
+  "computed": "locally, same rule as the job"
+ },
+ "layout_check": {
+  "episodes_regraded": 887,
+  "affected": [
+   {
+    "model": "base",
+    "set": "fresh1",
+    "target_id": "gen_tally_vote_9041_912b8e",
+    "rec_kill": 1.0,
+    "n_mutants": 24,
+    "killed_by_tests_that_pass_on_null": 24,
+    "b_fail": [
+     "test_InvalidConstructor()"
+    ]
+   },
+   {
+    "model": "ck12",
+    "set": "fresh1",
+    "target_id": "gen_escrow_fsm_9030_e493c1",
+    "rec_kill": 1.0,
+    "n_mutants": 24,
+    "killed_by_tests_that_pass_on_null": 20,
+    "b_fail": [
+     "test_Constructor_Revert()"
+    ]
+   },
+   {
+    "model": "base",
+    "set": "fresh2",
+    "target_id": "gen_tally_vote_9081_4be75e",
+    "rec_kill": 1.0,
+    "n_mutants": 24,
+    "killed_by_tests_that_pass_on_null": 18,
+    "b_fail": [
+     "test_InvalidConstructor()"
+    ]
+   },
+   {
+    "model": "ck12",
+    "set": "fresh2",
+    "target_id": "gen_tally_vote_9056_da967c",
+    "rec_kill": 1.0,
+    "n_mutants": 24,
+    "killed_by_tests_that_pass_on_null": 20,
+    "b_fail": [
+     "test_InvalidConstructor()"
+    ]
+   }
+  ],
+  "null_mutant": {
+   "kill": {
+    "base": 0.3487938596491228,
+    "ck12": 0.4471491228070175,
+    "r2": 0.4145833333333333
+   },
+   "ck12_base": {
+    "n": 380,
+    "diff_pp": 9.835526315789474,
+    "ci_lo_pp": 4.100877192982456,
+    "ci_hi_pp": 15.581140350877194,
+    "p": 0.0007499625018749063,
+    "wins": 140,
+    "losses": 96,
+    "ties": 144
+   },
+   "r2_ck12": {
+    "n": 380,
+    "diff_pp": -3.256578947368421,
+    "ci_lo_pp": -9.078947368421053,
+    "ci_hi_pp": 2.456140350877193,
+    "p": 0.27873606319684013,
+    "wins": 108,
+    "losses": 124,
+    "ties": 148
+   }
+  },
+  "linking_off": {
+   "kill": {
+    "base": 0.34418859649122807,
+    "ck12": 0.44276315789473686,
+    "r2": 0.4145833333333333
+   },
+   "ck12_base": {
+    "n": 380,
+    "diff_pp": 9.857456140350877,
+    "ci_lo_pp": 4.155701754385966,
+    "ci_hi_pp": 15.625,
+    "p": 0.0008499575021248938,
+    "wins": 139,
+    "losses": 94,
+    "ties": 147
+   },
+   "r2_ck12": {
+    "n": 380,
+    "diff_pp": -2.817982456140351,
+    "ci_lo_pp": -8.640350877192981,
+    "ci_hi_pp": 2.9166666666666665,
+    "p": 0.352282385880706,
+    "wins": 110,
+    "losses": 122,
+    "ties": 148
+   }
+  }
+ }
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "oz_enumerable_set",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/EnumerableSet.sol",
+    "mutate": [
+      "EnumerableSet"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_enumerable_map",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/EnumerableMap.sol",
+    "mutate": [
+      "EnumerableMap"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_checkpoints",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/Checkpoints.sol",
+    "mutate": [
+      "Checkpoints"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_double_ended_queue",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/DoubleEndedQueue.sol",
+    "mutate": [
+      "DoubleEndedQueue"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_circular_buffer",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/CircularBuffer.sol",
+    "mutate": [
+      "CircularBuffer"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_heap",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/Heap.sol",
+    "mutate": [
+      "Heap"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_bit_maps",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/BitMaps.sol",
+    "mutate": [
+      "BitMaps"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_math_lib",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/MathLib.sol",
+    "mutate": [
+      "Math"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "oz_merkle_proof",
+    "family": "openzeppelin",
+    "split": "train",
+    "path": "src/oz/MerkleProof.sol",
+    "mutate": [
+      "MerkleProof"
+    ],
+    "solc": "0.8.28",
+    "license": "MIT",
+    "origin": "OpenZeppelin/openzeppelin-contracts v5.4.0 (MIT); wrapper by InvariantGym"
+  },
+  {
+    "id": "dev_simple_vault",
+    "family": "dev",
+    "split": "dev",
+    "path": "src/dev/SimpleVault.sol",
+    "mutate": [
+      "SimpleVault"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym"
+  },
+  {
+    "id": "synth_base_codec",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/BaseCodec.sol",
+    "mutate": [
+      "BaseCodec"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_bounded_stack",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/BoundedStack.sol",
+    "mutate": [
+      "BoundedStack"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_civil_date",
+    "family": "synth_b",
+    "split": "heldout",
+    "path": "src/synth/CivilDate.sol",
+    "mutate": [
+      "CivilDate"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_fenwick_tree",
+    "family": "synth_b",
+    "split": "heldout",
+    "path": "src/synth/FenwickTree.sol",
+    "mutate": [
+      "FenwickTree"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_histogram",
+    "family": "synth_b",
+    "split": "heldout",
+    "path": "src/synth/Histogram.sol",
+    "mutate": [
+      "Histogram"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_interval_counter",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/IntervalCounter.sol",
+    "mutate": [
+      "IntervalCounter"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_linked_queue",
+    "family": "synth_b",
+    "split": "heldout",
+    "path": "src/synth/LinkedQueue.sol",
+    "mutate": [
+      "LinkedQueue"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_matrix2",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/Matrix2.sol",
+    "mutate": [
+      "Matrix2"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_packed_flags",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/PackedFlags.sol",
+    "mutate": [
+      "PackedFlags"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_rational",
+    "family": "synth_b",
+    "split": "heldout",
+    "path": "src/synth/Rational.sol",
+    "mutate": [
+      "Rational"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_search_tree",
+    "family": "synth_b",
+    "split": "heldout",
+    "path": "src/synth/SearchTree.sol",
+    "mutate": [
+      "SearchTree"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_sorted_set",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/SortedSet.sol",
+    "mutate": [
+      "SortedSet"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_token_bucket",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/TokenBucket.sol",
+    "mutate": [
+      "TokenBucket"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_union_find",
+    "family": "synth_b",
+    "split": "heldout",
+    "path": "src/synth/UnionFind.sol",
+    "mutate": [
+      "UnionFind"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  },
+  {
+    "id": "synth_versioned_registry",
+    "family": "synth_a",
+    "split": "train",
+    "path": "src/synth/VersionedRegistry.sol",
+    "mutate": [
+      "VersionedRegistry"
+    ],
+    "solc": "0.8.28",
+    "license": "Apache-2.0",
+    "origin": "InvariantGym (original fixture)"
+  }
+]

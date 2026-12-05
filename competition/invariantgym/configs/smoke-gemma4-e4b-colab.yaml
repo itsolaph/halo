@@ -1,0 +1,117 @@
+# GPU smoke of InvariantGym inside Halo environmental GRPO, ONE Colab G4 (RTX PRO 6000 96 GB).
+# Derived from gemma4-26b-a4b-invariantgym-lora.yaml: Gemma-4 E4B, 1 trainer process, 1 vLLM server on the SAME GPU
+# (started first with --gpu-memory-utilization 0.40), White Circle reward term removed (environment reward only),
+# 2 steps x 8 episodes (2 targets x 4 samples), eval off, no checkpoints, no wandb.
+# Not a training recipe: it only proves env -> rollout -> reward -> optimizer step -> weight sync.
+#
+# Server (own venv, vllm==0.32.0 + Halo's docker/vllm patches via sitecustomize on PYTHONPATH):
+#   vllm serve google/gemma-4-E4B-it --port 8000 --gpu-memory-utilization 0.40 --max-model-len 32768
+#     --weight-transfer-config '{"backend":"nccl"}' --return-tokens-as-token-ids --logprobs-mode processed_logprobs
+#     --enable-prefix-caching --reasoning-parser gemma4 --chat-template /content/halo/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+# Trainer:
+#   INVARIANTGYM_TARGETS=/content/invariantgym/targets DIST_NCCL_TIMEOUT_MINUTES=60 \
+#     torchrun --nproc_per_node=1 /content/halo/scripts/training/grpo/environmental.py <this config>
+
+# --- Model ---
+model_name_or_path: google/gemma-4-E4B-it
+chat_template: /content/halo/jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: eager   # E4B carries an audio tower (Gemma4AudioModel) with no SDPA path in transformers 5.23
+
+# --- Parallelism (1 GPU, shared with the vLLM server) ---
+expert_parallel_size: 1
+fsdp_reshard_after_forward: false
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+# --- Environment ---
+environment_type: invariant_gym
+max_turns: 3
+environment_kwargs:
+  targets_dir: /content/invariantgym/targets
+  mutants_per_episode: 24
+  max_concurrent_grades: 4
+  reasoning_effort: medium
+  max_length_cutoff_recoveries: 1
+
+# --- Rewards (environment only; no White Circle key on this box) ---
+rewards:
+  - source: environment
+
+# --- Ray Workers ---
+rollout_actor_budget: 8
+max_concurrent_rollouts: 8
+
+# --- vLLM Server ---
+rollout_server_configs:
+- url: "http://localhost:8000"
+  group_port: 51216
+rollout_connection_timeout: 600.0
+request_timeout: 900.0
+max_retries: 1
+episode_timeout: 1800
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 8192
+rollout_max_answer_tokens: 4096
+rollout_max_episode_tokens: 16384
+rollout_reasoning_end_token: "<channel|>"
+
+enable_prefetch: false
+
+# --- Dataset ---
+dataset: /content/invariantgym/data/halo/hf
+context_fields: [target_id]
+max_prompt_length: null
+
+# --- GRPO objective ---
+num_generations: 4
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+isr_geo_band_min: 0.95
+isr_geo_band_max: 1.05
+isr_veto_min: 1.0e-4
+isr_opsm_delta: 0.05
+skip_update_masked_frac: 0.4
+early_stop_on_skipped_updates: false
+scale_rewards: batch
+scale_rewards_std_floor: 0.1
+drop_degenerate_groups: false
+balance_token_mass: true
+top_entropy_quantile: 1.0
+mask_truncated_completions: false
+num_generations_eval: 1
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8   # 1 rank x 8 = 8 episodes/step = 2 targets x 4 samples
+max_steps: 2
+learning_rate: 1.0e-05
+lr_scheduler_type: constant
+warmup_steps: 0
+
+moe_balancing: none
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+
+# --- Output ---
+output_dir: /content/ckpt/smoke-gemma4-e4b
+save_strategy: "no"
+eval_strategy: "no"
+eval_on_start: false
+
+logging_steps: 1
+logging_first_step: true
+report_to: ["none"]

@@ -1,0 +1,7 @@
+{"prompt": [{"role": "user", "content": "InvariantGym target synth_civil_date"}], "target_id": "synth_civil_date"}
+{"prompt": [{"role": "user", "content": "InvariantGym target synth_fenwick_tree"}], "target_id": "synth_fenwick_tree"}
+{"prompt": [{"role": "user", "content": "InvariantGym target synth_histogram"}], "target_id": "synth_histogram"}
+{"prompt": [{"role": "user", "content": "InvariantGym target synth_linked_queue"}], "target_id": "synth_linked_queue"}
+{"prompt": [{"role": "user", "content": "InvariantGym target synth_rational"}], "target_id": "synth_rational"}
+{"prompt": [{"role": "user", "content": "InvariantGym target synth_search_tree"}], "target_id": "synth_search_tree"}
+{"prompt": [{"role": "user", "content": "InvariantGym target synth_union_find"}], "target_id": "synth_union_find"}

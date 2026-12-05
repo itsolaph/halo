@@ -1,0 +1,17 @@
+InvariantGym
+Copyright 2026 InvariantGym contributors
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+--------------------
+- OpenZeppelin Contracts v5.4.0 (commit c64a1edb), MIT License.
+  https://github.com/OpenZeppelin/openzeppelin-contracts
+  Nine libraries are used as training targets (corpus/src/oz wrappers; flattened copies and
+  mutants of them inside targets/train/oz_*.json keep their original MIT headers).
+- forge-std (template/lib/forge-std), MIT OR Apache-2.0. https://github.com/foundry-rs/forge-std
+- solady and solmate are fetched by scripts/fetch_vendor.sh for remappings only; not redistributed.
+- Mutants were generated with Gambit (Certora), Apache-2.0. https://github.com/Certora/gambit
+- Halo (White Circle) is used as the trainer; halo-patch/ modifies Halo source and is covered
+  by the Halo License, not by this repository's Apache-2.0 license.
+- Reference suites used for calibration were written by anthropic/claude-sonnet-5.5 and
+  deepseek/deepseek-v4-pro-0813 via OpenRouter; the baseline uses google/gemma-4-26b-a4b-it.

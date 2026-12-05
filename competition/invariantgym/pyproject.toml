@@ -1,0 +1,14 @@
+[project]
+name = "invariantgym"
+version = "0.1.0"
+description = "RL environment: write Foundry invariant tests, rewarded by Gambit mutants they kill"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["invariantgym"]

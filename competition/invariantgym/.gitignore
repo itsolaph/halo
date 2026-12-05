@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+.venv/
+out/
+cache/
+broadcast/
+corpus/vendor/
+data/stale/
+*.log
+.env
+
+# Self-distillation sets are rebuilt by make_selfdistill; the round-1 set is on the Hub (olaphlol/invariantgym-selfdistill-sft)
+data/selfdistill/
+data/selfdistill_r2/
+corpus/lib
+targets/train/
+targets/gen/train/

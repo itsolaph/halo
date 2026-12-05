@@ -1,0 +1,41 @@
+{
+  "model": "ck24",
+  "label": "tuned",
+  "seed": 1,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "unseen_families": {
+      "episodes": 111,
+      "kill_rate": 0.49774774774774777,
+      "valid_suite": 0.5495495495495496,
+      "compile": 0.8828828828828829,
+      "first_turn_valid": 0.12612612612612611,
+      "kill_rate_if_valid": 0.9057377049180327,
+      "mean_turns": 2.4414414414414414
+    },
+    "curated": {
+      "episodes": 7,
+      "kill_rate": 0.6488095238095238,
+      "valid_suite": 0.7142857142857143,
+      "compile": 0.7142857142857143,
+      "first_turn_valid": 0.42857142857142855,
+      "kill_rate_if_valid": 0.9083333333333333,
+      "mean_turns": 2.142857142857143
+    },
+    "real_bugs": {
+      "episodes": 2,
+      "kill_rate": 0.0,
+      "valid_suite": 0.0,
+      "compile": 1.0,
+      "first_turn_valid": 0.0,
+      "kill_rate_if_valid": 0.0,
+      "mean_turns": 3.0
+    }
+  },
+  "secs": 1017
+}

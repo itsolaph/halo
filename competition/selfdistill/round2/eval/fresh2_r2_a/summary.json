@@ -1,0 +1,28 @@
+{
+  "model": "r2e1",
+  "label": "r2",
+  "seed": 0,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 95,
+      "kill_rate": 0.49912280701754386,
+      "valid_suite": 0.5578947368421052,
+      "compile": 0.9157894736842105,
+      "first_turn_valid": 0.08421052631578947,
+      "kill_rate_if_valid": 0.8946540880503144,
+      "mean_turns": 2.526315789473684
+    }
+  },
+  "general": {
+    "gsm8k": 0.95,
+    "mmlu": 0.83,
+    "n": 100
+  },
+  "secs": 1233
+}

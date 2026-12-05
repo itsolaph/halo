@@ -1,0 +1,23 @@
+{
+  "model": "r2e2",
+  "label": "r2e2",
+  "seed": 1,
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "unseen_families": {
+      "episodes": 111,
+      "kill_rate": 0.4954954954954955,
+      "valid_suite": 0.5405405405405406,
+      "compile": 0.7387387387387387,
+      "first_turn_valid": 0.14414414414414414,
+      "kill_rate_if_valid": 0.9166666666666666,
+      "mean_turns": 2.5225225225225225
+    }
+  },
+  "secs": 970
+}

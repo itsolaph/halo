@@ -1,0 +1,11 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "episodes": 1,
+ "first_try_compile": 1.0,
+ "first_try_pass": 0.0,
+ "compile": 1.0,
+ "pass": 1.0,
+ "kill_rate_all": 0.9866666666666667,
+ "kill_rate_if_pass": 0.9866666666666667,
+ "mean_reward": 1.0766666666666667
+}
