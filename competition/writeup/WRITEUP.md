@@ -279,7 +279,7 @@ Artifacts:
 | what | version | used for | license |
 |---|---|---|---|
 | google/gemma-4-26B-A4B-it | Hub release | base model, and author of every test suite in the training set | Apache-2.0 |
-| Halo | competition branch, base commit `2ffbfc1`, images `hopper-1.3.0` and `vllm-0.32.0-1.3.0` | SFT, GRPO, serving | Halo License |
+| Halo | competition branch, base commit `12fac07`, images `hopper-1.3.0` and `vllm-0.32.0-1.3.0` | SFT, GRPO, serving | Halo License |
 | Foundry (forge) | 1.8.5 | compiling and running suites | MIT / Apache-2.0 |
 | solc | 0.8.28 | compiler | GPL-3.0 |
 | Gambit (Certora) | 1.0.6 | mutant generation | Apache-2.0 |
