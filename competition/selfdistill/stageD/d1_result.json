@@ -1,0 +1,77 @@
+{
+ "targets": 191,
+ "per_seed": {
+  "base": [
+   38.3,
+   34.9,
+   37.8
+  ],
+  "ck12": [
+   45.0,
+   46.1,
+   45.9
+  ],
+  "prompted": [
+   34.4,
+   45.5,
+   45.9
+  ]
+ },
+ "mean": {
+  "base": 37.0,
+  "ck12": 45.7,
+  "prompted": 42.0
+ },
+ "first_file_passes": {
+  "base": 11.3,
+  "ck12": 16.1,
+  "prompted": 18.5
+ },
+ "mean_turns": {
+  "base": 2.74,
+  "ck12": 2.61,
+  "prompted": 2.71
+ },
+ "ck12_minus_base": {
+  "pp": 8.67,
+  "ci95": [
+   3.74,
+   13.55
+  ],
+  "p": 0.0005
+ },
+ "ck12_minus_prompted": {
+  "pp": 3.7,
+  "ci95": [
+   -1.86,
+   9.22
+  ],
+  "p": 0.1917
+ },
+ "per_family": {
+  "escrow_fsm": {
+   "n": 50,
+   "base": 27.5,
+   "ck12": 39.4,
+   "prompted": 24.2
+  },
+  "fixed_point": {
+   "n": 41,
+   "base": 33.9,
+   "ck12": 50.7,
+   "prompted": 67.2
+  },
+  "interval_map": {
+   "n": 50,
+   "base": 45.3,
+   "ck12": 50.2,
+   "prompted": 40.1
+  },
+  "tally_vote": {
+   "n": 50,
+   "base": 40.6,
+   "ck12": 43.2,
+   "prompted": 40.9
+  }
+ }
+}

@@ -53,3 +53,23 @@ not a replay.
 ## Target set, fixed before any model ran
 
 191 contracts kept by the generator. `stageD/targets_sha256.txt` lists each file; its own sha256 is `044af42caff395bb89263fe48a5dae14ade48275a50c58ee531a728c01951ca1`.
+
+## D1 result (added after the run, 6 Dec)
+
+Colab RTX PRO 6000, 2026-12-05 23:24 to 2026-12-06 02:25 UTC, one run, no restarts. 191 targets x 3 arms x 3 seeds,
+all 1,719 episodes completed. Rows in `stageD/d1/`, numbers from `stageD/score_d1.py` (`stageD/d1_result.json`).
+
+| arm | seed 0 | seed 1 | seed 2 | mean |
+|---|---|---|---|---|
+| base | 38.3 | 34.9 | 37.8 | 37.0 |
+| ck12 | 45.0 | 46.1 | 45.9 | 45.7 |
+| base + prompt | 34.4 | 45.5 | 45.9 | 42.0 |
+
+- ck12 minus base: +8.7 pp, 95% CI +3.7 to +13.6, p 0.0005. The headline effect replicates on new contracts with the
+  fixed grader, at about the same size (pre-registered: +9.9).
+- ck12 minus prompted base: +3.7 pp, 95% CI -1.9 to +9.2, p 0.19. The interval includes zero, so as pre-registered:
+  a prompt still matches the fine-tune on this set. The point estimate is close to Stage C's (+2.9).
+- The prompted arm swings 11 points between seeds (34.4 to 45.9); ck12 stays within 1.1. Seed 0 of the prompted arm
+  lost most of its escrow_fsm contracts (7 of 50 scored above zero, against 17 and 20 on the other seeds). Reported
+  as it fell, not rerun.
+- By family, the prompt wins clearly on fixed_point (67.2 vs 50.7) and loses on escrow_fsm (24.2 vs 39.4).
