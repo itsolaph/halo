@@ -1,0 +1,41 @@
+{
+ "max_tokens": 32768,
+ "decoding": "greedy, thinking on",
+ "benchmarks": {
+  "ifeval": {
+   "n": 541,
+   "base_acc": 73.2,
+   "ck12_acc": 63.03,
+   "ck12_minus_base_pp": -10.17,
+   "base_hit_budget": 124,
+   "base_hit_budget_pct": 22.92,
+   "ck12_hit_budget": 185,
+   "ck12_hit_budget_pct": 34.2,
+   "base_finished_acc": 94.96,
+   "ck12_finished_acc": 95.79,
+   "base_errors": 0,
+   "ck12_errors": 0,
+   "base_right_ck12_wrong": 79,
+   "ck12_right_base_wrong": 24,
+   "sign_p": 0.0
+  },
+  "gsm8k": {
+   "n": 500,
+   "base_acc": 79.2,
+   "ck12_acc": 65.0,
+   "ck12_minus_base_pp": -14.2,
+   "base_hit_budget": 96,
+   "base_hit_budget_pct": 19.2,
+   "ck12_hit_budget": 171,
+   "ck12_hit_budget_pct": 34.2,
+   "base_finished_acc": 98.02,
+   "ck12_finished_acc": 98.78,
+   "base_errors": 0,
+   "ck12_errors": 0,
+   "base_right_ck12_wrong": 83,
+   "ck12_right_base_wrong": 12,
+   "sign_p": 0.0
+  }
+ },
+ "verdict": "gap_above_3pp_real_accuracy_cost"
+}

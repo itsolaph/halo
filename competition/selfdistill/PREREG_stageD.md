@@ -73,3 +73,23 @@ all 1,719 episodes completed. Rows in `stageD/d1/`, numbers from `stageD/score_d
   lost most of its escrow_fsm contracts (7 of 50 scored above zero, against 17 and 20 on the other seeds). Reported
   as it fell, not rerun.
 - By family, the prompt wins clearly on fixed_point (67.2 vs 50.7) and loses on escrow_fsm (24.2 vs 39.4).
+
+## D2 result (added after the run, 6 Dec)
+
+Colab RTX PRO 6000, 2026-12-06 00:52 to 08:15 UTC, one run, no restarts, no request errors. Rows in `stageD/d2/`,
+numbers from `stageD/score_d2.py` (`stageD/d2_result.json`). Thinking on, greedy, 32,768-token budget.
+
+| | IFEval strict, base | ck12 | GSM8K, base | ck12 |
+|---|---|---|---|---|
+| accuracy | 73.2 | 63.0 | 79.2 | 65.0 |
+| hit the budget | 22.9% | 34.2% | 19.2% | 34.2% |
+| accuracy on items that finished | 95.0 | 95.8 | 98.0 | 98.8 |
+| right only for this model | 79 | 24 | 83 | 12 |
+
+- The gap is above the pre-registered 3 points on both benchmarks (-10.2 and -14.2, sign test p < 0.001), so the
+  budget-artefact explanation is rejected. Doubling the budget from 16,384 barely moved anything: ck12's budget hits
+  went from 194 to 185 (IFEval) and 175 to 171 (GSM8K), base's from 121 to 124 and 105 to 96.
+- What the numbers do show: when ck12 finishes its reasoning it is as accurate as base, or slightly better. The
+  cost is that with thinking on it fails to stop reasoning on about a third of prompts, against a fifth for base,
+  and an answer that never arrives scores zero. That is a real cost of the adapter in thinking mode, not a budget
+  setting. The adapter was trained and scored with thinking off, and must be served that way.
