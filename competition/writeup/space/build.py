@@ -9,6 +9,8 @@ import markdown
 HERE = Path(__file__).resolve().parent
 md_text = (HERE.parent / "WRITEUP.md").read_text()
 nums = json.loads((HERE.parent / "numbers.json").read_text())
+d1_path = HERE.parent.parent / "selfdistill" / "stageD" / "d1_result.json"
+d1 = json.loads(d1_path.read_text()) if d1_path.is_file() else None
 
 # Title and the lines before "## Summary" become the hero; the rest is the article.
 lines = md_text.splitlines()
@@ -27,6 +29,46 @@ body_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank"
 lede_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', lede_html)
 # Wrap tables so they scroll on narrow screens instead of widening the page.
 body_html = body_html.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+
+# Inline Stage D1 seed-stability figure, injected right after the "Fixed-grader follow-up" heading.
+if d1 is not None:
+    dlo, dhi = 30, 50
+    dpos = lambda v: (v - dlo) / (dhi - dlo) * 100
+    d1_rows = []
+    arm_meta = [
+        ("ck12", "Adapter (ck12)", "a", "a-band", ""),
+        ("prompted", "Base + prompt", "p", "p", "muted"),
+        ("base", "Base model", "b", "b", "subtle"),
+    ]
+    for key, label, dot_cls, seg_cls, dlt_cls in arm_meta:
+        seeds = d1["per_seed"][key]
+        mn, mx, avg = min(seeds), max(seeds), d1["mean"][key]
+        spread = mx - mn
+        dots = "".join(
+            f'<span class="dot seed {dot_cls}" style="left:{dpos(s):.2f}%" title="seed {i}: {s:.1f}%"></span>'
+            for i, s in enumerate(seeds)
+        )
+        d1_rows.append(
+            f'<li><span class="fam">{label} <span class="n">mean {avg:.1f}% · spread {spread:.1f} pp</span></span>'
+            f'<span class="track" role="img" aria-label="{label}: seeds {", ".join(f"{s:.1f}%" for s in seeds)}">'
+            f'<span class="seg {seg_cls}" style="left:{dpos(mn):.2f}%;width:{max(dpos(mx)-dpos(mn), 0.6):.2f}%"></span>'
+            f'{dots}'
+            f'<span class="delta {dlt_cls}" style="left:{dpos(mx):.2f}%">{avg:.1f}%</span></span></li>'
+        )
+    dticks = "".join(f'<span style="left:{dpos(t):.2f}%">{t}%</span>' for t in range(dlo, dhi + 1, 5))
+    d1_fig = (
+        '<figure class="figure figure-inline">'
+        '<ul class="dumbbell">' + "".join(d1_rows)
+        + f'<li class="axis" aria-hidden="true"><span class="fam"></span><span class="track">{dticks}</span></li></ul>'
+        '<figcaption><span class="key a"></span> adapter &nbsp; <span class="key p"></span> base + prompt &nbsp; '
+        '<span class="key b"></span> base &nbsp;·&nbsp; each dot is one decoding seed across the same 191 fixed-grader contracts</figcaption>'
+        '</figure>'
+    )
+    body_html = body_html.replace(
+        '<h2 id="fixed-grader-follow-up">Fixed-grader follow-up</h2>',
+        '<h2 id="fixed-grader-follow-up">Fixed-grader follow-up</h2>\n' + d1_fig,
+        1,
+    )
 
 fresh = nums["fresh"]
 base_k, ad_k = fresh["base"]["kill"] * 100, fresh["ck12"]["kill"] * 100

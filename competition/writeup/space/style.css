@@ -95,6 +95,21 @@ a:hover { text-decoration-thickness: 2px; }
 .key { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
 .key.b { border: 2.5px solid var(--base); background: var(--ivory); }
 .key.a { background: var(--accent); }
+.key.p { background: var(--ink-2); }
+
+.figure-inline { margin: 24px 0 28px; padding: 18px 20px 14px; background: var(--ivory); border: 1px solid var(--line); border-radius: 10px; }
+.figure-inline .dumbbell li { grid-template-columns: 192px minmax(0, 1fr); gap: 16px; padding: 10px 0; }
+.figure-inline .fam .n { white-space: nowrap; }
+.figure-inline .track { margin-right: 64px; }
+.seg.p { background: var(--ink-2); opacity: .28; height: 4px; margin-top: -2px; border-radius: 2px; }
+.seg.b { background: var(--base); opacity: .45; height: 4px; margin-top: -2px; border-radius: 2px; }
+.seg.a-band { background: var(--accent); opacity: .45; height: 4px; margin-top: -2px; border-radius: 2px; }
+.dot.seed { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.dot.seed.b { border-width: 2.5px; }
+.dot.seed.p { background: var(--ink-2); border: 1.5px solid var(--ivory); }
+.dot.seed.a { background: var(--accent); border: 1.5px solid var(--ivory); }
+.delta.muted { color: var(--ink-2); font-weight: 500; font-size: 13px; }
+.delta.subtle { color: var(--ink-3); font-weight: 500; font-size: 13px; }
 
 .layout {
   max-width: 1040px;
@@ -172,7 +187,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 520px) {
   body { font-size: 16.5px; }
   .toc ul { columns: 1; }
-  .dumbbell li { grid-template-columns: 1fr; gap: 8px; }
-  .track { margin-right: 44px; }
+  .dumbbell li, .figure-inline .dumbbell li { grid-template-columns: 1fr; gap: 8px; }
+  .track, .figure-inline .track { margin-right: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

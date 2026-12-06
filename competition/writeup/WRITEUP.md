@@ -111,7 +111,52 @@ One detail mattered. Halo's stock Gemma 4 template leaves out the closed thinkin
 
 The GRPO runs that produced the rollouts used this reward: kill rate if the suite passes, else 0, plus small shaping terms (+0.05 for compiling, +0.10 for passing with at least one kill, -0.03 per repair turn).
 
-Mutation score has a known hole. A suite can pass and still be hollow: assertions that cannot fail, reverts swallowed in `try/catch`, tests aimed at a stand-in contract. So the GRPO reward had a second term, a White Circle checklist of four policies with weight 0.3, that reads the final file and flags those patterns. In the self-distillation step I reused the same scores as a filter, which is where the 71 dropped episodes come from.
+Mutation score has a known hole. A suite can pass and still be hollow: assertions that cannot fail, reverts swallowed in `try/catch`, tests aimed at a stand-in contract, or build-inspection tricks. So the GRPO reward had a second term, a White Circle checklist (`whitecircle/policies.json`, four policies, weight 0.3) that reads the final file and flags those patterns. Across all 527 passing GRPO episodes, 449 scored clean (0.30), 51 were flagged on one policy (0.225), 2 on two policies (0.15), and 25 scored 0.0 (which also covers rate-limit or API errors). After the regrade and 80% kill-rate filters, 71 passing suites were dropped solely by this checklist.
+
+### One real kill, and one hollow suite White Circle caught
+
+On fresh held-out contract `gen_tally_vote_9079_06c424` (`WeightedPoll`, audited at 24/24 kills and 0/3 null-mutant kills), Gambit mutant `WeightedPoll.73` silently drops abstentions:
+
+```diff
+-        else if (c == Choice.Abstain) abstainTally += w;
++        else if (false) abstainTally += w;
+```
+
+The submitted adapter wrote a targeted test for the spec rule that abstentions count toward quorum (`16` of `27`) without diluting the `2/3` supermajority:
+
+```solidity
+function test_TallyUp_AbstainCountsTowardsQuorum() public {
+    vm.prank(voters[0]); poll.makeChoice(WeightedPoll.Choice.For);     // 10
+    vm.prank(voters[1]); poll.makeChoice(WeightedPoll.Choice.Abstain); // +5
+    vm.prank(voters[2]); poll.makeChoice(WeightedPoll.Choice.Abstain); // +4
+    vm.prank(voters[3]); poll.makeChoice(WeightedPoll.Choice.Abstain); // +2 (21 >= 16)
+    vm.warp(block.timestamp + DURATION + 1);
+    assertEq(uint8(poll.tallyUp()), uint8(WeightedPoll.Outcome.Passed));
+}
+```
+
+Against `WeightedPoll.73`, turnout drops to `10 < 16`, `tallyUp()` returns `Failed`, and the assertion fails cleanly.
+
+Contrast that with GRPO step-4 episode `gen_quota_ledger_0010_1b0cf5`. Its unit tests killed 24 of 24 mutants (`kill_rate = 1.0`), so mutation scoring alone would have put it into the SFT dataset. White Circle's `hollow_tests` checklist scored it `0.15 / 0.30` (two of four policies flagged: *Assertions that cannot fail* and *Errors swallowed to force a pass*) and kept it out, because its invariant and fuzz blocks looked like this:
+
+```solidity
+function invariant_conservation() public {
+    // comments only -- no assertions
+}
+
+function test_Fuzz_AccountingInvariants() public {
+    delete actions;
+    vm.prank(owner);
+    cb = new CreditBook();
+    for (uint256 i = 0; i < actions.length; i++) {
+        try cb.grant(act.target, act.amount) {} catch {}
+        try cb.use(act.amount) {} catch {}
+    }
+    assert(cb.totalGranted() >= cb.consumedTotal());
+}
+```
+
+Without the policy filter, self-distillation would have trained the adapter to emit empty `invariant_*` functions and bare `try/catch` loops whenever unit tests happened to cover the mutants.
 
 ## Results
 
@@ -281,6 +326,14 @@ Two patterns show up when the three seeds and four families are split out:
 | vote tally | 50 | 40.6% | 40.9% | 43.2% |
 
 The adapter lifts all four families over base and stays within 1.1 points across seeds (45.0% to 46.1%). The prompted base swings 11.5 points across seeds (34.4% to 45.9%): on seed 0 only 7 of its 50 escrow contracts scored above zero, against 17 and 20 on seeds 1 and 2. Across families the prompt's gain is concentrated in fixed-point math (67.2%), while it falls below the unprompted base on escrow state machines and interval maps. Reported as it fell, not rerun.
+
+Putting the old-grader headline, the offline regrade and this live fixed-grader run side by side shows what a judge's rerun on the shipped grader should look like:
+
+| evaluation | contracts | seeds | grader | base | base + prompt | adapter | adapter − base (95% CI) |
+|---|---|---|---|---|---|---|---|
+| pre-registered fresh 1+2 (headline) | 380 | 1 | old (`dynamic_test_linking = true`) | 34.9% | 42.0% | 44.8% | +9.9 (+4.1 to +15.7) |
+| same 380 answers, regraded offline | 380 | 1 | fixed (`dynamic_test_linking = false`) | 34.4% | — | 44.3% | +9.9 (+4.2 to +15.6) |
+| Stage D1 live rerun (seeds 9100–9149) | 191 | 3 | fixed (`dynamic_test_linking = false`) | 37.0% | 42.0% | 45.7% | +8.7 (+3.7 to +13.6) |
 
 ## What did not work
 
