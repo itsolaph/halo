@@ -12,7 +12,7 @@ Team lead: @itsolaph
 | Headline, pre-registered | 34.9% to 44.8% of bugs caught on 380 contracts generated after the adapter was frozen, from four families it never trained on. +9.9 points, 95% CI +4.1 to +15.7 |
 | Does it replicate | Three retrains from scratch: +7.2, +11.2, +12.7, every interval above zero. Live rerun on 191 new contracts x 3 seeds with the fixed grader: +8.7 over base (CI +3.7 to +13.6) |
 | General ability | Within 1.4 points of base on IFEval, GSM8K, MMLU and BFCL; full MMLU 82.30 vs 82.24 |
-| Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`). It was trained and scored that way, and with thinking on it runs out of token budget more often than base (see [General ability, more of it](#general-ability-more-of-it)) |
+| Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`). It was trained and scored that way. With thinking on it fails to stop reasoning on about a third of IFEval and GSM8K prompts (base: a fifth), even with a 32k budget, and scores 10 to 14 points lower there. When it does finish, it is as accurate as base (see [General ability, more of it](#general-ability-more-of-it)) |
 | What a prompt does | A 1,757-token system prompt gets the base model to 42.0% on both the 380 fresh contracts and the 191 x 3 fixed-grader set. The adapter's lead (+2.9 and +3.7) is not significant on either. The adapter gets there without the prompt, skipping about 4,700 input tokens per episode (2.7 calls on average) |
 | What it does not do | No measurable gain on 57 real OpenZeppelin and solmate files: everyone fails to compile about two times in three |
 
@@ -287,6 +287,16 @@ The other question was what happens with thinking switched on, since every numbe
 
 Both runs agree, and the counts explain them. Every lost point is an item where the model was still thinking when the budget ran out and never wrote an answer; there were no timeouts or errors. On the GSM8K items each model did finish, both are right 98 to 99% of the time. The adapter is not worse at the math. It thinks longer, so it hits the budget more often, which is not surprising for a model trained only with thinking off. The base model loses about 20 GSM8K points to the same budget, so thinking-on with this budget is a poor setting for either. Use the adapter with thinking off, the way it was trained and scored.
 
+That reading had one loose end: maybe 16k was simply too short, and a longer budget would close the gap. I wrote down a test before running it (`selfdistill/PREREG_stageD.md`, D2): IFEval and GSM8K again, thinking on, budget doubled to 32,768 tokens; if the gap shrinks to within 3 points on both, it was the budget. It did not.
+
+| | IFEval strict, base | adapter | GSM8K, base | adapter |
+|---|---|---|---|---|
+| accuracy | 73.2% | 63.0% | 79.2% | 65.0% |
+| never finished within 32k | 124 of 541 | 185 of 541 | 96 of 500 | 171 of 500 |
+| accuracy on items it finished | 95.0% | 95.8% | 98.0% | 98.8% |
+
+Doubling the budget barely changed the adapter's count of unfinished items (194 to 185 on IFEval, 175 to 171 on GSM8K). So the loss is not a budget setting. With thinking on, the adapter gets stuck reasoning on about a third of prompts, against a fifth for base, and an answer that never comes scores zero. When it does finish it is as accurate as base. This is a real cost of the adapter in thinking mode, which I did not train for and do not recommend. Same Colab setup as the follow-up below, one run.
+
 ### Can someone else run it?
 
 From an archive of the submission branch, on the public Halo images, I ran the three commands in `submission.yaml` exactly as written.
@@ -329,11 +339,11 @@ The adapter lifts all four families over base and stays within 1.1 points across
 
 Putting the old-grader headline, the offline regrade and this live fixed-grader run side by side shows what a judge's rerun on the shipped grader should look like:
 
-| evaluation | contracts | seeds | grader | base | base + prompt | adapter | adapter − base (95% CI) |
+| evaluation | contracts | seeds | grader | base | base + prompt | adapter | adapter minus base (95% CI) |
 |---|---|---|---|---|---|---|---|
 | pre-registered fresh 1+2 (headline) | 380 | 1 | old (`dynamic_test_linking = true`) | 34.9% | 42.0% | 44.8% | +9.9 (+4.1 to +15.7) |
-| same 380 answers, regraded offline | 380 | 1 | fixed (`dynamic_test_linking = false`) | 34.4% | — | 44.3% | +9.9 (+4.2 to +15.6) |
-| Stage D1 live rerun (seeds 9100–9149) | 191 | 3 | fixed (`dynamic_test_linking = false`) | 37.0% | 42.0% | 45.7% | +8.7 (+3.7 to +13.6) |
+| same 380 answers, regraded offline | 380 | 1 | fixed (`dynamic_test_linking = false`) | 34.4% | n/a | 44.3% | +9.9 (+4.2 to +15.6) |
+| Stage D1 live rerun (seeds 9100-9149) | 191 | 3 | fixed (`dynamic_test_linking = false`) | 37.0% | 42.0% | 45.7% | +8.7 (+3.7 to +13.6) |
 
 ## What did not work
 
@@ -440,7 +450,7 @@ A mutation score is only worth something if every kill is a test failing because
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.
 - The generator drops 5 to 25% of draws, depending on family, when its own reference suite fails on the contract. Fixed-point math has 80 fresh contracts instead of 100 for that reason.
 - A careful prompt on the base model gets within 2.9 points of the adapter on the 380 fresh contracts and within 3.7 points on the 191 x 3 fixed-grader follow-up; neither interval clears zero.
-- With thinking on, the adapter runs out of its token budget more often than the base model and scores up to 13 points lower (IFEval, GSM8K). All headline numbers are thinking off.
+- With thinking on, the adapter fails to finish reasoning on about a third of IFEval and GSM8K prompts, against a fifth for base, and scores 10 to 14 points lower there. A 32k budget does not fix it (D2). All headline numbers are thinking off, and that is how it should be served.
 - The general check is greedy and one pass per item.
 
 ## How to reproduce
