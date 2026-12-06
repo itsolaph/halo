@@ -4,6 +4,28 @@ Track: ft-gemma. Base model: `google/gemma-4-26B-A4B-it`. Trained with [Halo](ht
 
 Team lead: @itsolaph
 
+## For the judges, on one screen
+
+| | |
+|---|---|
+| What this is | An environment (InvariantGym: write a Foundry suite, get scored by mutation testing), a self-distillation recipe built on it, and the LoRA that recipe produced |
+| Headline, pre-registered | 34.9% to 44.8% of bugs caught on 380 contracts generated after the adapter was frozen, from four families it never trained on. +9.9 points, 95% CI +4.1 to +15.7 |
+| Does it replicate | Three retrains from scratch: +7.2, +11.2, +12.7, every interval above zero. Live rerun on 191 new contracts x 3 seeds with the fixed grader: +8.7 over base (CI +3.7 to +13.6) |
+| General ability | Within 1.4 points of base on IFEval, GSM8K, MMLU and BFCL; full MMLU 82.30 vs 82.24 |
+| Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`). It was trained and scored that way, and with thinking on it runs out of token budget more often than base (see [General ability, more of it](#general-ability-more-of-it)) |
+| What a prompt does | A 1,757-token system prompt gets the base model to 42.0% on both the 380 fresh contracts and the 191 x 3 fixed-grader set. The adapter's lead (+2.9 and +3.7) is not significant on either. The adapter gets there without the prompt, skipping about 4,700 input tokens per episode (2.7 calls on average) |
+| What it does not do | No measurable gain on 57 real OpenZeppelin and solmate files: everyone fails to compile about two times in three |
+
+The commands in `submission.yaml`, and what they should give you:
+
+| command | expect |
+|---|---|
+| `bash scripts/eval.sh --model base --seed 0` | about 31 to 38% (seed noise) on the unseen-families selection set |
+| `bash scripts/eval.sh --model tuned --seed 0` | about 55%. Higher than 44.8 because this set picked the checkpoint; the 44.8 is on fresh contracts |
+| `bash scripts/eval.sh --model tuned --fresh 9000:9025` | new contracts from the held-out families, drawn on your machine |
+| `bash competition/invariantgym/scripts/train.sh` | about 6 minutes on one H200, three epoch checkpoints; the submitted one is step 12 |
+| `python3 competition/writeup/numbers.py` | rebuilds every number in this writeup from the stored eval rows, offline |
+
 ## Summary
 
 I built InvariantGym, an environment where a model reads a Solidity contract and writes a Foundry test suite for it. The suite is scored by mutation testing: it has to pass on the real contract, and then it is run against 24 buggy copies of that contract. The score is the share of buggy copies it catches.
@@ -22,7 +44,7 @@ The difference in kill rate is +9.9 points (95% CI +4.1 to +15.7, paired by cont
 
 After that result was in, I checked whether it survives a retrain. Training the same recipe from scratch three more times gave +7.2, +11.2 and +12.7 on the same 380 contracts, every interval above zero. On a general check of 1,941 items (IFEval, GSM8K, MMLU and BFCL function calls) the adapter stays within 1.4 points of the base model on each benchmark.
 
-Then I asked a panel of other models what would sink this, and ran the four checks they named, written down before running (`selfdistill/PREREG_stageC.md`). Two came back against me. A careful prompt on the untouched base model gets 42.0% on the same 380 contracts, so most of the gain is something a prompt can also buy: the adapter's lead over that prompt is +2.9 points and not significant. And on 57 real OpenZeppelin and solmate files, every model compiles only about a third of the time and none separates from the others. Full MMLU (14,042 items) shows no cost at all, and the submission's train and eval commands now run start to finish on the public Halo images. All of it is in [Four checks I did not get to choose](#four-checks-i-did-not-get-to-choose).
+Then I asked a panel of other models what would sink this, and ran the four checks they named, written down before running (`selfdistill/PREREG_stageC.md`). Two came back against me. A careful prompt on the untouched base model gets 42.0% on the same 380 contracts, so most of the gain is something a prompt can also buy: the adapter's lead over that prompt is +2.9 points and not significant. And on 57 real OpenZeppelin and solmate files, every model compiles only about a third of the time and none separates from the others. Full MMLU (14,042 items) shows no cost at all, and the submission's train and eval commands now run start to finish on the public Halo images. A pre-registered follow-up on 191 more fresh contracts x 3 seeds with the fixed grader (`selfdistill/PREREG_stageD.md`) tells the same story: +8.7 over base (CI +3.7 to +13.6) and +3.7 over the prompted base (CI -1.9 to +9.2). All of it is in [Four checks I did not get to choose](#four-checks-i-did-not-get-to-choose) and [Fixed-grader follow-up](#fixed-grader-follow-up).
 
 So what I am really submitting is the environment and the recipe: a grader you cannot fool with empty tests, contracts you can regenerate without end, and a self-distillation loop that reliably adds about ten points over the plain base model. Whether it adds anything over a good prompt is, on this evidence, an open question.
 
@@ -70,7 +92,7 @@ The two GRPO runs described below saved every rollout. I went back through them 
 - 77 were dropped for killing less than 80% of their mutants.
 - 4 did not pass when I regraded them locally, and 1 was a duplicate.
 
-That left 374 verified test files across 75 contracts. I capped each contract at three direct rows and one repair row. A direct row is the contract followed by a passing file. A repair row keeps the whole episode: a failed attempt, the grader's feedback, then the fixed file. Only 54 of the 193 direct rows hold a file Gemma wrote on its first turn. The other 139 hold a file it reached on its second or third turn, with the failed attempts cut out, so the row teaches the passing file as a first answer. I dropped 22 files that were too long for an 18,000 character row and mixed in 26 short general-purpose chat rows so the adapter would not forget how to answer anything else. The result is 262 training rows and 11 validation rows, with task rows from 71 contracts. No row comes from a held-out family. The mean kill rate of the kept suites is 97.6%.
+That left 374 verified test files across 75 contracts. I capped each contract at three direct rows and one repair row. A direct row is the contract followed by a passing file. A repair row keeps the whole episode: a failed attempt, the grader's feedback, then the fixed file. Only 54 of the 193 direct rows hold a file Gemma wrote on its first turn. The other 139 hold a file it reached on its second or third turn, with the failed attempts cut out, so the row teaches the passing file as a first answer. I dropped 22 files that were too long for an 18,000 character row and mixed in 26 short general-purpose chat rows so the adapter would not forget how to answer anything else. The result is 262 training rows from 68 contracts and 11 validation rows from 3 others. No row comes from a held-out family. The mean kill rate of the kept suites is 97.6%.
 
 So the model is distilled from its own best outputs, with the grader choosing which outputs count. No test suite in the training set was written by another model. The 26 general rows are the exception: short prompts and answers (lists, JSON, SQL, two-sentence explanations) that Gemma did not write. A Gemini model (`gemini-4-hydrogen-medium`, running inside the Antigravity coding agent) wrote them in one pass while setting up the SFT pipeline. Nobody edited them by hand.
 
@@ -232,6 +254,34 @@ From an archive of the submission branch, on the public Halo images, I ran the t
 
 The eval commands land within seed noise. The training command failed three ways in turn: the vLLM image has `python3` but no `python`; Halo's config parser will not take `--dataset` on the command line; and the fork's `sft.py`, run by path in the training image, imported the older copy of Halo installed in that image. All three were mine to find before a judge did. `finetune.command` is now `bash competition/invariantgym/scripts/train.sh`, which downloads the dataset, writes its path into a copy of the config and pins the fork's Halo. In `halo:hopper-1.3.0` it finished in 6 minutes and wrote all three epoch checkpoints. Its step-12 adapter does not match the submitted one byte for byte, which the retrains above already showed is normal for this setup.
 
+## Fixed-grader follow-up
+
+Two questions stayed open after the four checks: whether the +9.9 gain and the prompt comparison hold up live on the fixed grader (`dynamic_test_linking = false`), and whether three decoding seeds per contract would separate the adapter from the prompted base. I wrote the plan down before generating the contracts (`selfdistill/PREREG_stageD.md`): draw new contracts from the four held-out families (seeds 9100-9149), hash and commit the target list before any model sees it (191 contracts kept, list sha256 `044af42c...`), and run base, base + prompt and the adapter for three seeds each (1,719 episodes total). These numbers are not pooled into the 44.8% headline.
+
+Platform note: this follow-up ran on a Google Colab RTX PRO 6000 (96 GB) with pip `vllm 0.32.0` plus Halo's Gemma 4 chat template and reasoning parser, not the Halo Docker image, in one uninterrupted 3-hour run. vLLM is not bit-for-bit identical across GPUs, so treat this as a second sample rather than a replay.
+
+| arm | seed 0 | seed 1 | seed 2 | mean kill rate | first file passes | mean turns |
+|---|---|---|---|---|---|---|
+| base | 38.3% | 34.9% | 37.8% | 37.0% | 11.3% | 2.74 |
+| base + prompt | 34.4% | 45.5% | 45.9% | 42.0% | 18.5% | 2.71 |
+| adapter | 45.0% | 46.1% | 45.9% | 45.7% | 16.1% | 2.61 |
+
+Paired over the 191 contracts (mean of three seeds per contract, 10,000 bootstrap resamples, two-sided sign-flip permutation test):
+
+- **adapter vs base:** +8.7 points, 95% CI +3.7 to +13.6, p = 0.0005. The headline gain replicates live on the fixed grader at about the same size as the pre-registered +9.9.
+- **adapter vs base + prompt:** +3.7 points, 95% CI -1.9 to +9.2, p = 0.19. The interval still crosses zero. By the pre-registered rule, a good prompt still matches the fine-tune on this set.
+
+Two patterns show up when the three seeds and four families are split out:
+
+| family | contracts | base | base + prompt | adapter |
+|---|---|---|---|---|
+| escrow state machine | 50 | 27.5% | 24.2% | 39.4% |
+| fixed-point math | 41 | 33.9% | 67.2% | 50.7% |
+| interval map | 50 | 45.3% | 40.1% | 50.2% |
+| vote tally | 50 | 40.6% | 40.9% | 43.2% |
+
+The adapter lifts all four families over base and stays within 1.1 points across seeds (45.0% to 46.1%). The prompted base swings 11.5 points across seeds (34.4% to 45.9%): on seed 0 only 7 of its 50 escrow contracts scored above zero, against 17 and 20 on seeds 1 and 2. Across families the prompt's gain is concentrated in fixed-point math (67.2%), while it falls below the unprompted base on escrow state machines and interval maps. Reported as it fell, not rerun.
+
 ## What did not work
 
 **Distilling from a stronger teacher.** My first idea was the standard one: have a better code model solve the training contracts and fine-tune Gemma on its answers. I collected passing suites from Qwen3-Coder and Qwen3-30B-A3B (281 rows) and trained three epochs. The result scored 15.2% against the base model's 35.4%, a loss of 20 points. The teacher's suites were fine. Gemma imitating another model's style of Solidity was not.
@@ -318,7 +368,7 @@ I regraded all 887 compiled answers with the fixed grader (`GRADER=fixed python3
 
 The mutants a suite is scored on are the ones a reference suite kills, and those lists were built with the old grader. A reference suite with the same flaw would have marked unkillable mutants as killable. `writeup/reference_check.py` runs all 731 stored reference suites on the fixed grader, in both layouts: 380 for the fresh contracts, 311 for every generated contract that ships in the repo (the training pool and the held-out-family set `eval.sh` scores by default), and 40 model-written suites for the 24 curated contracts. All 731 pass in both. The two real-bug targets have hand-written reference suites, and those pass too. The mutant lists stand.
 
-What I did not do: rerun any model. The numbers in this writeup are the pre-registered ones, scored once with the old grader, and the table above is those same answers regraded. A fresh run on the fixed grader would also give the model a repair turn in the few cases where the old grader accepted a wrong test, so it can land a little differently from either row. I also did not recheck the checkpoint-selection evals, which I do not quote as results.
+I did not rerun the original 380 contracts; the numbers above are those pre-registered answers regraded offline. For a fresh live run on the fixed grader with new contracts and three seeds per arm, see [Fixed-grader follow-up](#fixed-grader-follow-up). I also did not recheck the checkpoint-selection evals, which I do not quote as results.
 
 ### Checking that a kill is a kill
 
@@ -336,7 +386,7 @@ A mutation score is only worth something if every kill is a test failing because
 - Half of episodes still fail. The adapter raises the floor and leaves most of the hard cases where they were.
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.
 - The generator drops 5 to 25% of draws, depending on family, when its own reference suite fails on the contract. Fixed-point math has 80 fresh contracts instead of 100 for that reason.
-- A careful prompt on the base model gets within 2.9 points of the adapter, and that gap is not significant.
+- A careful prompt on the base model gets within 2.9 points of the adapter on the 380 fresh contracts and within 3.7 points on the 191 x 3 fixed-grader follow-up; neither interval clears zero.
 - With thinking on, the adapter runs out of its token budget more often than the base model and scores up to 13 points lower (IFEval, GSM8K). All headline numbers are thinking off.
 - The general check is greedy and one pass per item.
 
@@ -380,6 +430,9 @@ GRADER=fixed python3 writeup/layout_check.py   # the stored answers on the fixed
 python3 writeup/reference_check.py       # the reference suites on the fixed grader
 python tests/test_layout_parity.py       # run from competition/invariantgym; regression test for the fix
 python3 writeup/stability.py             # the three retrains, the general check and the grader audit
+python3 writeup/stageC.py                # prompt baseline, 57 real contracts, full MMLU, thinking-on 16k
+python3 writeup/usage_cost.py            # first-file pass, turns and prompt token count
+python3 selfdistill/stageD/score_d1.py   # 191 x 3 fixed-grader follow-up
 python3 selfdistill/grader_audit.py      # reruns the grader audit (needs forge on PATH)
 ```
 
@@ -422,4 +475,4 @@ Artifacts:
 - **White Circle.** The `hollow_tests` checklist (four policies) scored every GRPO rollout as 30% of the reward. The same scores filtered the self-distillation set: 71 of 527 passing episodes were dropped as hollow.
 - **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration, and the base-model probe that found the thinking-budget problem.
 - **Nebius.** Token Factory: Qwen3-30B-A3B as a second teacher, and a small DeepSeek V4 Pro baseline on the real-bug targets. AI Cloud: two attempts to run GRPO on spot nodes (8x H100, then H200). The first ran out of memory before its first checkpoint and the second was preempted twice, so nothing from Nebius GPUs is in the result.
-- **Google Colab.** A one-GPU smoke test of the environment with a 4B model before spending on H200s.
+- **Google Colab.** A one-GPU smoke test of the environment with a 4B model before spending on H200s, plus the 3-hour Stage D1 fixed-grader follow-up (1,719 episodes on one RTX PRO 6000 with pip `vllm 0.32.0` and Halo's template/parser).

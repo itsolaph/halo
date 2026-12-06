@@ -6,7 +6,8 @@ import os
 import random
 import statistics as st
 
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "d1")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+D = next((os.path.join(_HERE, c) for c in ("stageD_d1", "d1") if os.path.isdir(os.path.join(_HERE, c))), os.path.join(_HERE, "d1"))
 ARMS = ["base", "ck12", "prompted"]
 
 
