@@ -1,0 +1,2 @@
+retrain_s1 start 2026-12-08T18:28:32Z: cd competition/invariantgym && bash scripts/eval.sh --model tuned --adapter-dir /tmp/e2_retrain --seed 1 --out results/retrain_s1
+retrain_s1 rc=0 secs=1103

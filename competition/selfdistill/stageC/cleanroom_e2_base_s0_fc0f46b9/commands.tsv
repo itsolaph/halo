@@ -1,0 +1,1 @@
+base_s0	cd competition/invariantgym && bash scripts/eval.sh --model base --seed 0 --out results/base_s0

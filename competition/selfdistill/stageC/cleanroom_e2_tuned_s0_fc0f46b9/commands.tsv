@@ -1,0 +1,1 @@
+tuned_s0	cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0

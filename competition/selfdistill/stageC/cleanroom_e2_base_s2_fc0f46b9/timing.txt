@@ -1,0 +1,2 @@
+base_s2 start 2026-12-08T18:12:48Z: cd competition/invariantgym && bash scripts/eval.sh --model base --seed 2 --out results/base_s2
+base_s2 rc=0 secs=814

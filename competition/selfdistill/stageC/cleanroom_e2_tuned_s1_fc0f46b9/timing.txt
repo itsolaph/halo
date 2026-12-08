@@ -1,0 +1,2 @@
+tuned_s1 start 2026-12-08T18:12:34Z: cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 1 --out results/tuned_s1
+tuned_s1 rc=0 secs=996

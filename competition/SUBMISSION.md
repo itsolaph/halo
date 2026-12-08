@@ -31,7 +31,7 @@ The headline is Stage E: 194 new contracts from the four held-out families (gene
 - Thinking off: IFEval strict 89.46 -> 88.72, GSM8K 96.6 -> 96.6, MMLU 83.6 -> 83.2, BFCL simple 95.75 -> 96.0.
 - Thinking on (32,768 tokens): IFEval 89.0 -> 67.0, GSM8K 88.0 -> 67.0. Serve the adapter with thinking off.
 
-`result.baseline/value` is `unseen_families` (111 contracts, 3 seeds), the split `eval_command` runs. TODO before final_review: this adapter has not been measured there yet. ck12 alone scored 35.4 -> 53.7 on that split, but ck12 was picked on it. On 380 fresh contracts it scored 34.9 -> 44.8.
+`result.baseline/value` is `unseen_families` (111 contracts, 3 seeds), the split `eval_command` runs: base 32.04, this adapter 55.19 (seeds 0, 1, 2: 32.70, 26.50, 36.94 against 53.34, 57.17, 55.07). They come from a clean-room rerun of the manifest commands on an archive of this branch, with the fixed grader. ck12 was picked on that split, so it flatters this adapter's first half; the Stage E contracts above are the fair test. ck12 alone scored 35.4 -> 53.7 there with the old grader, and 34.9 -> 44.8 on 380 fresh contracts.
 
 ## How to reproduce
 
@@ -43,9 +43,9 @@ cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 0 --out
 - `--model base` scores the base model, `--model ck12` scores step 1, and `--seed 1` or `--seed 2` sets the seed.
 - `--fresh 9200:9250` regenerates the Stage E contracts, and `--system-extra prompts/strong_baseline.md` adds the strong prompt.
 
-The eval needs one H200; the Stage E runs used a 96 GB RTX PRO 6000. ck12 took about 25 minutes per model per seed. TODO: time this adapter.
+The eval needs one H200; the Stage E runs used a 96 GB RTX PRO 6000. On one H200 a seed takes 14 to 18 minutes for base and 17 to 26 for this adapter, downloads and server start included.
 
-Training runs `finetune.command` (`scripts/train_e2.sh`) on one H200 in Halo's `hopper-1.3.0` image. It downloads ck12 and the pairs from the Hub, merges ck12, runs Halo's `smpo.py` for one epoch and stacks the LoRAs; keep `e2_ep1`. Step 1 is `scripts/train.sh`, keeping `checkpoint-12`.
+Training runs `finetune.command` (`scripts/train_e2.sh`) on one H200 in Halo's `hopper-1.3.0` image. It downloads ck12 and the pairs from the Hub, merges ck12, runs Halo's `smpo.py` for one epoch and stacks the LoRAs; keep `e2_ep1`. Step 1 is `scripts/train.sh`, keeping `checkpoint-12`. A clean-room run of it took 7.5 minutes. The adapter it wrote isn't byte-identical to the published one, same as with the step-1 retrain, and scores 53.33 on `unseen_families` over the same three seeds, against 55.19.
 
 ## What it builds on
 

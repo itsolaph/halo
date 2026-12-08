@@ -31,8 +31,8 @@ The commands in `submission.yaml`, and what they should give you:
 
 | command | expect |
 |---|---|
-| `bash scripts/eval.sh --model base --seed 0` | about 31 to 38% (seed noise) on the unseen-families selection set |
-| `bash scripts/eval.sh --model tuned --seed 0` | not measured yet for the step-2 adapter. Step 1 scored about 55% on this set, which flatters it because this set picked its checkpoint |
+| `bash scripts/eval.sh --model base --seed 0` | about 27 to 37% (seed noise) on the unseen-families selection set; 32.0% over three seeds |
+| `bash scripts/eval.sh --model tuned --seed 0` | about 53 to 57%; 55.2% over three seeds. This set picked step 1's checkpoint, so it flatters the adapter. The fresh contracts are the fairer test |
 | `bash scripts/eval.sh --model tuned --fresh 9000:9025` | new contracts from the held-out families, drawn on your machine |
 | `bash competition/invariantgym/scripts/train_e2.sh` | step 2 on top of step 1: merge, one epoch of SMPO, stack into one rank-128 LoRA |
 | `python3 competition/writeup/numbers.py` | rebuilds every number in this writeup from the stored eval rows and the stage result files, offline |
@@ -326,7 +326,16 @@ From an archive of the submission branch, on the public Halo images, I ran the t
 
 The eval commands land within seed noise. The training command failed three ways in turn: the vLLM image has `python3` but no `python`; Halo's config parser will not take `--dataset` on the command line; and the fork's `sft.py`, run by path in the training image, imported the older copy of Halo installed in that image. All three were mine to find before a judge did. `finetune.command` then became `bash competition/invariantgym/scripts/train.sh`, which downloads the dataset, writes its path into a copy of the config and pins the fork's Halo. In `halo:hopper-1.3.0` it finished in 6 minutes and wrote all three epoch checkpoints. Its step-12 adapter does not match the submitted one byte for byte, which the retrains above already showed is normal for this setup.
 
-All of that was for step 1. With step 2 submitted, `finetune.command` is `bash competition/invariantgym/scripts/train_e2.sh`, and `train.sh` still retrains step 1. I have not put `train_e2.sh` through the clean-room run above yet.
+All of that was for step 1. With step 2 submitted, `finetune.command` is `bash competition/invariantgym/scripts/train_e2.sh`, and `train.sh` still retrains step 1. So I did it again for the submitted adapter: same archive trick, one H200 job per command and seed, all started at once.
+
+| command | result | time |
+|---|---|---|
+| `eval_command` (base), seeds 0, 1, 2 | 32.7, 26.5, 36.9; mean 32.0% | 14 to 18 min each |
+| `run.command` (the adapter), seeds 0, 1, 2 | 53.3, 57.2, 55.1; mean 55.2% | 17 to 26 min each |
+| `finetune.command` (`train_e2.sh`, in `halo:hopper-1.3.0`) | ran clean on the first try | 7.5 min |
+| the adapter it wrote, seeds 0, 1, 2 | 51.8, 52.7, 55.5; mean 53.3% | 18 min each |
+
+The first two rows are `result.baseline` and `result.value` in `submission.yaml`. Base is lower than the 35.4% in the selection table further up because that one was scored before the grader fix. The retrained adapter isn't the same file as the published one: the step-1 half is identical, the SMPO half isn't (median cosine 0.94 per module), and its training loss ended at 0.212 against 0.214. It lands 1.9 points under the published adapter. Step 2's three seed retrains in Gate 2B below land 5.4 points apart, so that's within the usual run-to-run spread.
 
 ## Fixed-grader follow-up
 
@@ -630,7 +639,7 @@ A mutation score is only worth something if every kill is a test failing because
 
 Everything runs on the public Halo images on one GPU. The eval needs no API key.
 
-Score a model (one H200, about 25 minutes per model per seed):
+Score a model (one H200, 14 to 26 minutes per model per seed):
 
 ```bash
 cd competition/invariantgym

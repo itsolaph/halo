@@ -1,0 +1,197 @@
+{
+ "jobs": {
+  "train": {
+   "id": "6b184884126924c4c8510c60",
+   "run": "cleanroom_e2_train_fc0f46b9",
+   "image": "hopper-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 8.0,
+   "usd": 0.67
+  },
+  "base_s0": {
+   "id": "6b1848866c85904311520a38",
+   "run": "cleanroom_e2_base_s0_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 18.5,
+   "usd": 1.54
+  },
+  "tuned_s0": {
+   "id": "6b184887126924c4c8510c66",
+   "run": "cleanroom_e2_tuned_s0_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 26.3,
+   "usd": 2.19
+  },
+  "base_s1": {
+   "id": "6b184888126924c4c8510c6b",
+   "run": "cleanroom_e2_base_s1_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 14.1,
+   "usd": 1.17
+  },
+  "tuned_s1": {
+   "id": "6b184889126924c4c8510c70",
+   "run": "cleanroom_e2_tuned_s1_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 16.7,
+   "usd": 1.4
+  },
+  "base_s2": {
+   "id": "6b18488b6c85904311520a3c",
+   "run": "cleanroom_e2_base_s2_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 13.7,
+   "usd": 1.14
+  },
+  "tuned_s2": {
+   "id": "6b18488c126924c4c8510c73",
+   "run": "cleanroom_e2_tuned_s2_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 20.9,
+   "usd": 1.74
+  },
+  "quick_s0": {
+   "id": "6b184c436c85904311521396",
+   "run": "cleanroom_e2_quick_s0_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 17.8,
+   "usd": 1.48
+  },
+  "quick_s1": {
+   "id": "6b184c45126924c4c851150d",
+   "run": "cleanroom_e2_quick_s1_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 18.6,
+   "usd": 1.55
+  },
+  "quick_s2": {
+   "id": "6b184c46126924c4c8511510",
+   "run": "cleanroom_e2_quick_s2_fc0f46b9",
+   "image": "vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "minutes": 18.1,
+   "usd": 1.51
+  }
+ },
+ "seeds": {
+  "base_s0": {
+   "kill": 32.69519519519519,
+   "valid": 37.83783783783784,
+   "compile": 69.36936936936937,
+   "first_turn_valid": 4.504504504504505,
+   "episodes": 111,
+   "eval_secs": 885,
+   "other_splits": {
+    "curated": 8.93,
+    "real_bugs": 31.25
+   }
+  },
+  "tuned_s0": {
+   "kill": 53.34084084084084,
+   "valid": 58.55855855855856,
+   "compile": 84.68468468468468,
+   "first_turn_valid": 14.414414414414415,
+   "episodes": 111,
+   "eval_secs": 1274,
+   "other_splits": {
+    "curated": 36.9,
+    "real_bugs": 0.0
+   }
+  },
+  "base_s1": {
+   "kill": 26.5015015015015,
+   "valid": 29.72972972972973,
+   "compile": 69.36936936936937,
+   "first_turn_valid": 4.504504504504505,
+   "episodes": 111,
+   "eval_secs": 597,
+   "other_splits": {
+    "curated": 36.9,
+    "real_bugs": 0.0
+   }
+  },
+  "tuned_s1": {
+   "kill": 57.16966966966967,
+   "valid": 63.06306306306306,
+   "compile": 90.09009009009009,
+   "first_turn_valid": 12.612612612612612,
+   "episodes": 111,
+   "eval_secs": 677,
+   "other_splits": {
+    "curated": 50.6,
+    "real_bugs": 37.5
+   }
+  },
+  "base_s2": {
+   "kill": 36.93693693693694,
+   "valid": 42.34234234234234,
+   "compile": 74.77477477477478,
+   "first_turn_valid": 4.504504504504505,
+   "episodes": 111,
+   "eval_secs": 606,
+   "other_splits": {
+    "curated": 23.21,
+    "real_bugs": 0.0
+   }
+  },
+  "tuned_s2": {
+   "kill": 55.067567567567565,
+   "valid": 60.36036036036037,
+   "compile": 83.78378378378379,
+   "first_turn_valid": 13.513513513513514,
+   "episodes": 111,
+   "eval_secs": 959,
+   "other_splits": {
+    "curated": 50.6,
+    "real_bugs": 0.0
+   }
+  },
+  "retrain_s0": {
+   "kill": 51.83933933933934,
+   "valid": 58.55855855855856,
+   "compile": 81.98198198198197,
+   "first_turn_valid": 15.315315315315313,
+   "episodes": 111,
+   "eval_secs": 794,
+   "other_splits": {
+    "curated": 35.71,
+    "real_bugs": 12.5
+   }
+  },
+  "retrain_s1": {
+   "kill": 52.66516516516516,
+   "valid": 57.65765765765766,
+   "compile": 81.98198198198197,
+   "first_turn_valid": 11.711711711711711,
+   "episodes": 111,
+   "eval_secs": 813,
+   "other_splits": {
+    "curated": 50.0,
+    "real_bugs": 0.0
+   }
+  },
+  "retrain_s2": {
+   "kill": 55.48048048048049,
+   "valid": 62.16216216216216,
+   "compile": 81.98198198198197,
+   "first_turn_valid": 16.216216216216218,
+   "episodes": 111,
+   "eval_secs": 809,
+   "other_splits": {
+    "curated": 38.1,
+    "real_bugs": 12.5
+   }
+  }
+ },
+ "base_mean": 32.04454454454454,
+ "tuned_mean": 55.192692692692695,
+ "retrain_mean": 53.328328328328325
+}
