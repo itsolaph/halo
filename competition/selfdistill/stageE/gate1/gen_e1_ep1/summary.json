@@ -1,0 +1,23 @@
+{
+  "model": "e1_ep1",
+  "label": "e1_ep1",
+  "decoding": "greedy, thinking off",
+  "max_tokens_override": 0,
+  "ifeval": {
+    "n": 100,
+    "prompt_strict": 0.88,
+    "prompt_loose": 0.91,
+    "calls": {
+      "finish_stop": 99,
+      "finish_length": 1
+    }
+  },
+  "gsm8k": {
+    "n": 100,
+    "acc": 0.95,
+    "calls": {
+      "finish_stop": 100
+    }
+  },
+  "secs": 124
+}

@@ -1,0 +1,27 @@
+{
+  "model": "google/gemma-4-26B-A4B-it",
+  "label": "base_think32k",
+  "decoding": "greedy, thinking on",
+  "max_tokens_override": 32768,
+  "ifeval": {
+    "n": 100,
+    "prompt_strict": 0.89,
+    "prompt_loose": 0.89,
+    "calls": {
+      "finish_stop": 93,
+      "request_error": 52,
+      "gave_up": 7
+    }
+  },
+  "gsm8k": {
+    "n": 100,
+    "acc": 0.88,
+    "calls": {
+      "finish_stop": 90,
+      "request_error": 20,
+      "finish_length": 10,
+      "empty_content": 10
+    }
+  },
+  "secs": 10172
+}

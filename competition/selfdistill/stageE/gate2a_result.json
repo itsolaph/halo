@@ -1,0 +1,133 @@
+{
+  "targets": 194,
+  "episodes_per_arm": 582,
+  "per_seed": {
+    "base": [
+      35.57,
+      37.61,
+      28.05
+    ],
+    "prompted": [
+      44.42,
+      38.55,
+      43.15
+    ],
+    "ck12": [
+      38.92,
+      41.02,
+      39.48
+    ],
+    "e2_ep1": [
+      46.39,
+      49.51,
+      46.93
+    ]
+  },
+  "mean": {
+    "base": 33.74,
+    "prompted": 42.04,
+    "ck12": 39.81,
+    "e2_ep1": 47.61
+  },
+  "valid": {
+    "base": 39.2,
+    "prompted": 46.2,
+    "ck12": 45.4,
+    "e2_ep1": 53.8
+  },
+  "compile": {
+    "base": 72.0,
+    "prompted": 82.0,
+    "ck12": 78.4,
+    "e2_ep1": 82.8
+  },
+  "first_file_passes": {
+    "base": 5.0,
+    "prompted": 8.6,
+    "ck12": 9.3,
+    "e2_ep1": 10.5
+  },
+  "mean_turns": {
+    "base": 2.75,
+    "prompted": 2.66,
+    "ck12": 2.63,
+    "e2_ep1": 2.56
+  },
+  "comparisons": {
+    "e2_ep1_minus_ck12": {
+      "pp": 7.8,
+      "ci95": [
+        3.06,
+        12.44
+      ],
+      "p": 0.0016
+    },
+    "e2_ep1_minus_prompted": {
+      "pp": 5.57,
+      "ci95": [
+        0.28,
+        10.78
+      ],
+      "p": 0.0432
+    },
+    "e2_ep1_minus_base": {
+      "pp": 13.87,
+      "ci95": [
+        9.06,
+        18.61
+      ],
+      "p": 0.0001
+    },
+    "ck12_minus_base": {
+      "pp": 6.06,
+      "ci95": [
+        1.56,
+        10.49
+      ],
+      "p": 0.0077
+    },
+    "ck12_minus_prompted": {
+      "pp": -2.23,
+      "ci95": [
+        -6.94,
+        2.48
+      ],
+      "p": 0.3552
+    }
+  },
+  "per_family": {
+    "escrow_fsm": {
+      "n": 50,
+      "base": 26.2,
+      "prompted": 28.1,
+      "ck12": 29.4,
+      "e2_ep1": 38.0
+    },
+    "fixed_point": {
+      "n": 44,
+      "base": 33.7,
+      "prompted": 68.2,
+      "ck12": 48.4,
+      "e2_ep1": 58.1
+    },
+    "interval_map": {
+      "n": 50,
+      "base": 36.2,
+      "prompted": 39.1,
+      "ck12": 43.3,
+      "e2_ep1": 46.8
+    },
+    "tally_vote": {
+      "n": 50,
+      "base": 38.7,
+      "prompted": 35.9,
+      "ck12": 39.1,
+      "e2_ep1": 48.8
+    }
+  },
+  "gate2a_checks": {
+    "beat_ck12_ge_4pp": true,
+    "beat_prompted_ci95_gt_0": true
+  },
+  "verdict": "PASS_GATE2A (proceed to Gate 2B)"
+}

@@ -63,4 +63,14 @@ grader layout check: 887 compiled episodes regraded, 4 pass on src/ but fail on 
 380: round 2 - ck12, linking_off       n=380  -2.82 pp (CI  -8.64 ..  +2.92) p=0.3523 W/L/T 110/122/148
    kill rate: {'base': 0.3442, 'ck12': 0.4428, 'r2': 0.4146} (affected suites scored 0)
 
+stage E gate 1 (191 selection targets, seed 0): ck12 43.85, e1_ep1 45.88, e1_ep2 41.95, e2_ep1 48.78 -> PASS (e2_ep1)
+stage E gate 2A (194 fresh targets x 3 seeds): base 33.74, prompted 42.04, ck12 39.81, e2_ep1 47.61
+   e2_ep1_minus_ck12         +7.80 pp  CI +3.06..+12.44  p=0.0016
+   e2_ep1_minus_prompted     +5.57 pp  CI +0.28..+10.78  p=0.0432
+   e2_ep1_minus_base        +13.87 pp  CI +9.06..+18.61  p=0.0001
+   ck12_minus_base           +6.06 pp  CI +1.56..+10.49  p=0.0077
+   ck12_minus_prompted       -2.23 pp  CI -6.94..+2.48  p=0.3552
+stage E gate 2B general check (thinking off): {"base": {"ifeval_strict": 89.46, "ifeval_loose": 91.13, "gsm8k": 96.6, "mmlu_500": 83.6, "bfcl": 95.75}, "ck12": {"ifeval_strict": 88.35, "ifeval_loose": 89.83, "gsm8k": 96.2, "mmlu_500": 83.4, "bfcl": 95.75}, "e2_ep1": {"ifeval_strict": 88.72, "ifeval_loose": 90.57, "gsm8k": 96.6, "mmlu_500": 83.2, "bfcl": 96.0}}
+   retrains, kill on the gate 2A targets (seed 0): {'e2_ep1': 47.27, 'e2_s101': 55.78, 'e2_s202': 50.56, 'e2_s303': 50.43} spread 5.35 pp
+
 wrote writeup/numbers.json

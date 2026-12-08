@@ -1,0 +1,29 @@
+{
+  "model": "e2_ep1",
+  "label": "e2_ep1_think32k",
+  "decoding": "greedy, thinking on",
+  "max_tokens_override": 32768,
+  "ifeval": {
+    "n": 100,
+    "prompt_strict": 0.67,
+    "prompt_loose": 0.68,
+    "calls": {
+      "finish_stop": 71,
+      "request_error": 134,
+      "gave_up": 25,
+      "finish_length": 4,
+      "empty_content": 4
+    }
+  },
+  "gsm8k": {
+    "n": 100,
+    "acc": 0.67,
+    "calls": {
+      "finish_stop": 68,
+      "finish_length": 32,
+      "empty_content": 32,
+      "request_error": 11
+    }
+  },
+  "secs": 13025
+}

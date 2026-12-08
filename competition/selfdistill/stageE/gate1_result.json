@@ -1,0 +1,75 @@
+{
+  "targets": 191,
+  "arms": {
+    "ck12": {
+      "kill": 43.85,
+      "valid": 49.7,
+      "compile": 74.3,
+      "first_pass": 7.9,
+      "general": {
+        "ifeval_100": 89.0,
+        "gsm8k_100": 95.0
+      }
+    },
+    "e1_ep1": {
+      "kill": 45.88,
+      "valid": 52.9,
+      "compile": 82.7,
+      "first_pass": 8.9,
+      "general": {
+        "ifeval_100": 88.0,
+        "gsm8k_100": 95.0
+      }
+    },
+    "e1_ep2": {
+      "kill": 41.95,
+      "valid": 47.6,
+      "compile": 73.3,
+      "first_pass": 10.5,
+      "general": {
+        "ifeval_100": 88.0,
+        "gsm8k_100": 95.0
+      }
+    },
+    "e2_ep1": {
+      "kill": 48.78,
+      "valid": 54.5,
+      "compile": 82.7,
+      "first_pass": 14.1,
+      "general": {
+        "ifeval_100": 90.0,
+        "gsm8k_100": 95.0
+      }
+    }
+  },
+  "vs_ck12": {
+    "e1_ep1": {
+      "pp": 2.03,
+      "ci95": [
+        -6.89,
+        10.73
+      ],
+      "p": 0.6542
+    },
+    "e1_ep2": {
+      "pp": -1.9,
+      "ci95": [
+        -10.62,
+        7.05
+      ],
+      "p": 0.6819
+    },
+    "e2_ep1": {
+      "pp": 4.93,
+      "ci95": [
+        -3.03,
+        13.0
+      ],
+      "p": 0.244
+    }
+  },
+  "gate1_pass": [
+    "e2_ep1"
+  ],
+  "verdict": "PASS (e2_ep1)"
+}

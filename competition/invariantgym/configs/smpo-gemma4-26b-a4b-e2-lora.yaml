@@ -1,0 +1,61 @@
+# Stage 2 of the submitted adapter (e2_ep1): reference-free SMPO LoRA on top of the ck12 SFT adapter merged into the base.
+# scripts/train_e2.sh runs it: it merges ck12 into google/gemma-4-26B-A4B-it, writes a copy of this config with the
+# four paths below filled in, runs Halo's scripts/training/preference/smpo.py on one GPU, then stacks ck12 and the
+# new LoRA into one rank-128 LoRA (scripts/stack_lora.py). Hyperparameters are the ones of the submitted run.
+
+# --- Model (base + ck12 merged on the CPU; path set by train_e2.sh) ---
+model_name_or_path: MERGED_CK12_DIR
+chat_template: competition/invariantgym/configs/gemma4-nothink-sft.jinja
+force_chat_template: true
+attn_implementation: sdpa
+moe_balancing: none
+
+# --- Dataset (olaphlol/invariantgym-smpo-pref, hf/ DatasetDict; path set by train_e2.sh) ---
+dataset: PREF_DATASET_DIR
+
+# --- SMPO ---
+beta: 1.0
+initial_margin: 0.05
+target_margin: 0.25
+use_margin_schedule: true
+chosen_sft_ratio: 0.80
+loss_type: smooth_lower_bound
+
+# --- LoRA (alpha/r = 2, the same scale as ck12, so the two stack exactly into one rank-128 LoRA) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 4
+gradient_checkpointing: true
+seed: 42
+data_seed: 42
+
+# --- Sequence lengths (longest pair: 4,798 tokens) ---
+max_length: 6144
+max_prompt_length: 2560
+max_completion_length: 3584
+
+# --- Output (path set by train_e2.sh; one checkpoint, after the single epoch) ---
+output_dir: SMPO_OUTPUT_DIR
+eval_strategy: epoch
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+generate_eval_examples: false
+report_to: []
+remove_unused_columns: false
+dataloader_num_workers: 2

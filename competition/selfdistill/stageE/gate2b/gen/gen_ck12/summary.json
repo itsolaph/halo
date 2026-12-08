@@ -1,0 +1,37 @@
+{
+  "model": "ck12",
+  "label": "ck12",
+  "decoding": "greedy, thinking off",
+  "max_tokens_override": 0,
+  "ifeval": {
+    "n": 541,
+    "prompt_strict": 0.8835489833641405,
+    "prompt_loose": 0.8983364140480592,
+    "calls": {
+      "finish_stop": 538,
+      "finish_length": 3
+    }
+  },
+  "gsm8k": {
+    "n": 500,
+    "acc": 0.962,
+    "calls": {
+      "finish_stop": 500
+    }
+  },
+  "mmlu": {
+    "n": 500,
+    "acc": 0.834,
+    "calls": {
+      "finish_stop": 500
+    }
+  },
+  "bfcl": {
+    "n": 400,
+    "acc": 0.9575,
+    "calls": {
+      "finish_stop": 400
+    }
+  },
+  "secs": 581
+}

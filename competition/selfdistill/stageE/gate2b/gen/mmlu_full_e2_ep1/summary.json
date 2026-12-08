@@ -1,0 +1,14 @@
+{
+  "model": "e2_ep1",
+  "label": "e2_ep1",
+  "decoding": "greedy, thinking off",
+  "max_tokens_override": 0,
+  "mmlu": {
+    "n": 14042,
+    "acc": 0.8218914684517875,
+    "calls": {
+      "finish_stop": 14042
+    }
+  },
+  "secs": 128
+}

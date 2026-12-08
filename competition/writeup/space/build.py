@@ -36,7 +36,7 @@ if d1 is not None:
     dpos = lambda v: (v - dlo) / (dhi - dlo) * 100
     d1_rows = []
     arm_meta = [
-        ("ck12", "Adapter (ck12)", "a", "a-band", ""),
+        ("ck12", "Step 1 (ck12)", "a", "a-band", ""),
         ("prompted", "Base + prompt", "p", "p", "muted"),
         ("base", "Base model", "b", "b", "subtle"),
     ]
@@ -60,7 +60,7 @@ if d1 is not None:
         '<figure class="figure figure-inline">'
         '<ul class="dumbbell">' + "".join(d1_rows)
         + f'<li class="axis" aria-hidden="true"><span class="fam"></span><span class="track">{dticks}</span></li></ul>'
-        '<figcaption><span class="key a"></span> adapter &nbsp; <span class="key p"></span> base + prompt &nbsp; '
+        '<figcaption><span class="key a"></span> step 1 &nbsp; <span class="key p"></span> base + prompt &nbsp; '
         '<span class="key b"></span> base &nbsp;·&nbsp; each dot is one decoding seed across the same 191 fixed-grader contracts</figcaption>'
         '</figure>'
     )
@@ -70,29 +70,32 @@ if d1 is not None:
         1,
     )
 
-fresh = nums["fresh"]
-base_k, ad_k = fresh["base"]["kill"] * 100, fresh["ck12"]["kill"] * 100
-pair = nums["fresh_pairs"].get("ck12_base") or nums["fresh_pairs"].get("all_ck12_base")
-if pair is None:
-    pair = next(v for k, v in nums["fresh_pairs"].items() if "ck12_base" in k and v.get("n") == 380)
+# Hero: the submitted step-2 adapter on the 194 Gate 2A contracts (pre-registered, three decoding seeds),
+# read from numbers.json["stageE"], which numbers.py copies from selfdistill/stageE/gate2a_result.json.
+g2 = nums["stageE"]["gate2a"]
+base_k, ad_k, pr_k = g2["mean"]["base"], g2["mean"]["e2_ep1"], g2["mean"]["prompted"]
+pair = g2["comparisons"]["e2_ep1_minus_base"]
+n_targets = g2["targets"]
 
-# Signature figure: per-family dumbbell, base -> adapter, on the 380 fresh contracts.
+# Signature figure: per-family dumbbell, base -> step 2, with the prompted base as a small marker.
 names = {"escrow_fsm": "Escrow state machine", "fixed_point": "Fixed-point math",
          "interval_map": "Interval map", "tally_vote": "Vote tally"}
-fam = nums["fresh_family"]
-order = sorted(fam, key=lambda k: fam[k]["ck12"] - fam[k]["base"], reverse=True)
-lo, hi = 20, 55
+fam = g2["per_family"]
+order = sorted(fam, key=lambda k: fam[k]["e2_ep1"] - fam[k]["base"], reverse=True)
+lo, hi = 20, 75
 pos = lambda v: (v - lo) / (hi - lo) * 100
 rows = []
 for k in order:
-    b, a = fam[k]["base"] * 100, fam[k]["ck12"] * 100
+    b_, a, p = fam[k]["base"], fam[k]["e2_ep1"], fam[k]["prompted"]
+    near = " near" if 0 < pos(p) - pos(a) < 30 else ""  # prompt dot just right of the label: lift the label on phones
     rows.append(
         f'<li><span class="fam">{names[k]} <span class="n">{fam[k]["n"]} contracts</span></span>'
-        f'<span class="track" role="img" aria-label="{names[k]}: base {b:.1f}%, adapter {a:.1f}%">'
-        f'<span class="seg" style="left:{pos(b):.2f}%;width:{pos(a)-pos(b):.2f}%"></span>'
-        f'<span class="dot b" style="left:{pos(b):.2f}%"></span>'
+        f'<span class="track" role="img" aria-label="{names[k]}: base {b_:.1f}%, adapter {a:.1f}%, base + prompt {p:.1f}%">'
+        f'<span class="seg" style="left:{pos(b_):.2f}%;width:{pos(a)-pos(b_):.2f}%"></span>'
+        f'<span class="dot b" style="left:{pos(b_):.2f}%"></span>'
+        f'<span class="dot seed p" style="left:{pos(p):.2f}%" title="base + prompt: {p:.1f}%"></span>'
         f'<span class="dot a" style="left:{pos(a):.2f}%"></span>'
-        f'<span class="delta" style="left:{pos(a):.2f}%">+{a-b:.1f}</span></span></li>')
+        f'<span class="delta{near}" style="left:{pos(a):.2f}%">+{a-b_:.1f}</span></span></li>')
 ticks = "".join(f'<span style="left:{pos(t):.2f}%">{t}%</span>' for t in range(lo + 5, hi + 1, 10))
 figure = '<ul class="dumbbell">' + "".join(rows) + f'<li class="axis" aria-hidden="true"><span class="fam"></span><span class="track">{ticks}</span></li></ul>'
 
@@ -112,18 +115,18 @@ page = f"""<!doctype html>
 <header class="hero">
   <h1>{html.escape(title)}</h1>
   <div class="lede">{lede_html}</div>
-  <div class="headline" aria-label="Kill rate on 380 fresh held-out contracts">
+  <div class="headline" aria-label="Kill rate on {n_targets} fresh held-out contracts">
     <div class="stats">
       <div class="stat"><span class="v">{base_k:.1f}%</span><span class="k">base model</span></div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="stat accent"><span class="v">{ad_k:.1f}%</span><span class="k">with the adapter</span></div>
     </div>
-    <p class="cap">Share of injected bugs the model's test suite catches, on 380 contracts from four contract families it never trained on.
-    Paired difference +{pair['diff_pp']:.1f} points, 95% CI +{pair['ci_lo_pp']:.1f} to +{pair['ci_hi_pp']:.1f}.</p>
+    <p class="cap">Share of injected bugs the model's test suite catches, on {n_targets} new contracts from four contract families it never trained on, three decoding seeds each.
+    Paired difference +{pair['pp']:.1f} points, 95% CI +{pair['ci95'][0]:.1f} to +{pair['ci95'][1]:.1f}. The base model with a careful prompt gets {pr_k:.1f}%.</p>
   </div>
   <figure class="figure">
     {figure}
-    <figcaption><span class="key b"></span> base &nbsp; <span class="key a"></span> adapter &nbsp;·&nbsp; mean kill rate per held-out family, on the 380 fresh contracts</figcaption>
+    <figcaption><span class="key b"></span> base &nbsp; <span class="key a"></span> adapter &nbsp; <span class="key p"></span> base + prompt &nbsp;·&nbsp; mean kill rate per held-out family, on the {n_targets} fresh contracts, three seeds each</figcaption>
   </figure>
 </header>
 <div class="layout">
@@ -132,7 +135,7 @@ page = f"""<!doctype html>
 {body_html}
   </main>
 </div>
-<footer class="foot">Every number on this page is rebuilt from the stored eval rows by <code>writeup/numbers.py</code> in the code repo.</footer>
+<footer class="foot">Every number on this page comes from stored eval rows. <code>writeup/numbers.py</code> in the code repo rebuilds step 1's and reads step 2's from the result files that the <code>selfdistill/stageE/</code> scorers rebuild.</footer>
 </body>
 </html>
 """

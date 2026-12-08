@@ -680,5 +680,326 @@
     "ties": 148
    }
   }
+ },
+ "stageE": {
+  "gate1": {
+   "targets": 191,
+   "arms": {
+    "ck12": {
+     "kill": 43.85,
+     "valid": 49.7,
+     "compile": 74.3,
+     "first_pass": 7.9,
+     "general": {
+      "ifeval_100": 89.0,
+      "gsm8k_100": 95.0
+     }
+    },
+    "e1_ep1": {
+     "kill": 45.88,
+     "valid": 52.9,
+     "compile": 82.7,
+     "first_pass": 8.9,
+     "general": {
+      "ifeval_100": 88.0,
+      "gsm8k_100": 95.0
+     }
+    },
+    "e1_ep2": {
+     "kill": 41.95,
+     "valid": 47.6,
+     "compile": 73.3,
+     "first_pass": 10.5,
+     "general": {
+      "ifeval_100": 88.0,
+      "gsm8k_100": 95.0
+     }
+    },
+    "e2_ep1": {
+     "kill": 48.78,
+     "valid": 54.5,
+     "compile": 82.7,
+     "first_pass": 14.1,
+     "general": {
+      "ifeval_100": 90.0,
+      "gsm8k_100": 95.0
+     }
+    }
+   },
+   "vs_ck12": {
+    "e1_ep1": {
+     "pp": 2.03,
+     "ci95": [
+      -6.89,
+      10.73
+     ],
+     "p": 0.6542
+    },
+    "e1_ep2": {
+     "pp": -1.9,
+     "ci95": [
+      -10.62,
+      7.05
+     ],
+     "p": 0.6819
+    },
+    "e2_ep1": {
+     "pp": 4.93,
+     "ci95": [
+      -3.03,
+      13.0
+     ],
+     "p": 0.244
+    }
+   },
+   "gate1_pass": [
+    "e2_ep1"
+   ],
+   "verdict": "PASS (e2_ep1)"
+  },
+  "gate2a": {
+   "targets": 194,
+   "episodes_per_arm": 582,
+   "per_seed": {
+    "base": [
+     35.57,
+     37.61,
+     28.05
+    ],
+    "prompted": [
+     44.42,
+     38.55,
+     43.15
+    ],
+    "ck12": [
+     38.92,
+     41.02,
+     39.48
+    ],
+    "e2_ep1": [
+     46.39,
+     49.51,
+     46.93
+    ]
+   },
+   "mean": {
+    "base": 33.74,
+    "prompted": 42.04,
+    "ck12": 39.81,
+    "e2_ep1": 47.61
+   },
+   "valid": {
+    "base": 39.2,
+    "prompted": 46.2,
+    "ck12": 45.4,
+    "e2_ep1": 53.8
+   },
+   "compile": {
+    "base": 72.0,
+    "prompted": 82.0,
+    "ck12": 78.4,
+    "e2_ep1": 82.8
+   },
+   "first_file_passes": {
+    "base": 5.0,
+    "prompted": 8.6,
+    "ck12": 9.3,
+    "e2_ep1": 10.5
+   },
+   "mean_turns": {
+    "base": 2.75,
+    "prompted": 2.66,
+    "ck12": 2.63,
+    "e2_ep1": 2.56
+   },
+   "comparisons": {
+    "e2_ep1_minus_ck12": {
+     "pp": 7.8,
+     "ci95": [
+      3.06,
+      12.44
+     ],
+     "p": 0.0016
+    },
+    "e2_ep1_minus_prompted": {
+     "pp": 5.57,
+     "ci95": [
+      0.28,
+      10.78
+     ],
+     "p": 0.0432
+    },
+    "e2_ep1_minus_base": {
+     "pp": 13.87,
+     "ci95": [
+      9.06,
+      18.61
+     ],
+     "p": 0.0001
+    },
+    "ck12_minus_base": {
+     "pp": 6.06,
+     "ci95": [
+      1.56,
+      10.49
+     ],
+     "p": 0.0077
+    },
+    "ck12_minus_prompted": {
+     "pp": -2.23,
+     "ci95": [
+      -6.94,
+      2.48
+     ],
+     "p": 0.3552
+    }
+   },
+   "per_family": {
+    "escrow_fsm": {
+     "n": 50,
+     "base": 26.2,
+     "prompted": 28.1,
+     "ck12": 29.4,
+     "e2_ep1": 38.0
+    },
+    "fixed_point": {
+     "n": 44,
+     "base": 33.7,
+     "prompted": 68.2,
+     "ck12": 48.4,
+     "e2_ep1": 58.1
+    },
+    "interval_map": {
+     "n": 50,
+     "base": 36.2,
+     "prompted": 39.1,
+     "ck12": 43.3,
+     "e2_ep1": 46.8
+    },
+    "tally_vote": {
+     "n": 50,
+     "base": 38.7,
+     "prompted": 35.9,
+     "ck12": 39.1,
+     "e2_ep1": 48.8
+    }
+   },
+   "gate2a_checks": {
+    "beat_ck12_ge_4pp": true,
+    "beat_prompted_ci95_gt_0": true
+   },
+   "verdict": "PASS_GATE2A (proceed to Gate 2B)"
+  },
+  "gate2b": {
+   "general": {
+    "base": {
+     "ifeval_strict": 89.46,
+     "ifeval_loose": 91.13,
+     "gsm8k": 96.6,
+     "mmlu_500": 83.6,
+     "bfcl": 95.75
+    },
+    "ck12": {
+     "ifeval_strict": 88.35,
+     "ifeval_loose": 89.83,
+     "gsm8k": 96.2,
+     "mmlu_500": 83.4,
+     "bfcl": 95.75
+    },
+    "e2_ep1": {
+     "ifeval_strict": 88.72,
+     "ifeval_loose": 90.57,
+     "gsm8k": 96.6,
+     "mmlu_500": 83.2,
+     "bfcl": 96.0
+    }
+   },
+   "mmlu_full": {
+    "e2_ep1": {
+     "n": 14042,
+     "acc": 82.19
+    }
+   },
+   "think32k": {
+    "base": {
+     "ifeval_100": 89.0,
+     "gsm8k_100": 88.0
+    },
+    "e2_ep1": {
+     "ifeval_100": 67.0,
+     "gsm8k_100": 67.0
+    }
+   },
+   "retrains": {
+    "e2_ep1": {
+     "n": 194,
+     "kill": 47.27,
+     "valid": 53.1,
+     "compile": 80.9,
+     "vs_ck12_s0": {
+      "pp": 8.35,
+      "ci95": [
+       0.19,
+       16.3
+      ],
+      "p": 0.0435
+     }
+    },
+    "e2_s101": {
+     "n": 194,
+     "kill": 55.78,
+     "valid": 62.9,
+     "compile": 87.6,
+     "vs_ck12_s0": {
+      "pp": 16.86,
+      "ci95": [
+       8.68,
+       24.94
+      ],
+      "p": 0.0002
+     }
+    },
+    "e2_s202": {
+     "n": 194,
+     "kill": 50.56,
+     "valid": 56.7,
+     "compile": 85.1,
+     "vs_ck12_s0": {
+      "pp": 11.64,
+      "ci95": [
+       2.84,
+       20.12
+      ],
+      "p": 0.0112
+     }
+    },
+    "e2_s303": {
+     "n": 194,
+     "kill": 50.43,
+     "valid": 55.7,
+     "compile": 84.0,
+     "vs_ck12_s0": {
+      "pp": 11.51,
+      "ci95": [
+       3.76,
+       19.18
+      ],
+      "p": 0.0043
+     }
+    }
+   },
+   "retrain_summary": {
+    "n_seeds": 3,
+    "kills": [
+     55.78,
+     50.56,
+     50.43
+    ],
+    "mean": 52.26,
+    "min": 50.43,
+    "max": 55.78,
+    "spread_pp": 5.35
+   }
+  }
  }
 }

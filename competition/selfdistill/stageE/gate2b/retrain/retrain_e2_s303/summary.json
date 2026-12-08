@@ -1,0 +1,24 @@
+{
+  "model": "e2_s303",
+  "label": "e2_s303",
+  "seed": 0,
+  "system_extra": "",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 194,
+      "kill_rate": 0.5042955326460481,
+      "valid_suite": 0.5567010309278351,
+      "compile": 0.8402061855670103,
+      "first_turn_valid": 0.1134020618556701,
+      "kill_rate_if_valid": 0.9058641975308642,
+      "mean_turns": 2.5670103092783507
+    }
+  },
+  "secs": 2893
+}

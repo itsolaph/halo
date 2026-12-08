@@ -28,8 +28,9 @@ def main():
     for m, d in fresh.items():
         rs = rows(d)
         n = len(rs)
-        first_pass = sum(1 for r in rs if r.get("first_turn_stage") == "pass" or
-                         (r.get("stages") and r["stages"][0] == "pass")) / n
+        # "graded" means the turn-1 file passed on the original; "pass" is the stage where a compiled file fails there
+        first_pass = sum(1 for r in rs if r.get("first_turn_stage") == "graded" or
+                         (r.get("stages") and r["stages"][0] == "graded")) / n
         turns = sum(r["turns"] for r in rs) / n
         kill = sum(r["kill_rate"] for r in rs) / n
         out[m] = {"episodes": n, "first_file_passes": round(100 * first_pass, 1), "mean_turns": round(turns, 2),

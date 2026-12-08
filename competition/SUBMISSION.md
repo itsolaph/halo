@@ -12,20 +12,26 @@
 
 ## What changed and why
 
-InvariantGym (`competition/invariantgym`) is a Halo environment where the model reads a Solidity contract and writes a Foundry test suite. The suite has to compile and pass on the real contract, then it runs against 24 Gambit mutants, and the score is the share it kills. Forge does the scoring, with no LLM judge. Two Halo GRPO runs produced rollouts. From those I kept the suites the grader confirmed kill at least 80% of mutants, added 26 general chat rows, and trained a rank-64 LoRA for one epoch on the 262 rows with Halo SFT. The model learned from its own verified work, and it now ends more episodes with a suite that passes and catches bugs.
+InvariantGym (`competition/invariantgym`) is a Halo environment. The model reads a Solidity contract and writes a Foundry test suite. The suite must compile and pass, then forge runs it against 24 Gambit mutants, and the score is the share it kills. There is no LLM judge.
+
+The adapter comes from two Halo steps on the model's own graded work.
+
+- Step 1 (ck12) is SFT of a rank-64 LoRA for one epoch on 262 rows: the GRPO suites that kill at least 80% of mutants, plus 26 general chat rows.
+- Step 2 uses 377 preference pairs. In 300 of them ck12 first failed and then passed on the same training contract. 52 come from the Round-1 rollouts and 25 are White Circle clean-vs-hollow pairs. ck12 is merged into the base, a rank-64 LoRA is trained on the pairs for one epoch of Halo SMPO, and the two LoRAs are stacked exactly into one rank-128 adapter.
+
+SFT only shows the model good files. The preference step also pushes it away from its own failing ones.
 
 ## Result
 
-Mutation kill rate, percent of 24 mutants killed, on `unseen_families` (111 contracts from four generator families never used in training). Eval seeds 0, 1, 2. 1x H200, vLLM, temperature 0.6, 16,384 max tokens, thinking off, up to 3 turns. Training seed is the default 42.
+The headline is Stage E: 194 new contracts from the four held-out families (generator seeds 9200-9250), drawn after the adapter was frozen, scored over 3 seeds with thinking off. The switch rule was pre-registered in `competition/selfdistill/PREREG_stageE.md`.
 
-- unseen_families, 3 seeds x 111 (checkpoint picked on this set): 35.4 -> 53.7
-- fresh contracts, 380 new held-out-family items (seeds 9000-9099), picked before scoring: 34.9 -> 44.8
-- fresh contracts, final suite passes: 40.5 -> 50.8
-- fresh contracts, final file compiles: 73.4 -> 80.5
-- GSM8K, 100 items: 95.0 -> 95.0
-- MMLU, 100 items: 84.0 -> 84.0
+- Kill rate: base 33.74, base with a strong system prompt 42.04, ck12 39.81, this adapter 47.61. Paired gains are +13.9, +5.6 and +7.8 points, all with 95% CIs above 0.
+- Final suite passes 39.2 -> 53.8. Final file compiles 72.0 -> 82.8.
+- Three retrains with new training seeds score 55.78, 50.56 and 50.43 at decoding seed 0, against 38.92 for ck12.
+- Thinking off: IFEval strict 89.46 -> 88.72, GSM8K 96.6 -> 96.6, MMLU 83.6 -> 83.2, BFCL simple 95.75 -> 96.0.
+- Thinking on (32,768 tokens): IFEval 89.0 -> 67.0, GSM8K 88.0 -> 67.0. Serve the adapter with thinking off.
 
-The fresh-contract number is the honest headline. The 53.7 comes from the set the checkpoint was chosen on.
+`result.baseline/value` is `unseen_families` (111 contracts, 3 seeds), the split `eval_command` runs. TODO before final_review: this adapter has not been measured there yet. ck12 alone scored 35.4 -> 53.7 on that split, but ck12 was picked on it. On 380 fresh contracts it scored 34.9 -> 44.8.
 
 ## How to reproduce
 
@@ -33,15 +39,29 @@ The fresh-contract number is the honest headline. The 53.7 comes from the set th
 cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0
 ```
 
-One H200 (any 80 GB+ GPU works), about 25 minutes per model per seed. Use `--model base` for the baseline and `--seed 1` or `--seed 2` for the other seeds. Training: `finetune.command` in `submission.yaml`, keeping `checkpoint-12` (end of epoch 1 of the 3-epoch recipe).
+- `--model tuned` pulls this adapter from the Hub and serves it with thinking off and `--max-lora-rank 128`.
+- `--model base` scores the base model, `--model ck12` scores step 1, and `--seed 1` or `--seed 2` sets the seed.
+- `--fresh 9200:9250` regenerates the Stage E contracts, and `--system-extra prompts/strong_baseline.md` adds the strong prompt.
+
+The eval needs one H200; the Stage E runs used a 96 GB RTX PRO 6000. ck12 took about 25 minutes per model per seed. TODO: time this adapter.
+
+Training runs `finetune.command` (`scripts/train_e2.sh`) on one H200 in Halo's `hopper-1.3.0` image. It downloads ck12 and the pairs from the Hub, merges ck12, runs Halo's `smpo.py` for one epoch and stacks the LoRAs; keep `e2_ep1`. Step 1 is `scripts/train.sh`, keeping `checkpoint-12`.
 
 ## What it builds on
 
-Gambit (Certora, Apache-2.0) for mutants, forge-std (MIT/Apache-2.0), and nine OpenZeppelin Contracts 5.4.0 libraries (MIT) as training targets. The same entries are in `builds_on`.
+Gambit (Certora, Apache-2.0) for mutants, forge-std (MIT/Apache-2.0), nine OpenZeppelin Contracts 5.4.0 libraries (MIT) as training targets, and Halo's SMPO trainer for step 2. The same entries are in `builds_on`.
 
 ## Limits
 
-The contracts are small generated single-file components from 14 templates. The two real-bug targets are too few to show transfer to production code. Half of all episodes still end without a passing suite. GRPO alone, teacher distillation and a second self-distillation round did not help, and the writeup reports them as negative results. vLLM with LoRA does not reproduce outputs bit for bit across runs, even with fixed seeds.
+- The contracts are small generated single-file components from 14 templates, and two real-bug targets are too few to show transfer to production code.
+- 46% of Stage E episodes still end without a passing suite.
+- Thinking on costs about 22 points on IFEval and 21 on GSM8K.
+- The strong prompt still wins on one family (fixed_point), and the adapter's lead over it is thin.
+- Only 25 of the 377 pairs compare two passing suites.
+- Retrains spread over 5.4 points.
+- GRPO alone, teacher distillation and a second self-distillation round did not help; they are reported as negative results.
+- vLLM with LoRA is not bit-reproducible.
+- The Stage E scoring ran on Colab (pip vLLM 0.32.0 with Halo's patches), not inside the Halo image.
 
 ## Acknowledgment
 

@@ -189,5 +189,6 @@ a:hover { text-decoration-thickness: 2px; }
   .toc ul { columns: 1; }
   .dumbbell li, .figure-inline .dumbbell li { grid-template-columns: 1fr; gap: 8px; }
   .track, .figure-inline .track { margin-right: 48px; }
+  .delta.near { transform: translate(-50%, calc(-50% - 19px)); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

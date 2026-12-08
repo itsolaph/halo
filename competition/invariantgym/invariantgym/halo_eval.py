@@ -9,7 +9,7 @@ The grade is objective: the suite must compile and pass on the original contract
     python -m invariantgym.halo_eval --model google/gemma-4-26B-A4B-it --label base --seed 0 --out results/base_s0
 
 Splits (all unseen in training):
-    unseen_families  targets/gen/heldout + targets/eval/fresh: 87 targets from the 4 generator families that are
+    unseen_families  targets/gen/heldout + targets/eval/fresh: 111 targets from the 4 generator families that are
                      never used for training (escrow_fsm, tally_vote, interval_map, fixed_point)
     curated          targets/heldout: 7 hand-written data-structure contracts
     real_bugs        targets/real_bugs: 2 contracts modelled on real-world bug classes

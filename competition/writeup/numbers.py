@@ -5,6 +5,9 @@
 Unit of analysis is the target (one contract). Where a target has several decoding seeds, its
 score is the mean over seeds. Intervals: percentile bootstrap over targets (10,000 resamples).
 Tests: two-sided paired sign-flip permutation (20,000 resamples).
+
+Step 2 (Stage E, SMPO on top of ck12) is the exception: its numbers are read as-is from the stage
+scorers' result files in selfdistill/stageE/ and land under the "stageE" key.
 """
 import collections
 import glob
@@ -256,6 +259,30 @@ def main():
                 "r2_ck12": show_pair(f"380: round 2 - ck12, {mode}"[:38], paired(P["r2"], P["ck12"])),
             }
             print("   kill rate:", {m: round(v, 4) for m, v in N["layout_check"][mode]["kill"].items()}, f"({label})")
+
+    # ---- step 2: SMPO on top of ck12 (Stage E) --------------------------------------------------------
+    # These come from the stage scorers (score_stageE.py, score_gate2a.py, score_gate2b.py), which ran the
+    # pre-registered analysis on the stage's own rows. Copied here unchanged; nothing is recomputed.
+    SE = os.path.join(ROOT, "selfdistill", "stageE")
+    se = {k: json.load(open(os.path.join(SE, f"{k}_result.json")))
+          for k in ("gate1", "gate2a", "gate2b") if os.path.exists(os.path.join(SE, f"{k}_result.json"))}
+    if se:
+        N["stageE"] = se
+        if "gate1" in se:
+            g = se["gate1"]
+            print(f"\nstage E gate 1 ({g['targets']} selection targets, seed 0): "
+                  + ", ".join(f"{m} {a['kill']}" for m, a in g["arms"].items()) + f" -> {g['verdict']}")
+        if "gate2a" in se:
+            g = se["gate2a"]
+            print(f"stage E gate 2A ({g['targets']} fresh targets x 3 seeds): "
+                  + ", ".join(f"{m} {v}" for m, v in g["mean"].items()))
+            for k, c in g["comparisons"].items():
+                print(f"   {k:<24} {c['pp']:+6.2f} pp  CI {c['ci95'][0]:+.2f}..{c['ci95'][1]:+.2f}  p={c['p']}")
+        if "gate2b" in se:
+            g = se["gate2b"]
+            print("stage E gate 2B general check (thinking off):", json.dumps(g["general"]))
+            print("   retrains, kill on the gate 2A targets (seed 0):",
+                  {m: r["kill"] for m, r in g["retrains"].items()}, "spread", g["retrain_summary"]["spread_pp"], "pp")
 
     json.dump(N, open(os.path.join(ROOT, "writeup", "numbers.json"), "w"), indent=1)
     print("\nwrote writeup/numbers.json")

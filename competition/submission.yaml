@@ -31,10 +31,10 @@ track: "ft-gemma"
 partner_tracks: [white-circle, openrouter, nebius]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Gemma 4 26B-A4B writes Foundry test suites that catch more injected bugs, via self-distillation on its own graded GRPO rollouts"
+title: "Gemma 4 26B-A4B writes Foundry test suites that catch more injected bugs, via self-distillation and SMPO preference training on its own graded rollouts"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "InvariantGym is a Halo environment (competition/invariantgym) where the model reads a Solidity contract and writes a Foundry test suite. The suite must compile and pass on the real contract, then it is run against 24 Gambit mutants; the reward is the share it kills, scored by forge with no LLM judge. Two GRPO runs on Halo produced rollouts; we kept the suites the grader confirmed kill at least 80% of mutants, plus 26 general chat rows, and trained a rank-64 LoRA for one epoch on those 262 rows with Halo SFT. On 380 fresh contracts from four held-out families the kill rate goes from 34.9% to 44.8% (paired +9.9 pp, 95% CI +4.1..+15.7), with GSM8K and MMLU unchanged."
+description: "InvariantGym is a Halo environment (competition/invariantgym) where the model reads a Solidity contract and writes a Foundry test suite. The suite must compile and pass on the real contract, then it is run against 24 Gambit mutants; the reward is the share it kills, scored by forge with no LLM judge. The adapter comes from two Halo steps trained on the model's own graded work. Step 1 (ck12): from two Halo GRPO runs we kept the suites the grader confirmed kill at least 80% of mutants, plus 26 general chat rows, and trained a rank-64 LoRA for one epoch on those 262 rows with Halo SFT. Step 2: ck12 played the task on training contracts, and a failed attempt and a passing suite for the same contract became a preference pair (300 pairs); with 52 pairs from the Round-1 rollouts and 25 White Circle clean-vs-hollow pairs that is 377. One epoch of Halo SMPO trained a rank-64 LoRA on ck12 merged into the base, and the two LoRAs were stacked exactly into one rank-128 adapter. On 194 fresh contracts from four held-out families, drawn after the adapter was frozen and scored over 3 seeds, the kill rate is 47.6% against 33.7% for the base model, 42.0% for the base model with a strong system prompt and 39.8% for ck12 (paired +13.9, +5.6 and +7.8 pp, all 95% CIs above 0). With thinking off, IFEval, GSM8K, MMLU and BFCL stay within 0.8 pp of the base model."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -71,21 +71,48 @@ result:
   metric: "mutation kill rate on unseen_families (111 contracts from 4 held-out generator families), mean over episodes"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "percent of 24 mutants killed"
   baseline: 35.4    # headline number WITHOUT your change (base commit, or the base model)
-  value: 53.7       # the same WITH it
+  value: null       # the same WITH it
+  # TODO before final_review: value is not measured for the submitted adapter (e2_ep1); 53.7 was ck12's, the
+  # step-1 adapter. Run eval_command and the same command with --model tuned, seeds 0, 1 and 2, in one job;
+  # put the 3-seed means in baseline and value (baseline 35.4 was scored before the grader fix) and in the
+  # TODO point below, and drop the TODO sentence in notes. The final file needs a number here, not null.
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "eval seeds 0,1,2 (decoding seed 1000 + 17*seed + turn); vLLM, temperature 0.6, 16384 max tokens, thinking off, up to 3 turns, 24 mutants per episode; 1x H200; training seed is the Halo/transformers default 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "eval seeds 0,1,2 (decoding seed 1000 + 17*seed + turn); vLLM, temperature 0.6, 16384 max tokens, thinking off, up to 3 turns, 24 mutants per episode, --max-lora-rank 128; 1x H200, except the points on the 194 Stage E contracts, the retrains and the 541/500/400-item and thinking-on general checks, which ran on one RTX PRO 6000 96 GB with pip vLLM 0.32.0 and Halo's patches, as did the adapter's full-MMLU run (see notes); training seed 42 in both steps (step 1: the Halo/transformers default, step 2: set in the SMPO config)"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "unseen_families kill %, 3 seeds x 111 (checkpoint picked on this set)", baseline: 35.4, value: 53.7}
-    - {label: "fresh contracts kill %, 380 new held-out-family items (seeds 9000-9099), picked before scoring", baseline: 34.9, value: 44.8}
-    - {label: "fresh contracts, final suite passes %", baseline: 40.5, value: 50.8}
-    - {label: "fresh contracts, final file compiles %", baseline: 73.4, value: 80.5}
-    - {label: "GSM8K accuracy %, 100 items", baseline: 95.0, value: 95.0}
-    - {label: "MMLU accuracy %, 100 items", baseline: 84.0, value: 84.0}
+    # TODO before final_review: add the measured eval_command point for the submitted adapter here:
+    # {label: "unseen_families kill %, 3 seeds x 111", baseline: <base>, value: <tuned>} (see result.value).
+    - {label: "Stage E kill %, 194 new held-out-family contracts drawn after the adapter was frozen (eval.sh --fresh 9200:9250), 3 seeds x 194; the headline", baseline: 33.74, value: 47.61}
+    - {label: "Stage E kill %, same 194 x 3, against the base model with a strong system prompt (--system-extra prompts/strong_baseline.md)", baseline: 42.04, value: 47.61}
+    - {label: "Stage E kill %, same 194 x 3, against ck12, the step-1 adapter (--model ck12)", baseline: 39.81, value: 47.61}
+    - {label: "Stage E final suite passes %, same 194 x 3", baseline: 39.2, value: 53.8}
+    - {label: "Stage E final file compiles %, same 194 x 3", baseline: 72.0, value: 82.8}
+    - {label: "Stage E first file passes %, same 194 x 3", baseline: 5.0, value: 10.5}
+    - {label: "Gate 1 kill %, 191 other held-out-family contracts (generator seeds 9100-9149), decoding seed 0, against ck12; the adapter was picked here among 3 candidates", baseline: 43.85, value: 48.78}
+    - {label: "Gate 1 IFEval %, 100 prompts, thinking off, against ck12", baseline: 89.0, value: 90.0}
+    - {label: "Gate 1 GSM8K accuracy %, 100 items, thinking off, against ck12", baseline: 95.0, value: 95.0}
+    - {label: "submitted adapter re-served in the retrain run, kill % on the 194 Stage E contracts at decoding seed 0, against ck12 seed 0", baseline: 38.92, value: 47.27}
+    - {label: "retrain with training seed 101, kill % on the same contracts and decoding seed, against ck12", baseline: 38.92, value: 55.78}
+    - {label: "retrain with training seed 202, same", baseline: 38.92, value: 50.56}
+    - {label: "retrain with training seed 303, same", baseline: 38.92, value: 50.43}
+    - {label: "IFEval strict %, 541 prompts, thinking off, greedy", baseline: 89.46, value: 88.72}
+    - {label: "IFEval loose %, 541 prompts, thinking off, greedy", baseline: 91.13, value: 90.57}
+    - {label: "GSM8K accuracy %, 500 items, thinking off, greedy", baseline: 96.6, value: 96.6}
+    - {label: "MMLU accuracy %, 500 items, thinking off, greedy", baseline: 83.6, value: 83.2}
+    - {label: "BFCL v3 simple accuracy %, 400 items (JSON-prompt AST check, not the official harness), thinking off, greedy", baseline: 95.75, value: 96.0}
+    - {label: "MMLU accuracy %, all 14,042 items, thinking off, greedy (base from an earlier run)", baseline: 82.3, value: 82.19}
+    - {label: "IFEval strict %, 100 prompts, thinking ON, 32,768-token budget (a regression: serve with thinking off)", baseline: 89.0, value: 67.0}
+    - {label: "GSM8K accuracy %, 100 items, thinking ON, 32,768-token budget (a regression: serve with thinking off)", baseline: 88.0, value: 67.0}
+    - {label: "ck12 alone (step 1, the previous submission), unseen_families kill %, 3 seeds x 111; ck12 was picked on this set; grader before the dynamic-test-linking fix", baseline: 35.4, value: 53.7}
+    - {label: "ck12 alone, kill %, 380 new held-out-family contracts (seeds 9000-9099) picked before scoring; same grader", baseline: 34.9, value: 44.8}
+    - {label: "ck12 alone, same 380 contracts, final suite passes %", baseline: 40.5, value: 50.8}
+    - {label: "ck12 alone, same 380 contracts, final file compiles %", baseline: 73.4, value: 80.5}
+    - {label: "ck12 alone, GSM8K accuracy %, 100 items", baseline: 95.0, value: 95.0}
+    - {label: "ck12 alone, MMLU accuracy %, 100 items", baseline: 84.0, value: 84.0}
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -109,13 +136,13 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/olaphlol/invariantgym-gemma4-26b-selfdistill"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/olaphlol/invariantgym-gemma4-26b-smpo"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "competition/invariantgym/configs/sft-gemma4-26b-a4b-selfdistill-lora.yaml"            # path of the Halo config you trained with
-  command: "bash competition/invariantgym/scripts/train.sh"           # the training command you ran. Its seed goes in result.seed.
-  dataset: "https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft"           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "competition/invariantgym/invariantgym/make_selfdistill.py"      # path of the code that generated it
-  generated_with: ["huggingface: google/gemma-4-26B-A4B-it", "antigravity: gemini-4-hydrogen-medium (26 general chat rows)"]    # models that generated the data, each as "<service>: <model>"
+  recipe: "competition/invariantgym/configs/smpo-gemma4-26b-a4b-e2-lora.yaml"            # path of the Halo config you trained with
+  command: "bash competition/invariantgym/scripts/train_e2.sh"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/selfdistill/stageE/build_pref_data.py"      # path of the code that generated it
+  generated_with: ["huggingface: google/gemma-4-26B-A4B-it", "antigravity: gemini-4-hydrogen-medium (26 general chat rows, step-1 data only)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "cd competition/invariantgym && bash scripts/eval.sh --model base --seed 0 --out results/base_s0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "competition/invariantgym/targets (split unseen_families = targets/gen/heldout + targets/eval/fresh); new items with eval.sh --fresh A:B"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -127,7 +154,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "White Circle: hollow_tests policy checklist scored every GRPO rollout (30% of reward) and filtered the self-distillation set (71 of 527 passing episodes dropped). OpenRouter: Qwen3-Coder teacher rollouts, Claude Sonnet 5.5 and DeepSeek V4 Pro reference suites that define the killable mutants, base-model reasoning probe. Nebius Token Factory: Qwen3-30B-A3B second teacher and a DeepSeek V4 Pro baseline."          # which partner platforms you used, and for what
+  used: "White Circle: hollow_tests policy checklist scored every GRPO rollout (30% of reward), filtered the self-distillation set (71 of 527 passing episodes dropped) and picked the 25 clean-vs-hollow preference pairs of step 2. OpenRouter: Qwen3-Coder teacher rollouts, Claude Sonnet 5.5 and DeepSeek V4 Pro reference suites that define the killable mutants, base-model reasoning probe. Nebius Token Factory: Qwen3-30B-A3B second teacher and a DeepSeek V4 Pro baseline. Nebius AI Cloud: one H200 VM running Halo's images trained the step-2 candidates, the submitted adapter included, and ran the Gate 1 screen."          # which partner platforms you used, and for what
   url: "https://huggingface.co/spaces/olaphlol/invariantgym-writeup"           # where to look at what you built, for example a demo
   video: ""
 
@@ -156,16 +183,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: ["competition/trajectories.tar.gz"]
-builds_on: ["Gambit mutation generator (Certora, Apache-2.0)", "Foundry forge-std (MIT/Apache-2.0)", "OpenZeppelin Contracts 5.4.0 libraries as training targets (MIT)"]       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["Gambit mutation generator (Certora, Apache-2.0)", "Foundry forge-std (MIT/Apache-2.0)", "OpenZeppelin Contracts 5.4.0 libraries as training targets (MIT)", "Halo SMPO preference trainer (scripts/training/preference/smpo.py), used for step 2"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: "https://huggingface.co/spaces/olaphlol/invariantgym-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: [competition/selfdistill/fresh_eval, competition/selfdistill/round2/eval, competition/selfdistill/eval, competition/nothink_eval, competition/selfdistill/stageA, competition/selfdistill/stageC, competition/selfdistill/stageD, competition/writeup/numbers.json]       # paths with logs, traces or profiles
+artifacts: [competition/selfdistill/fresh_eval, competition/selfdistill/round2/eval, competition/selfdistill/eval, competition/nothink_eval, competition/selfdistill/stageA, competition/selfdistill/stageC, competition/selfdistill/stageD, competition/selfdistill/stageE, competition/writeup/numbers.json]       # paths with logs, traces or profiles
 agents: [{name: "Hermes Agent", model: "claude-opus-5-5"}, {name: "Antigravity", model: "gemini-4-neon-medium"}, {name: "Antigravity", model: "gemini-4-hydrogen-medium"}, {name: "Antigravity", model: "gemini-4-hydrogen-tiered-high"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Serve and general-check the adapter with thinking off (chat_template_kwargs enable_thinking=false): it was trained and scored that way, and with thinking on it enters runaway reasoning loops more often than base even at a 32,768-token budget (-10.2 IFEval, -14.2 GSM8K; finished-only accuracy is 95.8 vs 95.0 and 98.8 vs 98.0). eval_command scores the base model; switch with --model tuned (the adapter is pulled from the Hub) and --seed 0|1|2. Headline is the fresh-contract number (34.9 -> 44.8), not the 53.7 in result.value: checkpoint-12 was chosen among 3 checkpoints on the unseen_families set, then confirmed once on 380 new contracts drawn after the adapter was frozen (pre-registration in competition/selfdistill). checkpoint-12 is the end of epoch 1 of the 3-epoch recipe. A grader bug (dynamic test linking) was found and fixed after scoring; the writeup reports both graders. python3 competition/writeup/numbers.py rebuilds every number offline from the stored eval rows."           # free form: anything else the judges should know
-limitations: "Contracts are small generated single-file components from 14 templates; two real-bug targets are too few to claim transfer to production code. Half of episodes still end without a passing suite. GRPO alone, teacher distillation (-20 pp) and a second self-distillation round (-3.3 pp vs checkpoint-12) did not help and are reported as negative results. vLLM with LoRA is not bit-reproducible across runs even with fixed seeds."     # free form: where it does not help, what it costs, what you did not test
+notes: "Serve and general-check the adapter with thinking off (chat_template_kwargs enable_thinking=false): both steps were trained and scored that way. With thinking on, at a 32,768-token budget, it scores IFEval 89 -> 67 and GSM8K 88 -> 67 on 100 items each: 32 of 100 GSM8K answers hit the budget (base 10) and 25 IFEval prompts got no answer after four request attempts (base 7); ck12 has the same failure mode. The adapter is one rank-128 LoRA, so vLLM needs --max-lora-rank 128 (eval.sh sets it). eval_command scores the base model; switch with --model tuned (the submitted adapter, pulled from the Hub) or --model ck12 (the step-1 adapter) and --seed 0|1|2. --fresh 9200:9250 regenerates the 194 Stage E contracts (SHA-256 list in competition/selfdistill/stageE_targets_gate2_sha256.txt), and --model base --system-extra prompts/strong_baseline.md is the prompted baseline. Training has two steps. Step 1 is ck12: scripts/train.sh on olaphlol/invariantgym-selfdistill-sft, keeping checkpoint-12 (end of epoch 1 of the 3-epoch recipe), published as olaphlol/invariantgym-gemma4-26b-selfdistill. Step 2 is finetune.command: train_e2.sh downloads ck12 and the preference pairs, merges ck12 into the base, trains a rank-64 SMPO LoRA for one epoch with Halo's smpo.py and stacks both LoRAs exactly into one rank-128 LoRA (keep its output e2_ep1); the submitted step 2 ran on one H200 in Halo's hopper-1.3.0 image. The headline is the Stage E fresh-contract result (33.74 -> 47.61), not result.baseline/value: the adapter was picked among 3 candidates on 191 other held-out-family contracts (Gate 1, generator seeds 9100-9149) and frozen before the 194 contracts were drawn, under a switch rule pre-registered in competition/selfdistill/PREREG_stageE.md (beat ck12 by at least 4.0 pp and the strong prompt with a 95% CI above 0, with no general-check regression). unseen_families is the set ck12 was picked on, and result.value for the submitted adapter is not measured yet (TODO). Disclosure: the Stage E scoring (Gate 2A and 2B) and the three retrains ran on Colab, one RTX PRO 6000 Blackwell 96 GB, with pip vLLM 0.32.0 plus Halo's vLLM patches and chat template and the hopper-1.3.0 versions of torch, transformers and TRL, not inside the Halo image. A grader bug (dynamic test linking) was found and fixed after the ck12 scoring; all Stage E numbers use the fixed grader, the ck12 points and result.baseline do not, and the writeup reports both graders. competition/selfdistill/stageE/score_gate2a.py and score_gate2b.py rebuild the Stage E results offline from the stored rows; python3 competition/writeup/numbers.py rebuilds the writeup numbers."           # free form: anything else the judges should know
+limitations: "Contracts are small generated single-file components from 14 templates; two real-bug targets are too few to claim transfer to production code. 46% of Stage E episodes still end without a passing suite. With thinking on the adapter loses about 22 pp on IFEval and 21 pp on GSM8K at a 32,768-token budget, so it has to be served with thinking off. The strong system prompt still beats it on one of the four held-out families (fixed_point, 68.2 vs 58.1), and its margin over that prompt is thin (+5.6 pp, 95% CI +0.3 to +10.8). Most preference pairs teach compile-and-pass rather than test quality: only 25 of 377 contrast two passing suites. Retrains with new seeds spread over 5.4 pp. GRPO alone, teacher distillation (-20 pp) and a second self-distillation round (-3.3 pp vs ck12) did not help and are reported as negative results. vLLM with LoRA is not bit-reproducible across runs even with fixed seeds."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
