@@ -22,3 +22,23 @@ Target list SHA-256 (`targets_stageF_sha256.txt`): `9d9f9c7f0c73181056dda2d4b868
   4. `e2_ep1` (Stage E 2-stage SFT -> SMPO exact rank-128 LoRA, sha256 `fdda496495de343117e6feaaa13dbd8dffb4e5abcbb79f63bea7bcbbff49b3bd`)
 - **Decoding:** 3 seeds (`0, 1, 2`) per arm (`252` episodes/arm, `1,008` episodes total), thinking off, temperature `0.6`, 3 turns, up to 24 Gambit mutants/episode (fixed grader).
 - **Primary metrics & statistics:** Mean kill rate across 3 seeds, paired bootstrap 95% CI and two-sided sign-flip permutation `p`-value (10,000 resamples over contracts) for `e2_ep1 - base`, `e2_ep1 - ck12`, and `e2_ep1 - prompted` on (a) all `75` third-party real contracts, (b) all `84` non-generator contracts, and (c) breakdowns by codebase (`openzeppelin`, `solady`, `solmate`, `synth_b`, `real_bugs`) and contract kind (`concrete`, `library`, `abstract`).
+
+## Deviation 1 (appended 2026-12-08 18:23 UTC, before any Stage F output exists): Colab G4 -> HF Jobs H200
+
+The Colab runner (`igym-stageF-transfer`) asked for a GPU from 2026-12-08 10:49 UTC to 18:15 UTC: 497 G4-only tries, then 107 G4-or-H100 tries, every one refused ("Service Unavailable"). It never got a GPU, so no Stage F episode exists. The runner is stopped and stays stopped. Stage F moves to Hugging Face Jobs.
+
+What changes:
+- Hardware: one NVIDIA H200 (141 GB) per job instead of one Colab RTX PRO 6000 (G4).
+- Engine install: the public Halo image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` (vLLM 0.32.0 with Halo's patches built in; the image every earlier HF eval used) instead of pip `vllm==0.32.0` with the same patches applied by hand.
+- Layout: three jobs in parallel, one per decoding seed. Each job serves all four arms of its seed from one server, so arms stay paired on one server within a seed; the three seeds run on three servers of the same image instead of one after another on one server.
+
+What does not change:
+- Targets: the same `targets_stageF.tgz` (84 contracts, list hash `9d9f9c7f0c73181056dda2d4b868bbc5d80a9a8a1503ec11e851f56a9c78a15c`, re-checked inside each job).
+- Arms and adapters: base, prompted (`prompts/strong_baseline.md`), ck12 (sha256 `1edbd0dd...a29f`) and e2_ep1 (sha256 `fdda4964...b3bd`), rebuilt from the same split files and checked with `sha256sum -c` inside each job.
+- Serving: the flags of `colab/stage/serve.sh` (`--max-model-len 32768 --max-loras 2 --max-lora-rank 128 --gpu-memory-utilization 0.85 --moe-backend triton --enable-prefix-caching`, `VLLM_USE_FLASHINFER_SAMPLER=0`), Halo's `gemma4-reasoning-effort.jinja` from the same `halo_bits.tgz`, `--reasoning-parser gemma4`.
+- Eval code and decoding: the same `igym.tgz`, the `halo_eval` call of `run_stageF.sh` (thinking off, temperature 0.6, 3 turns, 24 mutants, `--workers 8`), decoding seeds 0, 1, 2.
+- Analysis: `score_stageF.py` unchanged, same metrics, comparisons and breakdowns. Rows land in `out/stageF_transfer/` in the layout `run_stageF.sh` writes.
+
+Rule for failures: a job that dies is rerun as is for its seed. Nothing is scored until all 12 arm-seed folders hold 84 rows each.
+
+Reason: no Colab GPU for 7+ hours. Decided before any Stage F output exists.
