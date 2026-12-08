@@ -142,7 +142,7 @@ def _register_invariant_gym():
     """InvariantGym (Foundry invariant suites graded by mutant kills) when its package is installed; the Ray actors
     import this module, so the registration has to live here and not in the entry script."""
     try:
-        from invariantgym.halo_env import InvariantGymEnvironment
+        from invariantgym.halo_env import InvariantGymEnvironment  # noqa: PLC0415 — optional, absent unless installed
     except ImportError:
         return
     register_environment("invariant_gym", lambda c: InvariantGymEnvironment(**c))
