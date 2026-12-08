@@ -85,8 +85,11 @@ print(next(m for m in (8, 16, 32, 64, 128, 256, 512) if m >= r))" "$adir")
     lora=(--enable-lora --max-loras 1 --max-lora-rank "$rank" --lora-modules "tuned=$adir")
     served=tuned
   fi
-  # Halo's Gemma 4 template, the one used in training (this folder sits at competition/invariantgym in Halo)
-  template=${IGYM_CHAT_TEMPLATE:-$HERE/../../jinja-templates/gemma4/gemma4-reasoning-effort.jinja}
+  # Halo's Gemma 4 template as of Halo 12fac07e, the one every adapter here was trained against and scored with:
+  # past model turns carry no thought channel and the generation prompt opens with the closed one, as in
+  # configs/gemma4-nothink-sft.jinja. Halo 474e08e5 opens past model turns with the closed channel too, a render
+  # the adapters never saw in training, so the copy is pinned here (byte-identical, git blob 0323ffdb).
+  template=${IGYM_CHAT_TEMPLATE:-$HERE/configs/gemma4-reasoning-effort-12fac07e.jinja}
   vllm serve "$BASE" --port 8000 --tensor-parallel-size 1 --gpu-memory-utilization 0.85 --dtype auto \
     --moe-backend triton --enable-prefix-caching "${lora[@]}" --chat-template "$template" \
     --reasoning-parser gemma4 > "$out/vllm.log" 2>&1 &
