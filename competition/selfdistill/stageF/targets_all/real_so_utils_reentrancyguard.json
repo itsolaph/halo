@@ -1,0 +1,5 @@
+{
+ "target_id": "real_so_utils_reentrancyguard",
+ "family": "solmate",
+ "source": "// SPDX-License-Identifier: AGPL-3.0-only\npragma solidity 0.8.28;\n\n// vendor/solmate/src/utils/ReentrancyGuard.sol\n\n/// @notice Gas optimized reentrancy protection for smart contracts.\n/// @author Solmate (https://github.com/transmissions11/solmate/blob/main/src/utils/ReentrancyGuard.sol)\n/// @author Modified from OpenZeppelin (https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/security/ReentrancyGuard.sol)\nabstract contract ReentrancyGuard {\n    uint256 private locked = 1;\n\n    modifier nonReentrant() virtual {\n        require(locked == 1, \"REENTRANCY\");\n\n        locked = 2;\n\n        _;\n\n        locked = 1;\n    }\n}\n"
+}

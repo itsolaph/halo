@@ -1,0 +1,47 @@
++ date -u +%FT%TZ
+2026-12-08T18:28:13Z
++ sha256sum /outputs/assets/stageF/PREREG_stageF.md /outputs/assets/stageF/ck12.part00 /outputs/assets/stageF/ck12.part01 /outputs/assets/stageF/ck12_adapter_config.json /outputs/assets/stageF/e2_adapter_config.json /outputs/assets/stageF/e2_ep1.part00 /outputs/assets/stageF/e2_ep1.part01 /outputs/assets/stageF/e2_ep1.part02 /outputs/assets/stageF/e2_ep1.part03 /outputs/assets/stageF/halo_bits.tgz /outputs/assets/stageF/igym.tgz /outputs/assets/stageF/targets_stageF.tgz /outputs/assets/stageF/targets_stageF_sha256.txt ad/ck12/adapter_model.safetensors ad/e2_ep1/adapter_model.safetensors
+f8bc66b082b6be8e6a64d6eabd021749e034470a56a5fcd11ba2152ac5c5062a  /outputs/assets/stageF/PREREG_stageF.md
+294bd58ac3a5c4da973dcaf4d3d5d69356901f4e36341e93e8c9b7fd59410634  /outputs/assets/stageF/ck12.part00
+774d3a71734319f353da337d3ddf7833a867a5bd2e829ed9a65fae9175bca2ff  /outputs/assets/stageF/ck12.part01
+c9e3911c37af5ff23bd4f2bde80f5defad1e6e673a6343f496a05e5dff553cc3  /outputs/assets/stageF/ck12_adapter_config.json
+1f0c3abfc26839fc14e6200c41322e0b538afa9c43e2619966049ff03d39d32d  /outputs/assets/stageF/e2_adapter_config.json
+35f9535a229812e0a310742395ee709ac26a9dc35688e4f44e3be18a156169af  /outputs/assets/stageF/e2_ep1.part00
+04390659a36c43ee5e168766dda7c85325e9986c957b91d86441dc2f28e72bcb  /outputs/assets/stageF/e2_ep1.part01
+90373904cf782589943865c3da4c71ddb6967cdbf5122f995e07dcba91af9acc  /outputs/assets/stageF/e2_ep1.part02
+1ec51f7afadeb0c070396c107180f526adafe7b3eccf39b8e5fe6e1cf8700988  /outputs/assets/stageF/e2_ep1.part03
+d1719ef6c858f6fc7185ec9ab80fbdf3294540b1dc3990c3d87655697087cc8f  /outputs/assets/stageF/halo_bits.tgz
+6318431f5cfa0ae697948138c44f93de7a9b3a885abaf6e3bb1b58479a5d2561  /outputs/assets/stageF/igym.tgz
+8909279e08ef9f0363a6853048e4dee4f6937f6e91e43486cbc740a091bc56fe  /outputs/assets/stageF/targets_stageF.tgz
+9d9f9c7f0c73181056dda2d4b868bbc5d80a9a8a1503ec11e851f56a9c78a15c  /outputs/assets/stageF/targets_stageF_sha256.txt
+1edbd0dd840fb1f25ea21d7ec3d22046d77e4a50b7121980c43c3f3ca523a29f  ad/ck12/adapter_model.safetensors
+fdda496495de343117e6feaaa13dbd8dffb4e5abcbb79f63bea7bcbbff49b3bd  ad/e2_ep1/adapter_model.safetensors
++ nproc
+224
++ free -g
++ head -2
+               total        used        free      shared  buff/cache   available
+Mem:            2905         349        1242         281        1608        2556
++ df -h /tmp
++ tail -1
+overlay          12T  1.3T  9.8T  12% /
++ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+name, memory.total [MiB], driver_version
+NVIDIA H200, 143771 MiB, 580.196.07
++ python3 -c 'import vllm; print('\''vllm'\'', vllm.__version__)'
+vllm 0.32.0
++ env
++ grep -E '^(VLLM_|PYTHONPATH|IGYM_)'
++ sort
+PYTHONPATH=/opt/vllm_patches:/opt/nccl_compat
+VLLM_BUILD_COMMIT=5df63a7203cdb9328d824a27b682e77c7b9928be
+VLLM_BUILD_PIPELINE=019d130e-464e-4ff7-b84b-492992c0c06b
+VLLM_BUILD_URL=https://buildkite.com/vllm/release-v2/builds/8622
+VLLM_ENABLE_CUDA_COMPATIBILITY=0
+VLLM_ENFORCE_STRICT_TOOL_CALLING=0
+VLLM_IMAGE_TAG=vllm/vllm-openai:v5df63a7203cdb9328d824a27b682e77c7b9928be
+VLLM_NCCL_SO_PATH=/usr/local/lib/python3.12/dist-packages/nvidia/nccl/lib/libnccl.so.2
+VLLM_SERVER_DEV_MODE=1
+VLLM_USAGE_SOURCE=production-docker-image
+VLLM_USE_FLASHINFER_SAMPLER=0
+VLLM_USE_V2_MODEL_RUNNER=1

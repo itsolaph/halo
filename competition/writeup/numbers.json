@@ -1001,5 +1001,1182 @@
     "spread_pp": 5.35
    }
   }
+ },
+ "stageF": {
+  "result": {
+   "total_targets": 84,
+   "all_targets": {
+    "n": 84,
+    "arms": {
+     "base": {
+      "kill": 6.13,
+      "per_seed": [
+       5.8,
+       7.38,
+       5.2
+      ],
+      "valid": 9.1,
+      "compile": 37.3,
+      "first_pass": 7.5
+     },
+     "prompted": {
+      "kill": 10.48,
+      "per_seed": [
+       13.1,
+       8.04,
+       10.3
+      ],
+      "valid": 13.5,
+      "compile": 38.5,
+      "first_pass": 4.4
+     },
+     "ck12": {
+      "kill": 6.45,
+      "per_seed": [
+       6.33,
+       6.24,
+       6.78
+      ],
+      "valid": 9.5,
+      "compile": 37.3,
+      "first_pass": 10.7
+     },
+     "e2_ep1": {
+      "kill": 14.65,
+      "per_seed": [
+       14.24,
+       15.04,
+       14.68
+      ],
+      "valid": 18.7,
+      "compile": 48.4,
+      "first_pass": 11.5
+     }
+    },
+    "comparisons": {
+     "e2_ep1_minus_base": {
+      "n": 84,
+      "pp": 8.53,
+      "ci95": [
+       4.75,
+       12.52
+      ],
+      "p": 0.0001,
+      "wins": 24,
+      "losses": 4,
+      "ties": 56
+     },
+     "e2_ep1_minus_ck12": {
+      "n": 84,
+      "pp": 8.2,
+      "ci95": [
+       4.35,
+       12.38
+      ],
+      "p": 0.0002,
+      "wins": 25,
+      "losses": 5,
+      "ties": 54
+     },
+     "e2_ep1_minus_prompted": {
+      "n": 84,
+      "pp": 4.17,
+      "ci95": [
+       -0.2,
+       8.67
+      ],
+      "p": 0.0713,
+      "wins": 22,
+      "losses": 11,
+      "ties": 51
+     },
+     "ck12_minus_base": {
+      "n": 84,
+      "pp": 0.32,
+      "ci95": [
+       -2.31,
+       2.69
+      ],
+      "p": 0.8108,
+      "wins": 10,
+      "losses": 6,
+      "ties": 68
+     },
+     "ck12_minus_prompted": {
+      "n": 84,
+      "pp": -4.03,
+      "ci95": [
+       -8.46,
+       -0.05
+      ],
+      "p": 0.0635,
+      "wins": 7,
+      "losses": 12,
+      "ties": 65
+     }
+    }
+   },
+   "real_third_party_all": {
+    "n": 75,
+    "arms": {
+     "base": {
+      "kill": 4.88,
+      "per_seed": [
+       3.94,
+       6.93,
+       3.77
+      ],
+      "valid": 8.0,
+      "compile": 33.3,
+      "first_pass": 6.7
+     },
+     "prompted": {
+      "kill": 7.28,
+      "per_seed": [
+       10.18,
+       5.62,
+       6.04
+      ],
+      "valid": 9.8,
+      "compile": 32.4,
+      "first_pass": 4.4
+     },
+     "ck12": {
+      "kill": 4.35,
+      "per_seed": [
+       4.87,
+       3.6,
+       4.59
+      ],
+      "valid": 7.1,
+      "compile": 32.9,
+      "first_pass": 8.4
+     },
+     "e2_ep1": {
+      "kill": 11.26,
+      "per_seed": [
+       9.83,
+       12.13,
+       11.83
+      ],
+      "valid": 15.1,
+      "compile": 43.6,
+      "first_pass": 9.8
+     }
+    },
+    "comparisons": {
+     "e2_ep1_minus_base": {
+      "n": 75,
+      "pp": 6.38,
+      "ci95": [
+       2.72,
+       10.39
+      ],
+      "p": 0.0007,
+      "wins": 18,
+      "losses": 4,
+      "ties": 53
+     },
+     "e2_ep1_minus_ck12": {
+      "n": 75,
+      "pp": 6.91,
+      "ci95": [
+       3.02,
+       11.1
+      ],
+      "p": 0.0006,
+      "wins": 20,
+      "losses": 4,
+      "ties": 51
+     },
+     "e2_ep1_minus_prompted": {
+      "n": 75,
+      "pp": 3.99,
+      "ci95": [
+       -0.36,
+       8.45
+      ],
+      "p": 0.0851,
+      "wins": 19,
+      "losses": 7,
+      "ties": 49
+     },
+     "ck12_minus_base": {
+      "n": 75,
+      "pp": -0.53,
+      "ci95": [
+       -3.33,
+       1.89
+      ],
+      "p": 0.7127,
+      "wins": 6,
+      "losses": 6,
+      "ties": 63
+     },
+     "ck12_minus_prompted": {
+      "n": 75,
+      "pp": -2.92,
+      "ci95": [
+       -7.23,
+       0.83
+      ],
+      "p": 0.1724,
+      "wins": 5,
+      "losses": 8,
+      "ties": 62
+     }
+    }
+   },
+   "by_family": {
+    "openzeppelin": {
+     "n": 45,
+     "arms": {
+      "base": {
+       "kill": 6.31,
+       "per_seed": [
+        3.23,
+        11.56,
+        4.15
+       ],
+       "valid": 9.6,
+       "compile": 28.1,
+       "first_pass": 7.4
+      },
+      "prompted": {
+       "kill": 11.33,
+       "per_seed": [
+        14.55,
+        9.36,
+        10.07
+       ],
+       "valid": 14.8,
+       "compile": 32.6,
+       "first_pass": 4.4
+      },
+      "ck12": {
+       "kill": 5.34,
+       "per_seed": [
+        6.27,
+        4.05,
+        5.71
+       ],
+       "valid": 9.6,
+       "compile": 31.1,
+       "first_pass": 6.7
+      },
+      "e2_ep1": {
+       "kill": 13.29,
+       "per_seed": [
+        11.8,
+        14.47,
+        13.6
+       ],
+       "valid": 17.8,
+       "compile": 45.9,
+       "first_pass": 9.6
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 45,
+       "pp": 6.98,
+       "ci95": [
+        1.8,
+        12.77
+       ],
+       "p": 0.0134,
+       "wins": 9,
+       "losses": 3,
+       "ties": 33
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 45,
+       "pp": 7.95,
+       "ci95": [
+        2.34,
+        14.11
+       ],
+       "p": 0.0093,
+       "wins": 12,
+       "losses": 3,
+       "ties": 30
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 45,
+       "pp": 1.96,
+       "ci95": [
+        -4.31,
+        8.7
+       ],
+       "p": 0.5684,
+       "wins": 11,
+       "losses": 6,
+       "ties": 28
+      },
+      "ck12_minus_base": {
+       "n": 45,
+       "pp": -0.97,
+       "ci95": [
+        -5.51,
+        2.97
+       ],
+       "p": 0.6753,
+       "wins": 5,
+       "losses": 5,
+       "ties": 35
+      },
+      "ck12_minus_prompted": {
+       "n": 45,
+       "pp": -5.98,
+       "ci95": [
+        -12.75,
+        -0.09
+       ],
+       "p": 0.0651,
+       "wins": 3,
+       "losses": 7,
+       "ties": 35
+      }
+     }
+    },
+    "real_bugs": {
+     "n": 2,
+     "arms": {
+      "base": {
+       "kill": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "valid": 0,
+       "compile": 66.7,
+       "first_pass": 16.7
+      },
+      "prompted": {
+       "kill": 12.5,
+       "per_seed": [
+        0.0,
+        0.0,
+        37.5
+       ],
+       "valid": 16.7,
+       "compile": 100,
+       "first_pass": 16.7
+      },
+      "ck12": {
+       "kill": 4.17,
+       "per_seed": [
+        0.0,
+        0.0,
+        12.5
+       ],
+       "valid": 16.7,
+       "compile": 66.7,
+       "first_pass": 66.7
+      },
+      "e2_ep1": {
+       "kill": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "valid": 0,
+       "compile": 66.7,
+       "first_pass": 33.3
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 2,
+       "pp": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "wins": 0,
+       "losses": 0,
+       "ties": 2
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 2,
+       "pp": -4.17,
+       "ci95": [
+        -8.33,
+        0.0
+       ],
+       "p": 1.0,
+       "wins": 0,
+       "losses": 1,
+       "ties": 1
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 2,
+       "pp": -12.5,
+       "ci95": [
+        -25.0,
+        0.0
+       ],
+       "p": 1.0,
+       "wins": 0,
+       "losses": 1,
+       "ties": 1
+      },
+      "ck12_minus_base": {
+       "n": 2,
+       "pp": 4.17,
+       "ci95": [
+        0.0,
+        8.33
+       ],
+       "p": 1.0,
+       "wins": 1,
+       "losses": 0,
+       "ties": 1
+      },
+      "ck12_minus_prompted": {
+       "n": 2,
+       "pp": -8.33,
+       "ci95": [
+        -25.0,
+        8.33
+       ],
+       "p": 1.0,
+       "wins": 1,
+       "losses": 1,
+       "ties": 0
+      }
+     }
+    },
+    "solady": {
+     "n": 18,
+     "arms": {
+      "base": {
+       "kill": 1.16,
+       "per_seed": [
+        3.47,
+        0.0,
+        0.0
+       ],
+       "valid": 5.6,
+       "compile": 38.9,
+       "first_pass": 3.7
+      },
+      "prompted": {
+       "kill": 1.62,
+       "per_seed": [
+        4.86,
+        0.0,
+        0.0
+       ],
+       "valid": 1.9,
+       "compile": 35.2,
+       "first_pass": 3.7
+      },
+      "ck12": {
+       "kill": 1.62,
+       "per_seed": [
+        0.0,
+        0.0,
+        4.86
+       ],
+       "valid": 1.9,
+       "compile": 27.8,
+       "first_pass": 9.3
+      },
+      "e2_ep1": {
+       "kill": 8.23,
+       "per_seed": [
+        6.85,
+        5.56,
+        12.27
+       ],
+       "valid": 11.1,
+       "compile": 38.9,
+       "first_pass": 11.1
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 18,
+       "pp": 7.07,
+       "ci95": [
+        2.22,
+        12.59
+       ],
+       "p": 0.0284,
+       "wins": 6,
+       "losses": 0,
+       "ties": 12
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 18,
+       "pp": 6.6,
+       "ci95": [
+        1.76,
+        12.19
+       ],
+       "p": 0.0614,
+       "wins": 5,
+       "losses": 0,
+       "ties": 13
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 18,
+       "pp": 6.6,
+       "ci95": [
+        1.76,
+        12.19
+       ],
+       "p": 0.0614,
+       "wins": 5,
+       "losses": 0,
+       "ties": 13
+      },
+      "ck12_minus_base": {
+       "n": 18,
+       "pp": 0.46,
+       "ci95": [
+        0.0,
+        1.39
+       ],
+       "p": 1.0,
+       "wins": 1,
+       "losses": 0,
+       "ties": 17
+      },
+      "ck12_minus_prompted": {
+       "n": 18,
+       "pp": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "wins": 0,
+       "losses": 0,
+       "ties": 18
+      }
+     }
+    },
+    "solmate": {
+     "n": 12,
+     "arms": {
+      "base": {
+       "kill": 5.09,
+       "per_seed": [
+        7.29,
+        0.0,
+        7.99
+       ],
+       "valid": 5.6,
+       "compile": 44.4,
+       "first_pass": 8.3
+      },
+      "prompted": {
+       "kill": 0.58,
+       "per_seed": [
+        1.74,
+        0.0,
+        0.0
+       ],
+       "valid": 2.8,
+       "compile": 27.8,
+       "first_pass": 5.6
+      },
+      "ck12": {
+       "kill": 4.74,
+       "per_seed": [
+        6.94,
+        7.29,
+        0.0
+       ],
+       "valid": 5.6,
+       "compile": 47.2,
+       "first_pass": 13.9
+      },
+      "e2_ep1": {
+       "kill": 8.21,
+       "per_seed": [
+        6.94,
+        13.19,
+        4.51
+       ],
+       "valid": 11.1,
+       "compile": 41.7,
+       "first_pass": 8.3
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 12,
+       "pp": 3.12,
+       "ci95": [
+        -4.86,
+        10.88
+       ],
+       "p": 0.6251,
+       "wins": 3,
+       "losses": 1,
+       "ties": 8
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 12,
+       "pp": 3.47,
+       "ci95": [
+        -4.86,
+        11.46
+       ],
+       "p": 0.6251,
+       "wins": 3,
+       "losses": 1,
+       "ties": 8
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 12,
+       "pp": 7.64,
+       "ci95": [
+        -0.23,
+        17.94
+       ],
+       "p": 0.2529,
+       "wins": 3,
+       "losses": 1,
+       "ties": 8
+      },
+      "ck12_minus_base": {
+       "n": 12,
+       "pp": -0.35,
+       "ci95": [
+        -1.04,
+        0.0
+       ],
+       "p": 1.0,
+       "wins": 0,
+       "losses": 1,
+       "ties": 11
+      },
+      "ck12_minus_prompted": {
+       "n": 12,
+       "pp": 4.17,
+       "ci95": [
+        -1.16,
+        11.34
+       ],
+       "p": 0.5037,
+       "wins": 2,
+       "losses": 1,
+       "ties": 9
+      }
+     }
+    },
+    "synth_b": {
+     "n": 7,
+     "arms": {
+      "base": {
+       "kill": 21.23,
+       "per_seed": [
+        27.38,
+        14.29,
+        22.02
+       ],
+       "valid": 23.8,
+       "compile": 71.4,
+       "first_pass": 14.3
+      },
+      "prompted": {
+       "kill": 44.24,
+       "per_seed": [
+        48.21,
+        36.31,
+        48.21
+       ],
+       "valid": 52.4,
+       "compile": 85.7,
+       "first_pass": 0
+      },
+      "ck12": {
+       "kill": 29.56,
+       "per_seed": [
+        23.81,
+        36.31,
+        28.57
+       ],
+       "valid": 33.3,
+       "compile": 76.2,
+       "first_pass": 19.0
+      },
+      "e2_ep1": {
+       "kill": 55.16,
+       "per_seed": [
+        65.48,
+        50.6,
+        49.4
+       ],
+       "valid": 61.9,
+       "compile": 95.2,
+       "first_pass": 23.8
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 7,
+       "pp": 33.93,
+       "ci95": [
+        19.84,
+        47.42
+       ],
+       "p": 0.0313,
+       "wins": 6,
+       "losses": 0,
+       "ties": 1
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 7,
+       "pp": 25.6,
+       "ci95": [
+        11.31,
+        42.06
+       ],
+       "p": 0.0633,
+       "wins": 5,
+       "losses": 0,
+       "ties": 2
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 7,
+       "pp": 10.91,
+       "ci95": [
+        -12.5,
+        35.12
+       ],
+       "p": 0.4706,
+       "wins": 3,
+       "losses": 3,
+       "ties": 1
+      },
+      "ck12_minus_base": {
+       "n": 7,
+       "pp": 8.33,
+       "ci95": [
+        0.2,
+        17.86
+       ],
+       "p": 0.2472,
+       "wins": 3,
+       "losses": 0,
+       "ties": 4
+      },
+      "ck12_minus_prompted": {
+       "n": 7,
+       "pp": -14.68,
+       "ci95": [
+        -38.69,
+        7.74
+       ],
+       "p": 0.3709,
+       "wins": 1,
+       "losses": 3,
+       "ties": 3
+      }
+     }
+    }
+   },
+   "by_kind_third_party": {
+    "abstract_contract": {
+     "n": 46,
+     "arms": {
+      "base": {
+       "kill": 4.19,
+       "per_seed": [
+        2.89,
+        6.16,
+        3.53
+       ],
+       "valid": 5.1,
+       "compile": 35.5,
+       "first_pass": 5.1
+      },
+      "prompted": {
+       "kill": 6.2,
+       "per_seed": [
+        8.28,
+        3.07,
+        7.24
+       ],
+       "valid": 7.2,
+       "compile": 26.8,
+       "first_pass": 2.9
+      },
+      "ck12": {
+       "kill": 3.7,
+       "per_seed": [
+        2.8,
+        3.14,
+        5.15
+       ],
+       "valid": 5.8,
+       "compile": 34.8,
+       "first_pass": 7.2
+      },
+      "e2_ep1": {
+       "kill": 9.43,
+       "per_seed": [
+        9.73,
+        8.42,
+        10.14
+       ],
+       "valid": 13.0,
+       "compile": 45.7,
+       "first_pass": 8.7
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 46,
+       "pp": 5.23,
+       "ci95": [
+        0.53,
+        10.56
+       ],
+       "p": 0.0498,
+       "wins": 10,
+       "losses": 3,
+       "ties": 33
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 46,
+       "pp": 5.73,
+       "ci95": [
+        0.82,
+        11.25
+       ],
+       "p": 0.0301,
+       "wins": 11,
+       "losses": 3,
+       "ties": 32
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 46,
+       "pp": 3.23,
+       "ci95": [
+        -1.75,
+        8.58
+       ],
+       "p": 0.2401,
+       "wins": 9,
+       "losses": 4,
+       "ties": 33
+      },
+      "ck12_minus_base": {
+       "n": 46,
+       "pp": -0.49,
+       "ci95": [
+        -3.24,
+        2.13
+       ],
+       "p": 0.7233,
+       "wins": 3,
+       "losses": 4,
+       "ties": 39
+      },
+      "ck12_minus_prompted": {
+       "n": 46,
+       "pp": -2.5,
+       "ci95": [
+        -8.57,
+        2.55
+       ],
+       "p": 0.4065,
+       "wins": 4,
+       "losses": 4,
+       "ties": 38
+      }
+     }
+    },
+    "concrete_contract": {
+     "n": 4,
+     "arms": {
+      "base": {
+       "kill": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "valid": 0,
+       "compile": 41.7,
+       "first_pass": 8.3
+      },
+      "prompted": {
+       "kill": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "valid": 0,
+       "compile": 41.7,
+       "first_pass": 8.3
+      },
+      "ck12": {
+       "kill": 0.0,
+       "per_seed": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "valid": 0,
+       "compile": 25.0,
+       "first_pass": 8.3
+      },
+      "e2_ep1": {
+       "kill": 9.31,
+       "per_seed": [
+        17.5,
+        0.0,
+        10.42
+       ],
+       "valid": 16.7,
+       "compile": 33.3,
+       "first_pass": 25.0
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 4,
+       "pp": 9.31,
+       "ci95": [
+        0.0,
+        18.61
+       ],
+       "p": 0.5033,
+       "wins": 2,
+       "losses": 0,
+       "ties": 2
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 4,
+       "pp": 9.31,
+       "ci95": [
+        0.0,
+        18.61
+       ],
+       "p": 0.5033,
+       "wins": 2,
+       "losses": 0,
+       "ties": 2
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 4,
+       "pp": 9.31,
+       "ci95": [
+        0.0,
+        18.61
+       ],
+       "p": 0.5033,
+       "wins": 2,
+       "losses": 0,
+       "ties": 2
+      },
+      "ck12_minus_base": {
+       "n": 4,
+       "pp": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "wins": 0,
+       "losses": 0,
+       "ties": 4
+      },
+      "ck12_minus_prompted": {
+       "n": 4,
+       "pp": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "p": 1.0,
+       "wins": 0,
+       "losses": 0,
+       "ties": 4
+      }
+     }
+    },
+    "library": {
+     "n": 25,
+     "arms": {
+      "base": {
+       "kill": 6.92,
+       "per_seed": [
+        6.5,
+        9.47,
+        4.8
+       ],
+       "valid": 14.7,
+       "compile": 28.0,
+       "first_pass": 9.3
+      },
+      "prompted": {
+       "kill": 10.43,
+       "per_seed": [
+        15.29,
+        11.2,
+        4.8
+       ],
+       "valid": 16.0,
+       "compile": 41.3,
+       "first_pass": 6.7
+      },
+      "ck12": {
+       "kill": 6.25,
+       "per_seed": [
+        9.46,
+        5.0,
+        4.3
+       ],
+       "valid": 10.7,
+       "compile": 30.7,
+       "first_pass": 10.7
+      },
+      "e2_ep1": {
+       "kill": 14.96,
+       "per_seed": [
+        8.8,
+        20.9,
+        15.17
+       ],
+       "valid": 18.7,
+       "compile": 41.3,
+       "first_pass": 9.3
+      }
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "n": 25,
+       "pp": 8.03,
+       "ci95": [
+        2.5,
+        15.21
+       ],
+       "p": 0.0334,
+       "wins": 6,
+       "losses": 1,
+       "ties": 18
+      },
+      "e2_ep1_minus_ck12": {
+       "n": 25,
+       "pp": 8.7,
+       "ci95": [
+        1.99,
+        16.19
+       ],
+       "p": 0.0249,
+       "wins": 7,
+       "losses": 1,
+       "ties": 17
+      },
+      "e2_ep1_minus_prompted": {
+       "n": 25,
+       "pp": 4.52,
+       "ci95": [
+        -4.58,
+        13.31
+       ],
+       "p": 0.3181,
+       "wins": 8,
+       "losses": 3,
+       "ties": 14
+      },
+      "ck12_minus_base": {
+       "n": 25,
+       "pp": -0.67,
+       "ci95": [
+        -7.37,
+        4.26
+       ],
+       "p": 0.9376,
+       "wins": 3,
+       "losses": 2,
+       "ties": 20
+      },
+      "ck12_minus_prompted": {
+       "n": 25,
+       "pp": -4.18,
+       "ci95": [
+        -10.86,
+        1.06
+       ],
+       "p": 0.1851,
+       "wins": 1,
+       "losses": 4,
+       "ties": 20
+      }
+     }
+    }
+   }
+  },
+  "first_file_passes": {
+   "base": {
+    "all": 0.8,
+    "third_party": 0.0,
+    "episodes": [
+     252,
+     225
+    ]
+   },
+   "prompted": {
+    "all": 3.6,
+    "third_party": 0.9,
+    "episodes": [
+     252,
+     225
+    ]
+   },
+   "ck12": {
+    "all": 2.8,
+    "third_party": 2.2,
+    "episodes": [
+     252,
+     225
+    ]
+   },
+   "e2_ep1": {
+    "all": 4.8,
+    "third_party": 3.1,
+    "episodes": [
+     252,
+     225
+    ]
+   }
+  },
+  "reach": {
+   "contracts_with_a_kill": {
+    "base": {
+     "all": 16,
+     "third_party": 12
+    },
+    "prompted": {
+     "all": 18,
+     "third_party": 13
+    },
+    "ck12": {
+     "all": 17,
+     "third_party": 12
+    },
+    "e2_ep1": {
+     "all": 29,
+     "third_party": 23
+    }
+   },
+   "no_arm_kills_anything": {
+    "all": 44,
+    "third_party": 43
+   }
+  }
  }
 }

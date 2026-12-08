@@ -73,4 +73,70 @@ stage E gate 2A (194 fresh targets x 3 seeds): base 33.74, prompted 42.04, ck12 
 stage E gate 2B general check (thinking off): {"base": {"ifeval_strict": 89.46, "ifeval_loose": 91.13, "gsm8k": 96.6, "mmlu_500": 83.6, "bfcl": 95.75}, "ck12": {"ifeval_strict": 88.35, "ifeval_loose": 89.83, "gsm8k": 96.2, "mmlu_500": 83.4, "bfcl": 95.75}, "e2_ep1": {"ifeval_strict": 88.72, "ifeval_loose": 90.57, "gsm8k": 96.6, "mmlu_500": 83.2, "bfcl": 96.0}}
    retrains, kill on the gate 2A targets (seed 0): {'e2_ep1': 47.27, 'e2_s101': 55.78, 'e2_s202': 50.56, 'e2_s303': 50.43} spread 5.35 pp
 
+stage F (84 real contracts x 3 seeds, pre-registered; kill %, mean of 3 seeds)
+   75 third-party: base 4.88, prompted 7.28, ck12 4.35, e2_ep1 11.26
+      e2_ep1_minus_base       +6.38 pp  CI +2.72..+10.39  p=0.0007  wins/losses/ties 18/4/53
+      e2_ep1_minus_ck12       +6.91 pp  CI +3.02..+11.10  p=0.0006  wins/losses/ties 20/4/51
+      e2_ep1_minus_prompted   +3.99 pp  CI -0.36..+8.45  p=0.0851  wins/losses/ties 19/7/49
+      ck12_minus_base         -0.53 pp  CI -3.33..+1.89  p=0.7127  wins/losses/ties 6/6/63
+      ck12_minus_prompted     -2.92 pp  CI -7.23..+0.83  p=0.1724  wins/losses/ties 5/8/62
+   all 84: base 6.13, prompted 10.48, ck12 6.45, e2_ep1 14.65
+      e2_ep1_minus_base       +8.53 pp  CI +4.75..+12.52  p=0.0001  wins/losses/ties 24/4/56
+      e2_ep1_minus_ck12       +8.20 pp  CI +4.35..+12.38  p=0.0002  wins/losses/ties 25/5/54
+      e2_ep1_minus_prompted   +4.17 pp  CI -0.20..+8.67  p=0.0713  wins/losses/ties 22/11/51
+      ck12_minus_base         +0.32 pp  CI -2.31..+2.69  p=0.8108  wins/losses/ties 10/6/68
+      ck12_minus_prompted     -4.03 pp  CI -8.46..-0.05  p=0.0635  wins/losses/ties 7/12/65
+   openzeppelin (45): base 6.31, prompted 11.33, ck12 5.34, e2_ep1 13.29
+      e2_ep1_minus_base       +6.98 pp  CI +1.80..+12.77  p=0.0134  wins/losses/ties 9/3/33
+      e2_ep1_minus_ck12       +7.95 pp  CI +2.34..+14.11  p=0.0093  wins/losses/ties 12/3/30
+      e2_ep1_minus_prompted   +1.96 pp  CI -4.31..+8.70  p=0.5684  wins/losses/ties 11/6/28
+      ck12_minus_base         -0.97 pp  CI -5.51..+2.97  p=0.6753  wins/losses/ties 5/5/35
+      ck12_minus_prompted     -5.98 pp  CI -12.75..-0.09  p=0.0651  wins/losses/ties 3/7/35
+   real_bugs (2): base 0.0, prompted 12.5, ck12 4.17, e2_ep1 0.0
+      e2_ep1_minus_base       +0.00 pp  CI +0.00..+0.00  p=1.0  wins/losses/ties 0/0/2
+      e2_ep1_minus_ck12       -4.17 pp  CI -8.33..+0.00  p=1.0  wins/losses/ties 0/1/1
+      e2_ep1_minus_prompted  -12.50 pp  CI -25.00..+0.00  p=1.0  wins/losses/ties 0/1/1
+      ck12_minus_base         +4.17 pp  CI +0.00..+8.33  p=1.0  wins/losses/ties 1/0/1
+      ck12_minus_prompted     -8.33 pp  CI -25.00..+8.33  p=1.0  wins/losses/ties 1/1/0
+   solady (18): base 1.16, prompted 1.62, ck12 1.62, e2_ep1 8.23
+      e2_ep1_minus_base       +7.07 pp  CI +2.22..+12.59  p=0.0284  wins/losses/ties 6/0/12
+      e2_ep1_minus_ck12       +6.60 pp  CI +1.76..+12.19  p=0.0614  wins/losses/ties 5/0/13
+      e2_ep1_minus_prompted   +6.60 pp  CI +1.76..+12.19  p=0.0614  wins/losses/ties 5/0/13
+      ck12_minus_base         +0.46 pp  CI +0.00..+1.39  p=1.0  wins/losses/ties 1/0/17
+      ck12_minus_prompted     +0.00 pp  CI +0.00..+0.00  p=1.0  wins/losses/ties 0/0/18
+   solmate (12): base 5.09, prompted 0.58, ck12 4.74, e2_ep1 8.21
+      e2_ep1_minus_base       +3.12 pp  CI -4.86..+10.88  p=0.6251  wins/losses/ties 3/1/8
+      e2_ep1_minus_ck12       +3.47 pp  CI -4.86..+11.46  p=0.6251  wins/losses/ties 3/1/8
+      e2_ep1_minus_prompted   +7.64 pp  CI -0.23..+17.94  p=0.2529  wins/losses/ties 3/1/8
+      ck12_minus_base         -0.35 pp  CI -1.04..+0.00  p=1.0  wins/losses/ties 0/1/11
+      ck12_minus_prompted     +4.17 pp  CI -1.16..+11.34  p=0.5037  wins/losses/ties 2/1/9
+   synth_b (7): base 21.23, prompted 44.24, ck12 29.56, e2_ep1 55.16
+      e2_ep1_minus_base      +33.93 pp  CI +19.84..+47.42  p=0.0313  wins/losses/ties 6/0/1
+      e2_ep1_minus_ck12      +25.60 pp  CI +11.31..+42.06  p=0.0633  wins/losses/ties 5/0/2
+      e2_ep1_minus_prompted  +10.91 pp  CI -12.50..+35.12  p=0.4706  wins/losses/ties 3/3/1
+      ck12_minus_base         +8.33 pp  CI +0.20..+17.86  p=0.2472  wins/losses/ties 3/0/4
+      ck12_minus_prompted    -14.68 pp  CI -38.69..+7.74  p=0.3709  wins/losses/ties 1/3/3
+   third-party abstract_contract (46): base 4.19, prompted 6.2, ck12 3.7, e2_ep1 9.43
+      e2_ep1_minus_base       +5.23 pp  CI +0.53..+10.56  p=0.0498  wins/losses/ties 10/3/33
+      e2_ep1_minus_ck12       +5.73 pp  CI +0.82..+11.25  p=0.0301  wins/losses/ties 11/3/32
+      e2_ep1_minus_prompted   +3.23 pp  CI -1.75..+8.58  p=0.2401  wins/losses/ties 9/4/33
+      ck12_minus_base         -0.49 pp  CI -3.24..+2.13  p=0.7233  wins/losses/ties 3/4/39
+      ck12_minus_prompted     -2.50 pp  CI -8.57..+2.55  p=0.4065  wins/losses/ties 4/4/38
+   third-party concrete_contract (4): base 0.0, prompted 0.0, ck12 0.0, e2_ep1 9.31
+      e2_ep1_minus_base       +9.31 pp  CI +0.00..+18.61  p=0.5033  wins/losses/ties 2/0/2
+      e2_ep1_minus_ck12       +9.31 pp  CI +0.00..+18.61  p=0.5033  wins/losses/ties 2/0/2
+      e2_ep1_minus_prompted   +9.31 pp  CI +0.00..+18.61  p=0.5033  wins/losses/ties 2/0/2
+      ck12_minus_base         +0.00 pp  CI +0.00..+0.00  p=1.0  wins/losses/ties 0/0/4
+      ck12_minus_prompted     +0.00 pp  CI +0.00..+0.00  p=1.0  wins/losses/ties 0/0/4
+   third-party library (25): base 6.92, prompted 10.43, ck12 6.25, e2_ep1 14.96
+      e2_ep1_minus_base       +8.03 pp  CI +2.50..+15.21  p=0.0334  wins/losses/ties 6/1/18
+      e2_ep1_minus_ck12       +8.70 pp  CI +1.99..+16.19  p=0.0249  wins/losses/ties 7/1/17
+      e2_ep1_minus_prompted   +4.52 pp  CI -4.58..+13.31  p=0.3181  wins/losses/ties 8/3/14
+      ck12_minus_base         -0.67 pp  CI -7.37..+4.26  p=0.9376  wins/losses/ties 3/2/20
+      ck12_minus_prompted     -4.18 pp  CI -10.86..+1.06  p=0.1851  wins/losses/ties 1/4/20
+   75 third-party, passing suite / compiles, % of episodes: base 8.0/33.3, prompted 9.8/32.4, ck12 7.1/32.9, e2_ep1 15.1/43.6 | per seed kill: {"base": [3.94, 6.93, 3.77], "prompted": [10.18, 5.62, 6.04], "ck12": [4.87, 3.6, 4.59], "e2_ep1": [9.83, 12.13, 11.83]}
+   all 84, passing suite / compiles, % of episodes: base 9.1/37.3, prompted 13.5/38.5, ck12 9.5/37.3, e2_ep1 18.7/48.4 | per seed kill: {"base": [5.8, 7.38, 5.2], "prompted": [13.1, 8.04, 10.3], "ck12": [6.33, 6.24, 6.78], "e2_ep1": [14.24, 15.04, 14.68]}
+   first file passes, % of episodes (first_turn_stage == graded): {"base": {"all": 0.8, "third_party": 0.0, "episodes": [252, 225]}, "prompted": {"all": 3.6, "third_party": 0.9, "episodes": [252, 225]}, "ck12": {"all": 2.8, "third_party": 2.2, "episodes": [252, 225]}, "e2_ep1": {"all": 4.8, "third_party": 3.1, "episodes": [252, 225]}}
+   contracts with at least one kill in any seed, and contracts no arm kills anything on: {"contracts_with_a_kill": {"base": {"all": 16, "third_party": 12}, "prompted": {"all": 18, "third_party": 13}, "ck12": {"all": 17, "third_party": 12}, "e2_ep1": {"all": 29, "third_party": 23}}, "no_arm_kills_anything": {"all": 44, "third_party": 43}}
+
 wrote writeup/numbers.json

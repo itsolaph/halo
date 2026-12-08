@@ -42,3 +42,26 @@ What does not change:
 Rule for failures: a job that dies is rerun as is for its seed. Nothing is scored until all 12 arm-seed folders hold 84 rows each.
 
 Reason: no Colab GPU for 7+ hours. Decided before any Stage F output exists.
+
+## Result (appended 8 Dec 2026, 19:41 UTC / 9 Dec 2026, 02:41 WIB, after all 12 arm-seed folders were checked and scored)
+- Ran 8 Dec 2026 18:27 to 19:12 UTC as set out in Deviation 1: three single-H200 Hugging Face Jobs on `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`, one per decoding seed (s0 `6b184c276c85904311521331`, s1 `6b184c276c85904311521333`, s2 `6b184c276c85904311521335`), each serving all four arms of its seed. Running time 2,622 / 2,127 / 2,254 s, 1.95 H200-hours in all (about $9.73 at $5 per H200-hour). No job died. All 12 arm-seed folders hold 84 rows (1,008 episodes), checked before scoring. The Colab runner was not restarted.
+- Rows, result and scorer: `selfdistill/stageF/` (`out/stageF_transfer/`; `stageF_result.json`, sha256 `450d91a9751e5d47edd964f8a1484d51bbfb1118a40e318038a9bc2f2690f4cb`; `score_stageF.py` as locked, sha256 `b43e44c4b5d0cccac621de56d529df8c952a7ee4128be0b106020d29aad5e3bb`). The scorer rebuilds the result file byte for byte.
+- Mean kill rate, 75 third-party contracts (decoding seeds 0 / 1 / 2):
+  - `base`: **4.88%** (3.94 / 6.93 / 3.77)
+  - `prompted`: **7.28%** (10.18 / 5.62 / 6.04)
+  - `ck12`: **4.35%** (4.87 / 3.60 / 4.59)
+  - `e2_ep1`: **11.26%** (9.83 / 12.13 / 11.83)
+- Mean kill rate, all 84: base 6.13 (5.80 / 7.38 / 5.20); prompted 10.48 (13.10 / 8.04 / 10.30); ck12 6.45 (6.33 / 6.24 / 6.78); e2_ep1 14.65 (14.24 / 15.04 / 14.68).
+- Valid suite / compiles / first file passes / mean turns, 75 third-party: base 8.0 / 33.3 / 0.0 / 2.96; prompted 9.8 / 32.4 / 0.9 / 2.94; ck12 7.1 / 32.9 / 2.2 / 2.94; e2_ep1 15.1 / 43.6 / 3.1 / 2.88. (First file passes = turn-1 grader stage `graded`, counted from the rows by `writeup/numbers.py`. The `first_pass` field in `stageF_result.json` counts grader stage `pass`, the miscount already fixed in the Stage E scorers; the Stage F scorer stays as locked. Kill rates, CIs and the verdict do not use that field.)
+- Paired differences, 75 third-party (seed-averaged per contract; 95% bootstrap CI, 10,000 resamples; two-sided sign-flip p; wins / losses / ties):
+  - `e2_ep1 - base`: **+6.38 pp**, CI [+2.72, +10.39], p=0.0007 (18 / 4 / 53)
+  - `e2_ep1 - ck12`: **+6.91 pp**, CI [+3.02, +11.10], p=0.0006 (20 / 4 / 51)
+  - `e2_ep1 - prompted`: **+3.99 pp**, CI [-0.36, +8.45], p=0.0851 (19 / 7 / 49)
+  - `ck12 - base`: -0.53 pp, CI [-3.33, +1.89], p=0.7127
+  - `ck12 - prompted`: -2.92 pp, CI [-7.23, +0.83], p=0.1724
+- Same, all 84: `e2_ep1 - base` +8.53 pp, CI [+4.75, +12.52], p=0.0001; `e2_ep1 - ck12` +8.20, CI [+4.35, +12.38], p=0.0002; `e2_ep1 - prompted` +4.17, CI [-0.20, +8.67], p=0.0713; `ck12 - base` +0.32, CI [-2.31, +2.69], p=0.8108; `ck12 - prompted` -4.03, CI [-8.46, -0.05], p=0.0635.
+- By codebase (contracts; base / prompted / ck12 / e2_ep1; `e2_ep1 - base`; `e2_ep1 - prompted`): openzeppelin (45) 6.3 / 11.3 / 5.3 / 13.3, +6.98 [+1.80, +12.77], +1.96 [-4.31, +8.70]; solady (18) 1.2 / 1.6 / 1.6 / 8.2, +7.07 [+2.22, +12.59], +6.60 [+1.76, +12.19]; solmate (12) 5.1 / 0.6 / 4.7 / 8.2, +3.12 [-4.86, +10.88], +7.64 [-0.23, +17.94]; synth_b (7) 21.2 / 44.2 / 29.6 / 55.2, +33.93 [+19.84, +47.42], +10.91 [-12.50, +35.12]; real_bugs (2) 0.0 / 12.5 / 4.2 / 0.0, +0.00, -12.50 [-25.00, +0.00]. On real_bugs `e2_ep1` wrote no passing suite in its 6 episodes and caught none of the 16 bugs, and neither did `base`; `prompted` caught 6 of 8 (AccessRegistry, seed 2) and `ck12` 2 of 8 (ShareVault, seed 2).
+- By kind, third-party (same columns): abstract (46) 4.2 / 6.2 / 3.7 / 9.4, +5.23 [+0.53, +10.56], +3.23 [-1.75, +8.58]; library (25) 6.9 / 10.4 / 6.2 / 15.0, +8.03 [+2.50, +15.21], +4.52 [-4.58, +13.31]; concrete (4) 0.0 / 0.0 / 0.0 / 9.3, +9.31 [+0.00, +18.61] for both. Per-group p-values and `e2_ep1 - ck12` are in `stageF_result.json`.
+- On 43 of the 75 third-party contracts no arm killed any mutant in any seed. Contracts with at least one kill: e2_ep1 23, prompted 13, base 12, ck12 12.
+- 8 of 1,008 episodes got no third answer: the server returned HTTP 400 to all four tries (32 such lines in the vLLM logs), e2_ep1 4, base 3, ck12 1, prompted 0. All eight are third turns after two failed ones and the eight slowest three-turn episodes of the run (674 to 715 s; median of the other 923: 144 s), which points to the third prompt plus `max_tokens` 16,384 not fitting the 32,768-token window. The unchanged eval code scores them as no answer, as in every earlier run.
+- Verdict: **PARTIAL.** No pass mark was set for Stage F. `e2_ep1` beats `base` and `ck12` with the 95% CI above zero on the 75 and on all 84, so the Stage E gain carries over to real third-party code against those two arms. It does not separate from the strong prompt (`e2_ep1 - prompted` +3.99 pp, CI [-0.36, +8.45] on the 75; +4.17 pp, CI [-0.20, +8.67] on all 84). `ck12 - base` is null again (-0.53 pp on the 75), as in Stage C2. Absolute kill rates stay low for every arm: these targets have no reference suites, so equivalent mutants count against everyone.

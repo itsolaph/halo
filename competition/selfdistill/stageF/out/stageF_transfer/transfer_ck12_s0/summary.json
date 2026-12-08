@@ -1,0 +1,24 @@
+{
+  "model": "ck12",
+  "label": "ck12",
+  "seed": 0,
+  "system_extra": "",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 84,
+      "kill_rate": 0.06333025634496223,
+      "valid_suite": 0.08333333333333333,
+      "compile": 0.36904761904761907,
+      "first_turn_valid": 0.03571428571428571,
+      "kill_rate_if_valid": 0.7599630761395467,
+      "mean_turns": 2.9285714285714284
+    }
+  },
+  "secs": 1974
+}

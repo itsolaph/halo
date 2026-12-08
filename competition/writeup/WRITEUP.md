@@ -13,9 +13,10 @@ Team lead: @itsolaph
 | Against a good prompt | The base model with a 1,757-token system prompt gets 42.0% on the same contracts. The adapter is 5.6 points ahead (CI +0.3 to +10.8, p = 0.043). That is the first time in this project the fine-tune separates from the prompt, and only just |
 | Against step 1 | +7.8 over the self-distilled adapter that was the submission before step 2 existed (39.8% here, CI +3.1 to +12.4) |
 | Does it replicate | Step 2 retrained from scratch three times: 55.8%, 50.6% and 50.4% on the same 194 contracts (one decoding seed), each ahead of step 1 with an interval above zero. The three land 5.4 points apart, and the submitted run scored 47.3% in the same check, below all of them |
+| On real contracts | Pre-registered, 75 OpenZeppelin, Solady and solmate files, 3 seeds: 11.3% for step 2 against 4.9% for base (+6.4, CI +2.7 to +10.4) and 4.4% for step 1 (+6.9, CI +3.0 to +11.1). The prompted base gets 7.3%, and step 2's +4.0 over it has an interval from -0.4 to +8.4, so here it does not separate from the prompt. On 43 of the 75 files no arm killed a single mutant |
 | General ability | Thinking off, within 0.8 points of base on IFEval, GSM8K, MMLU and BFCL; full MMLU 82.19% (base: 82.30% in an earlier run on other hardware) |
 | Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`) and `--max-lora-rank 128`. With thinking on and a 32k budget it scores 67% on 100 IFEval and 100 GSM8K items against 89% and 88% for base. Step 1 failed the same way (see [General ability, more of it](#general-ability-more-of-it)) |
-| Read with care | Step 2 was chosen from three candidates on a 191-contract screen where its lead (+4.9) was not significant; only the fresh 194 count. The fresh runs used pip vLLM 0.32.0 with Halo's patches on a Colab GPU, not the Halo image. Step 1 showed no gain on 57 real OpenZeppelin and solmate files, and step 2's real-contract test is pre-registered but has not run |
+| Read with care | Step 2 was chosen from three candidates on a 191-contract screen where its lead (+4.9) was not significant; only the fresh 194 count. The fresh runs used pip vLLM 0.32.0 with Halo's patches on a Colab GPU, not the Halo image. Step 1 showed no gain on 57 real OpenZeppelin and solmate files. Step 2's real-contract test was planned for that Colab setup too, but Colab had no GPU for seven and a half hours, so it ran on HF H200s in the Halo image; the switch was written into the plan before the run |
 
 The submitted adapter:
 
@@ -59,9 +60,9 @@ Step 2 is +13.9 points over base (95% CI +9.1 to +18.6, paired by contract, p = 
 
 Step 1 was the submission until this result came in, and its own story is all still here. Its pre-registered result was 34.9% to 44.8% on 380 fresh contracts (+9.9, CI +4.1 to +15.7). It held up over three retrains, a live rerun on a fixed grader and a general-ability check. What it never did was beat a careful prompt: its lead over the prompted base was +2.9 and +3.7 on two earlier sets and -2.2 on the newest one, none of them significant. Step 2 was my attempt to fix that. It starts from a guess about why a bigger second round of self-distillation had failed: supervised fine-tuning only ever shows the model good files, and never tells it which of its own files were bad.
 
-Step 2 cleared every gate I wrote down for it, but a judge should weigh a few things. I chose it from three candidates on a 191-contract screen where its lead over step 1 (+4.9, CI -3.0 to +13.0) meant nothing on its own; only the fresh 194 count, and they were drawn after that choice. Three retrains landed at 55.8%, 50.6% and 50.4%, 5.4 points apart, and the submitted run came in under all of them at 47.3% in the same check. The fresh runs used pip vLLM 0.32.0 with Halo's patches on a Colab GPU, not the Halo image. With thinking on it gets stuck the same way step 1 did, so serve it with thinking off. And a pre-registered test on 84 real contracts has not run yet. The details are in [Step 2: preference training on its own mistakes](#step-2-preference-training-on-its-own-mistakes).
+Step 2 cleared every gate I wrote down for it, but a judge should weigh a few things. I chose it from three candidates on a 191-contract screen where its lead over step 1 (+4.9, CI -3.0 to +13.0) meant nothing on its own; only the fresh 194 count, and they were drawn after that choice. Three retrains landed at 55.8%, 50.6% and 50.4%, 5.4 points apart, and the submitted run came in under all of them at 47.3% in the same check. The fresh runs used pip vLLM 0.32.0 with Halo's patches on a Colab GPU, not the Halo image. With thinking on it gets stuck the same way step 1 did, so serve it with thinking off. And on real library code, in a test I wrote down before running it, it beats base and step 1 by 6 to 7 points but not the prompted base (+4.0, CI -0.4 to +8.4), while most of that code stays out of reach for every arm. The details are in [Step 2: preference training on its own mistakes](#step-2-preference-training-on-its-own-mistakes) and [Step 2 on real contracts](#step-2-on-real-contracts-pre-registered).
 
-So what I am really submitting is the environment and the recipe: a grader you cannot fool with empty tests, contracts you can regenerate without end, and a two-step loop that adds about 14 points over the plain base model and, on one fresh set, about 6 over a good prompt. That last margin is the number I would most like to see someone else rerun.
+So what I am really submitting is the environment and the recipe: a grader you cannot fool with empty tests, contracts you can regenerate without end, and a two-step loop that adds about 14 points over the plain base model on generated contracts (6.4 on real library code) and, on one fresh set, about 6 over a good prompt. That last margin is the number I would most like to see someone else rerun.
 
 Four other things I tried did not work, and they are in here too: distilling from a stronger teacher model, GRPO on its own, a second round of self-distillation with three times the data, and preference training straight from the base model without step 1.
 
@@ -510,17 +511,77 @@ Retrains. I trained step 2 again from scratch three times with the same data, co
 
 All three retrains beat step 1 with intervals clear of zero, so the step-2 gain is not one lucky run. The spread is wide, though: 50.4% to 55.8%, or 5.4 points between runs of the same command. And the submitted adapter is the lowest of the four, which I did not expect. One candidate explanation is the training setup, since the retrains ran on a different GPU and outside Halo's image, though with the same library versions. I have not run a retrain on the H200 to check. The control row also shows how much a single number moves between sessions: the same adapter on the same decoding seed scored 46.4% in Gate 2A and 47.3% here.
 
-## Step 2 on real contracts: pre-registered, not run yet
+## Step 2 on real contracts: pre-registered
 
-Step 1 showed no gain on real library code ([57 files, above](#does-it-carry-over-to-real-contracts)). Step 2 compiles more often on generated contracts, which made the question worth asking again. I wrote the test down on 8 December, before step 2 had run on any real contract and before any model saw the new Solady files (`selfdistill/PREREG_stageF.md`, sha256 `99bf41247aebb3c1e5db83a6e29982c30b91a56eabd11e1706b93a6c37c6720c` as committed that day, together with the hash of its target list, `9d9f9c7f...`). The result will be appended to that file, so its hash will change then; the commit keeps the original.
+Step 1 showed no gain on real library code ([57 files, above](#does-it-carry-over-to-real-contracts)). Step 2 compiles more often on generated contracts, which made the question worth asking again. I wrote the test down on 8 December, before step 2 had run on any real contract and before any model saw the new Solady files (`selfdistill/PREREG_stageF.md`, sha256 `99bf41247aebb3c1e5db83a6e29982c30b91a56eabd11e1706b93a6c37c6720c` as committed that day, together with the hash of its target list, `9d9f9c7f...`). A note on the hardware change and the result are appended to that file, so its hash has changed since; the commit keeps the original.
 
 - 84 contracts with 3,023 mutants, none from the generator: the same 45 OpenZeppelin 5.4.0 and 12 solmate files as before, 18 new Solady files picked by the same rules, 7 hand-written contracts that were never in any training set, and the 2 real-bug targets, which carry 16 bugs of kinds real audits have found.
-- Four arms (base, base + prompt, step 1, step 2), three decoding seeds each, 1,008 episodes, fixed grader, same Colab setup as Gate 2A.
+- Four arms (base, base + prompt, step 1, step 2), three decoding seeds each, 1,008 episodes, fixed grader, planned for the same Colab setup as Gate 2A.
 - Reported: step 2 against base, step 1 and the prompted base, on the 75 third-party contracts, on all 84, and split by codebase and by contract kind.
 
-It is waiting for a GPU. When it has run, the result goes here whichever way it falls, in the same tables as Gate 2A.
+The Colab part never happened. The runner asked for a GPU for about seven and a half hours and was turned down 604 times. So before any of these episodes existed I appended a note to the plan and moved the run to Hugging Face Jobs: one H200 per decoding seed, each serving all four arms from Halo's vLLM image (`vllm-0.32.0-1.3.0`), with the same targets, adapters, server flags, template, eval code and scorer. The three jobs took 35 to 44 minutes. Rows, result file and scorer are in `selfdistill/stageF/`.
 
-**Result:** pending.
+**Result:** step 2 carries over against base and step 1, but not against the prompt.
+
+The 75 third-party contracts (the seed columns are these 75), with the mean over all 84 at the end:
+
+| arm | seed 0 | seed 1 | seed 2 | mean kill rate | all 84 |
+|---|---|---|---|---|---|
+| base | 3.9% | 6.9% | 3.8% | 4.9% | 6.1% |
+| base + prompt | 10.2% | 5.6% | 6.0% | 7.3% | 10.5% |
+| step 1 | 4.9% | 3.6% | 4.6% | 4.4% | 6.5% |
+| step 2 (E2) | 9.8% | 12.1% | 11.8% | 11.3% | 14.7% |
+
+How the episodes on the 75 ended, all three seeds together:
+
+| arm | passing suite | compiles | first file passes |
+|---|---|---|---|
+| base | 8.0% | 33.3% | 0.0% |
+| base + prompt | 9.8% | 32.4% | 0.9% |
+| step 1 | 7.1% | 32.9% | 2.2% |
+| step 2 (E2) | 15.1% | 43.6% | 3.1% |
+
+Paired over contracts, the same way as Gate 2A (mean of three seeds per contract, 10,000 bootstrap resamples, two-sided sign-flip permutation test):
+
+| comparison | 75 third-party (95% CI) | p | all 84 (95% CI) | p |
+|---|---|---|---|---|
+| step 2 vs base | +6.4 (+2.7 to +10.4) | 0.0007 | +8.5 (+4.7 to +12.5) | 0.0001 |
+| step 2 vs step 1 | +6.9 (+3.0 to +11.1) | 0.0006 | +8.2 (+4.3 to +12.4) | 0.0002 |
+| step 2 vs base + prompt | +4.0 (-0.4 to +8.4) | 0.085 | +4.2 (-0.2 to +8.7) | 0.071 |
+| step 1 vs base | -0.5 (-3.3 to +1.9) | 0.71 | +0.3 (-2.3 to +2.7) | 0.81 |
+| step 1 vs base + prompt | -2.9 (-7.2 to +0.8) | 0.17 | -4.0 (-8.5 to -0.1) | 0.063 |
+
+The plan set no pass mark for this one, only the promise to report it as positive, partial or null. I'd call it partial. Step 2 beats base and step 1 on real code by 6 to 7 points, with intervals clear of zero on the 75 and on all 84. It does not separate from the prompted base: +4.0 on the 75, with an interval from -0.4 to +8.4. That is about the size of its lead on the fresh contracts (+5.6), but here the interval crosses zero. Step 1 is level with base again, as it was on the 57 files.
+
+By codebase:
+
+| codebase | contracts | base | base + prompt | step 1 | step 2 | step 2 vs base | step 2 vs base + prompt |
+|---|---|---|---|---|---|---|---|
+| OpenZeppelin | 45 | 6.3% | 11.3% | 5.3% | 13.3% | +7.0 (+1.8 to +12.8) | +2.0 (-4.3 to +8.7) |
+| Solady | 18 | 1.2% | 1.6% | 1.6% | 8.2% | +7.1 (+2.2 to +12.6) | +6.6 (+1.8 to +12.2) |
+| solmate | 12 | 5.1% | 0.6% | 4.7% | 8.2% | +3.1 (-4.9 to +10.9) | +7.6 (-0.2 to +17.9) |
+| hand-written | 7 | 21.2% | 44.2% | 29.6% | 55.2% | +33.9 (+19.8 to +47.4) | +10.9 (-12.5 to +35.1) |
+| real-bug targets | 2 | 0.0% | 12.5% | 4.2% | 0.0% | 0.0 | -12.5 (-25.0 to 0.0) |
+
+And by kind, third-party files only:
+
+| kind | contracts | base | base + prompt | step 1 | step 2 | step 2 vs base | step 2 vs base + prompt |
+|---|---|---|---|---|---|---|---|
+| abstract contract | 46 | 4.2% | 6.2% | 3.7% | 9.4% | +5.2 (+0.5 to +10.6) | +3.2 (-1.8 to +8.6) |
+| library | 25 | 6.9% | 10.4% | 6.3% | 15.0% | +8.0 (+2.5 to +15.2) | +4.5 (-4.6 to +13.3) |
+| concrete contract | 4 | 0.0% | 0.0% | 0.0% | 9.3% | +9.3 (0.0 to +18.6) | +9.3 (0.0 to +18.6) |
+
+The groups are small, so most of those intervals are wide. The p-values and the step 2 vs step 1 numbers for every group are in `selfdistill/stageF/stageF_result.json`.
+
+The gain comes mostly from getting a file to compile and pass at all. On the 75, 43.6% of step 2's episodes end with a file that compiles against 33.3% for base, and 15.1% end with a passing suite against 8.0%. The prompted base compiles no more often than base does.
+
+Most of this code is still out of reach for every arm, though. On 43 of the 75 third-party files no arm killed a single mutant in any seed. Step 2 killed at least one on 23 of them, base on 12, the prompted base on 13 and step 1 on 12. Two thirds of base episodes and over half of step 2's still end without a file that compiles.
+
+Solady is new to this test, and only step 2 gets anywhere on it: 8.2% against 1.2 to 1.6% for the other three. On OpenZeppelin the prompt comes within two points of step 2. On solmate nothing separates. The seven hand-written contracts show the biggest gaps: 55.2% for step 2 against 21.2% for base and 44.2% for the prompt.
+
+The two real-bug targets go against step 2. In six episodes it never wrote a suite that passed on either contract, so it caught none of the 16 bugs, and neither did base. The prompted base got one passing suite, which caught 6 of the 8 bugs in AccessRegistry, and step 1 one, which caught 2 of the 8 in ShareVault. Two contracts can't settle anything, but that is how it came out.
+
+Two things to keep in mind. These files have no reference suite, so every compiling mutant counts, equivalent ones included, and the absolute numbers are low for everyone; compare arms, not levels. And 8 of the 1,008 episodes lost their third turn because the server rejected the request (HTTP 400): 4 for step 2, 3 for base, 1 for step 1. All eight were third turns after two failed ones, and they were the eight slowest three-turn episodes of the run (11 to 12 minutes, against a median of 2.4), so the earlier replies were very long. Most likely the third prompt plus the 16,384 new tokens the eval asks for no longer fit in the 32k window. The eval code scores such a turn as no answer, the same rule as every earlier run.
 
 ## What did not work
 
@@ -625,10 +686,10 @@ A mutation score is only worth something if every kill is a test failing because
 
 - Step 2 was picked from three candidates on a 191-contract screen where its lead over step 1 did not clear zero. Only the 194 fresh contracts count as evidence, and they were drawn after the pick.
 - Step 2's lead over the prompted base comes from one set of 194 contracts, and its interval starts at +0.3. On fixed-point math the prompt is still ten points ahead. Step 1 never cleared the prompt: it was 2.9 and 3.7 points ahead on the two earlier sets and 2.2 behind on the newest, all inside the noise.
-- Step 2's fresh-contract numbers, its general check and its retrains all come from a Colab GPU running pip vLLM 0.32.0 with Halo's patches and template, not from the Halo images. Its training and the Gate 1 screen did run in the Halo images.
+- Step 2's fresh-contract numbers, its general check and its retrains all come from a Colab GPU running pip vLLM 0.32.0 with Halo's patches and template, not from the Halo images. Its training, the Gate 1 screen and the real-contract test did run in the Halo images.
 - Results move between training runs. Step 2's three retrains, which differ only in seed, land 5.4 points apart, and the submitted run scored under all of them. Training is not bit-reproducible either: step 1's original seed gave +9.9 once and +7.2 the second time.
 - Step 1's 380-contract result used one decoding seed per contract, so its interval comes from contracts, not from repeated runs of the same contract. Step 2's 194 used three. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun gives a slightly different number: the same step-2 adapter scored 46.4% and 47.3% on the same decoding seed in two sessions.
-- The training and fresh contracts are generated: small, single-file, from 14 templates. On 57 real library files no model separates from the others, and all of them compile only about a third of the time. That was step 1; step 2 has not been tested on real contracts yet.
+- The training and fresh contracts are generated: small, single-file, from 14 templates. On 57 real library files no model separates from the others, and all of them compile only about a third of the time. That was step 1. Step 2 does better on 84 real contracts, but over half of its episodes on the 75 third-party ones (56%) still end without a file that compiles, and on 43 of those 75 no arm caught a single mutant.
 - About half of episodes still fail, 46% for step 2 on the newest set. Step 1 raised the floor and left most of the hard cases where they were, and I have not redone that breakdown for step 2.
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.
 - The generator drops 5 to 25% of draws, depending on family, when its own reference suite fails on the contract. Fixed-point math has 80 fresh contracts instead of 100 for that reason, and 44 instead of 50 in the newest set.
@@ -670,7 +731,7 @@ bash competition/invariantgym/scripts/train_e2.sh   # step 2 on top of step 1: m
 Recompute every number in this writeup from the stored eval rows, on a CPU, offline:
 
 ```bash
-python3 writeup/numbers.py         # tables, intervals, permutation tests; step 2's gate results are read from selfdistill/stageE/
+python3 writeup/numbers.py         # tables, intervals, permutation tests; step 2's gate and real-contract results are read from selfdistill/stageE/ and selfdistill/stageF/
 python3 writeup/failure_modes.py   # regrades failed episodes, buckets by first error
 python3 writeup/layout_check.py          # the grader check above, on the grader as it was when the evals were scored
 python3 writeup/layout_check_train.py    # the same check on the training rows
@@ -684,6 +745,7 @@ python3 selfdistill/stageD/score_d1.py   # 191 x 3 fixed-grader follow-up
 python3 selfdistill/stageE/score_stageE.py   # step 2, Gate 1 screen
 python3 selfdistill/stageE/score_gate2a.py   # step 2, 194 fresh contracts x 3 seeds
 python3 selfdistill/stageE/score_gate2b.py   # step 2, general check, thinking on, retrains
+python3 selfdistill/stageF/score_stageF.py   # step 2 on 84 real contracts x 3 seeds
 python3 selfdistill/grader_audit.py      # reruns the grader audit (needs forge on PATH)
 ```
 
@@ -694,7 +756,7 @@ cd competition/invariantgym
 python -m invariantgym.general_check --model tuned --out results/general_tuned
 ```
 
-The retrains are the same SFT command with `seed` and `data_seed` set in the config; `hf_launch_selfdistill.py --seed` and `hf_eval_stageA.py` are the HF Jobs launchers I used. Step 2's retrains are `smpo.py` on the merged step-1 model with `seed` and `data_seed` set to 101, 202 and 303.
+The retrains are the same SFT command with `seed` and `data_seed` set in the config; `hf_launch_selfdistill.py --seed` and `hf_eval_stageA.py` are the HF Jobs launchers I used. `hf_eval_stageF.py` ran the real-contract test, one job per decoding seed. Step 2's retrains are `smpo.py` on the merged step-1 model with `seed` and `data_seed` set to 101, 202 and 303.
 
 Artifacts:
 
@@ -716,7 +778,7 @@ Artifacts:
 | forge-std | vendored in `template/lib` | test library | MIT / Apache-2.0 |
 | OpenZeppelin Contracts | 5.4.0 (`c64a1edb`) | nine libraries as training targets; 45 contracts in the real-contract checks | MIT |
 | solmate | `89365b8` | 12 contracts in the real-contract checks | AGPL-3.0-only |
-| Solady | `acd959a` | 18 contracts for step 2's real-contract test (not run yet) | MIT |
+| Solady | `acd959a` | 18 contracts in step 2's real-contract test | MIT |
 | Qwen3-Coder, Qwen3-30B-A3B-Instruct-2507 | via API | teacher suites for the SFT run that failed; not in either adapter's data | Apache-2.0 |
 | Claude Sonnet 5.5, DeepSeek V4 Pro | via API | reference suites that decide which mutants count as killable; never trained on | n/a |
 | GSM8K, MMLU | 500 test items each | general-ability check | MIT |
@@ -726,8 +788,8 @@ Artifacts:
 
 ## Platforms used
 
-- **Hugging Face.** Jobs: step 1 was trained and scored on H200 nodes here, apart from the Colab runs listed below. Step 1's SFT run took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The two full GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer) and ran 2 h 52 min and 1 h 10 min before we stopped them, about 16 H200-hours. Short pilots on three H200s (one rollout server) added about 6 more, so GRPO came to roughly 22 H200-hours. Those jobs were cancelled, and the Jobs API records no end time for cancelled jobs, so these runtimes are read from the first and last log lines on each job page. The three retrains and the checks after the main result took five more jobs and about 70 H200-minutes. The four checks in the last results section took eleven more single-H200 jobs, including one that was cancelled and four short training-command tests. Hub and Buckets: both adapters, both training sets, checkpoints, rollouts and eval rows.
+- **Hugging Face.** Jobs: step 1 was trained and scored on H200 nodes here, apart from the Colab runs listed below. Step 1's SFT run took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The two full GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer) and ran 2 h 52 min and 1 h 10 min before we stopped them, about 16 H200-hours. Short pilots on three H200s (one rollout server) added about 6 more, so GRPO came to roughly 22 H200-hours. Those jobs were cancelled, and the Jobs API records no end time for cancelled jobs, so these runtimes are read from the first and last log lines on each job page. The three retrains and the checks after the main result took five more jobs and about 70 H200-minutes. The four checks in the last results section took eleven more single-H200 jobs, including one that was cancelled and four short training-command tests. Step 2's real-contract test took three more single-H200 jobs, one per decoding seed, 35 to 44 minutes each and 1.95 H200-hours together. Hub and Buckets: both adapters, both training sets, checkpoints, rollouts and eval rows.
 - **White Circle.** The `hollow_tests` checklist (four policies) scored every GRPO rollout as 30% of the reward. The same scores filtered the self-distillation set (71 of 527 passing episodes were dropped as hollow) and gave step 2 its 25 clean-against-hollow preference pairs.
 - **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration, and the base-model probe that found the thinking-budget problem.
 - **Nebius.** Token Factory: Qwen3-30B-A3B as a second teacher, and a small DeepSeek V4 Pro baseline on the real-bug targets. AI Cloud: two attempts to run GRPO on spot nodes (8x H100, then H200). The first ran out of memory before its first checkpoint and the second was preempted twice, and nothing from those two is in the result. Step 2 is, though: one H200 VM running Halo's own images (`hopper-1.3.0` for training, `vllm-0.32.0-1.3.0` for serving) trained both candidates (E1 in 17 minutes, the step-1 merge in 3, E2 in 5) and ran the Gate 1 screen (about 77 minutes for four models on 191 contracts plus the 100-item checks). The VM lived about 2 hours 6 minutes from creation until a watchdog script deleted it and its disk.
-- **Google Colab.** A one-GPU smoke test of the environment with a 4B model before spending on H200s, plus the 3-hour Stage D1 fixed-grader follow-up (1,719 episodes on one RTX PRO 6000 with pip `vllm 0.32.0` and Halo's template/parser) and the 32k thinking test (D2). Step 2's later gates ran the same way: Gate 2A held one RTX PRO 6000 for about 7.4 hours, and Gate 2B (general check, the control rescoring, three retrains and their evals) about 7.5 hours in its final session, after three earlier sessions that failed in setup, training or serving. By the balance the runner logged at each start, that was about 90 compute units for Gate 2A and about 111 for Gate 2B including the failed sessions. Before that, about 32 units went on step-2 training attempts whose setup failed, which is why training moved to Nebius.
+- **Google Colab.** A one-GPU smoke test of the environment with a 4B model before spending on H200s, plus the 3-hour Stage D1 fixed-grader follow-up (1,719 episodes on one RTX PRO 6000 with pip `vllm 0.32.0` and Halo's template/parser) and the 32k thinking test (D2). Step 2's later gates ran the same way: Gate 2A held one RTX PRO 6000 for about 7.4 hours, and Gate 2B (general check, the control rescoring, three retrains and their evals) about 7.5 hours in its final session, after three earlier sessions that failed in setup, training or serving. By the balance the runner logged at each start, that was about 90 compute units for Gate 2A and about 111 for Gate 2B including the failed sessions. Before that, about 32 units went on step-2 training attempts whose setup failed, which is why training moved to Nebius. The real-contract test was meant to run here too, but its runner never got a GPU: 604 requests refused over about seven and a half hours, so it moved to HF Jobs.

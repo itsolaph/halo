@@ -108,6 +108,9 @@ result:
     - {label: "ck12 alone, same 380 contracts, final file compiles %", baseline: 73.4, value: 80.5}
     - {label: "ck12 alone, GSM8K accuracy %, 100 items", baseline: 95.0, value: 95.0}
     - {label: "ck12 alone, MMLU accuracy %, 100 items", baseline: 84.0, value: 84.0}
+    - {label: "Stage F kill %, 75 real third-party contracts (OpenZeppelin 5.4.0 x45, Solady x18, solmate x12), 3 seeds x 75, pre-registered in competition/selfdistill/PREREG_stageF.md, three 1x H200 HF Jobs in the vLLM image; against the base model (paired +6.38 pp, 95% CI +2.72 to +10.39; all 84 targets 6.13 -> 14.65)", baseline: 4.88, value: 11.26}
+    - {label: "Stage F kill %, same 75 x 3, against the base model with the strong system prompt (+3.99 pp, 95% CI -0.36 to +8.45, not significant; all 84 targets 10.48 -> 14.65)", baseline: 7.28, value: 11.26}
+    - {label: "Stage F kill %, same 75 x 3, against ck12, the step-1 adapter (+6.91 pp, 95% CI +3.02 to +11.10; all 84 targets 6.45 -> 14.65)", baseline: 4.35, value: 11.26}
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------

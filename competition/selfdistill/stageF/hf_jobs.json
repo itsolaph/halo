@@ -1,0 +1,50 @@
+{
+ "bucket": "olaphlol/halo-runs",
+ "rows_prefix": "evals/stageF_transfer_h200/stageF_transfer/",
+ "jobs": [
+  {
+   "seed": 0,
+   "id": "6b184c276c85904311521331",
+   "name": "igym-stageF_transfer_h200_s0",
+   "flavor": "h200",
+   "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "created_at": "2026-12-08T18:27:51.363000+00:00",
+   "started_at": "2026-12-08T18:28:04.605000+00:00",
+   "finished_at": "2026-12-08T19:11:46.681000+00:00",
+   "scheduling_secs": 13,
+   "running_secs": 2622,
+   "total_secs": 2635
+  },
+  {
+   "seed": 1,
+   "id": "6b184c276c85904311521333",
+   "name": "igym-stageF_transfer_h200_s1",
+   "flavor": "h200",
+   "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "created_at": "2026-12-08T18:27:51.626000+00:00",
+   "started_at": "2026-12-08T18:27:58.707000+00:00",
+   "finished_at": "2026-12-08T19:03:25.981000+00:00",
+   "scheduling_secs": 7,
+   "running_secs": 2127,
+   "total_secs": 2134
+  },
+  {
+   "seed": 2,
+   "id": "6b184c276c85904311521335",
+   "name": "igym-stageF_transfer_h200_s2",
+   "flavor": "h200",
+   "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+   "stage": "COMPLETED",
+   "created_at": "2026-12-08T18:27:51.879000+00:00",
+   "started_at": "2026-12-08T18:27:59.062000+00:00",
+   "finished_at": "2026-12-08T19:05:33.330000+00:00",
+   "scheduling_secs": 7,
+   "running_secs": 2254,
+   "total_secs": 2261
+  }
+ ],
+ "h200_hours": 1.945,
+ "usd_at_5_per_h200_hour": 9.73
+}

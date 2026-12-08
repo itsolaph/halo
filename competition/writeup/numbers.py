@@ -7,7 +7,9 @@ score is the mean over seeds. Intervals: percentile bootstrap over targets (10,0
 Tests: two-sided paired sign-flip permutation (20,000 resamples).
 
 Step 2 (Stage E, SMPO on top of ck12) is the exception: its numbers are read as-is from the stage
-scorers' result files in selfdistill/stageE/ and land under the "stageE" key.
+scorers' result files in selfdistill/stageE/ and land under the "stageE" key. Step 2 on real contracts
+(Stage F) works the same way from selfdistill/stageF/ and lands under "stageF"; only its first-file
+pass rate is counted from the rows.
 """
 import collections
 import glob
@@ -283,6 +285,48 @@ def main():
             print("stage E gate 2B general check (thinking off):", json.dumps(g["general"]))
             print("   retrains, kill on the gate 2A targets (seed 0):",
                   {m: r["kill"] for m, r in g["retrains"].items()}, "spread", g["retrain_summary"]["spread_pp"], "pp")
+
+    # ---- step 2 on real contracts (Stage F) ----------------------------------------------------------------
+    # The pre-registered analysis is score_stageF.py's result file, copied here unchanged. Only the first-file
+    # pass rate is counted from the rows: the scorer's "first_pass" counts the grader's "pass" stage, which is
+    # where a compiled first file fails on the original contract.
+    SF = os.path.join(ROOT, "selfdistill", "stageF")
+    if os.path.exists(os.path.join(SF, "stageF_result.json")):
+        g = json.load(open(os.path.join(SF, "stageF_result.json")))
+        sf_fam = {os.path.basename(p)[:-5]: json.load(open(p))["family"] for p in glob.glob(os.path.join(SF, "targets_all", "*.json"))}
+        first = {}
+        reach = {}
+        for arm in g["all_targets"]["arms"]:
+            rows = [r for s in (0, 1, 2) for r in map(json.loads, open(os.path.join(
+                SF, "out", "stageF_transfer", f"transfer_{arm}_s{s}", "extra.jsonl"))) if r]
+            third = [r for r in rows if sf_fam[r["target_id"]] in ("openzeppelin", "solady", "solmate")]
+            first[arm] = {"all": round(100 * sum(r["first_turn_stage"] == "graded" for r in rows) / len(rows), 1),
+                          "third_party": round(100 * sum(r["first_turn_stage"] == "graded" for r in third) / len(third), 1),
+                          "episodes": [len(rows), len(third)]}
+            # contracts where this arm kills at least one mutant in at least one seed
+            reach[arm] = {"all": sorted({r["target_id"] for r in rows if r["kill_rate"] > 0}),
+                          "third_party": sorted({r["target_id"] for r in third if r["kill_rate"] > 0})}
+        n_third = g["real_third_party_all"]["n"]
+        reach_n = {"contracts_with_a_kill": {a: {k: len(v) for k, v in d.items()} for a, d in reach.items()},
+                   "no_arm_kills_anything": {
+                       "all": g["total_targets"] - len(set().union(*(d["all"] for d in reach.values()))),
+                       "third_party": n_third - len(set().union(*(d["third_party"] for d in reach.values())))}}
+        N["stageF"] = {"result": g, "first_file_passes": first, "reach": reach_n}
+        print(f"\nstage F ({g['total_targets']} real contracts x 3 seeds, pre-registered; kill %, mean of 3 seeds)")
+        for name, sub in [(f"{g['real_third_party_all']['n']} third-party", g["real_third_party_all"]),
+                          (f"all {g['all_targets']['n']}", g["all_targets"])] + \
+                         [(f"{k} ({v['n']})", v) for k, v in g["by_family"].items()] + \
+                         [(f"third-party {k} ({v['n']})", v) for k, v in g["by_kind_third_party"].items()]:
+            print(f"   {name}: " + ", ".join(f"{m} {a['kill']}" for m, a in sub["arms"].items()))
+            for k, c in sub["comparisons"].items():
+                print(f"      {k:<22} {c['pp']:+6.2f} pp  CI {c['ci95'][0]:+.2f}..{c['ci95'][1]:+.2f}  p={c['p']}  "
+                      f"wins/losses/ties {c['wins']}/{c['losses']}/{c['ties']}")
+        for name, sub in (("75 third-party", g["real_third_party_all"]), ("all 84", g["all_targets"])):
+            print(f"   {name}, passing suite / compiles, % of episodes:",
+                  ", ".join(f"{m} {a['valid']}/{a['compile']}" for m, a in sub["arms"].items()),
+                  "| per seed kill:", json.dumps({m: a["per_seed"] for m, a in sub["arms"].items()}))
+        print("   first file passes, % of episodes (first_turn_stage == graded):", json.dumps(first))
+        print("   contracts with at least one kill in any seed, and contracts no arm kills anything on:", json.dumps(reach_n))
 
     json.dump(N, open(os.path.join(ROOT, "writeup", "numbers.json"), "w"), indent=1)
     print("\nwrote writeup/numbers.json")

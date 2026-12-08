@@ -53,7 +53,7 @@ Gambit (Certora, Apache-2.0) for mutants, forge-std (MIT/Apache-2.0), nine OpenZ
 
 ## Limits
 
-- The contracts are small generated single-file components from 14 templates, and two real-bug targets are too few to show transfer to production code.
+- The generated contracts are small single-file components from 14 templates. On 75 real OpenZeppelin, Solady and solmate files (pre-registered Stage F, 3 seeds) this adapter kills 11.3% of mutants, against 4.9% for base, 7.3% with the strong prompt and 4.4% for ck12. Its lead over the strong prompt (+4.0, CI -0.4 to +8.4) isn't significant, and on 44 of the 84 Stage F contracts none of the four setups kills a single mutant.
 - 46% of Stage E episodes still end without a passing suite.
 - Thinking on costs about 22 points on IFEval and 21 on GSM8K.
 - The strong prompt still wins on one family (fixed_point), and the adapter's lead over it is thin.

@@ -1,0 +1,24 @@
+{
+  "model": "e2_ep1",
+  "label": "e2_ep1",
+  "seed": 1,
+  "system_extra": "",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "extra": {
+      "episodes": 84,
+      "kill_rate": 0.15044510228333757,
+      "valid_suite": 0.20238095238095238,
+      "compile": 0.5119047619047619,
+      "first_turn_valid": 0.047619047619047616,
+      "kill_rate_if_valid": 0.7433757995176681,
+      "mean_turns": 2.8095238095238093
+    }
+  },
+  "secs": 1746
+}
