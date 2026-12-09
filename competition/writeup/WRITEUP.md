@@ -1,10 +1,119 @@
 # Teaching Gemma 4 to write Foundry tests that catch bugs
 
-On 194 contracts from four families it never trained on, the adapter's Foundry test suites catch 47.6% of injected bugs, up from 33.7% for the base model. Scores come from an executable verifier. Foundry runs each suite on the original contract and on mutated copies of it, and a bug counts as caught only when the suite passes on the original and fails on the copy. No language model grades anything. A strong prompt still competes. The base model with a 1,757-token system prompt gets 42.0% on the same contracts and beats the adapter on fixed-point math (68.2% against 58.1%). On 75 real library files the adapter is 4.0 points ahead of it, but the 95% interval runs from -0.4 to +8.4, so that lead could be zero. DeepSeek V4 Pro, a much larger frontier model that I ran through the same harness afterwards, is within noise of the adapter on the fresh contracts (50.4%) and clearly ahead of it on the real files (20.5% against 11.3%).
+- **Claim:** a LoRA on Gemma 4 26B-A4B, trained only on its own graded attempts, writes Foundry test suites that catch more injected bugs than the base model. Foundry is the grader: a bug counts as caught when the suite passes on the original contract and fails on the mutated copy. No language model scores anything.
+- **Numbers:** on 194 fresh templated contracts (pre-registered, three decoding seeds) the adapter's suites catch 47.6% of bugs, against 33.7% for base (+13.9 points, 95% CI +9.1 to +18.6) and 42.0% for base with a long hand-written prompt (+5.6, CI +0.3 to +10.8), which still wins on fixed-point math (68.2% against 58.1%). On 75 real library files it is 11.3% against 4.9% (+6.4, CI +2.7 to +10.4) and 7.3% (+4.0, CI -0.4 to +8.4).
+- **Repro:** `cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0` on one H200. `--model base` gives the baseline ([more](#how-to-reproduce)).
+- **Weakness:** real code. On the 75 real files only 15.1% of the adapter's episodes end with a suite that passes on the original file, and on 43 of them no Gemma arm kills anything. Against DeepSeek V4 Pro there is no clear difference on templated contracts (CI -5.4 to +11.2); DeepSeek wins on real files (20.5% against 11.3%, CI +1.3 to +17.9).
+- **Links:** [code](https://github.com/itsolaph/halo/tree/work/competition) · [adapter](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-smpo) · [preference pairs](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref) · [step 1 adapter](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-selfdistill) · [step 1 data](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft) · [this writeup as a web page](https://huggingface.co/spaces/olaphlol/invariantgym-writeup)
 
 Track: ft-gemma. Base model: `google/gemma-4-26B-A4B-it`. Trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo competition.
 
 Team lead: @itsolaph
+
+![Forest plot of paired differences in kill rate, in points, with 95% intervals. Gate 2A, 194 fresh contracts: adapter vs base +13.87 (+9.06 to +18.61); adapter vs base + prompt +5.57 (+0.28 to +10.78); DeepSeek V4 Pro vs adapter +2.78 (-5.44 to +11.18). Default split, 111 contracts: adapter vs base +23.15 (+16.73 to +29.68); adapter vs base + prompt +12.90 (+6.34 to +19.42); DeepSeek not run. Stage F, 75 real files: adapter vs base +6.38 (+2.72 to +10.39); adapter vs base + prompt +3.99 (-0.36 to +8.45); DeepSeek V4 Pro vs adapter +9.25 (+1.29 to +17.85).](forest.svg)
+
+*Paired differences in kill rate, in points, with 95% bootstrap intervals over contracts. Right of zero favours the first-named model. The adapter beats base on all three sets. Against the prompted base its interval clears zero on the 194 and the 111 but not on the real files, and DeepSeek's lead is clear only on the real files. The 111 are `unseen_families`, the default split in `submission.yaml` and one of the three that `eval.sh` runs by default. It is also the set that picked step 1's checkpoint, so it flatters the adapter, and DeepSeek was not run on it. Drawn by `writeup/figures.py` from the stored result files.*
+
+## A worked example: one mutant in a real file
+
+This one is from Stage F, the real-file test: OpenZeppelin's `ERC165Checker` (v5.4.0, MIT), with 17 graded mutants. `supportsAllInterfaces` should return false for any account that fails the ERC-165 check, before it looks at the interface ids:
+
+```solidity
+function supportsAllInterfaces(
+    address account,
+    bytes4[] memory interfaceIds
+) internal view returns (bool) {
+    // query support of ERC-165 itself
+    if (!supportsERC165(account)) {
+        return false;
+    }
+
+    // query support of each interface in interfaceIds
+    for (uint256 i = 0; i < interfaceIds.length; i++) {
+        if (!supportsERC165InterfaceUnchecked(account, interfaceIds[i])) {
+            return false;
+        }
+    }
+
+    // all interfaces supported
+    return true;
+}
+```
+
+Mutant `ERC165Checker.10` turns that first check off:
+
+```diff
+-        if (!supportsERC165(account)) {
++        if (false) {
+             return false;
+         }
+```
+
+`supportsERC165` passes only if the account says yes to the ERC-165 id and no to `0xffffffff`, an id the standard says no contract may claim. To catch the mutant, a test has to hand `supportsAllInterfaces` an account that fails that check but says yes to the ids it is asked about. Step 2's seed-1 suite does it with a contract that says yes to everything:
+
+```solidity
+contract NonERC165Contract {
+    function supportsInterface(bytes4) external view returns (bool) {
+        return true;
+    }
+}
+
+    function test_supportsAllInterfaces_False_IfNoERC165() public {
+        bytes4[] memory interfaces = new bytes4[](1);
+        interfaces[0] = 0x12345678;
+        NonERC165Contract nonMock = new NonERC165Contract();
+        assert(!ERC165Checker.supportsAllInterfaces(
+            address(nonMock), interfaces));
+    }
+```
+
+On the original the call returns false and the test passes. On the mutant the loop finds `0x12345678` supported, the call returns true and the test fails. The seed-0 suite gets there from the other side, in `test_SupportsAllInterfaces`: a mock that supports the listed ids but has the ERC-165 id switched off, where it expects false.
+
+| arm | seed 0 | seed 1 | seed 2 |
+|---|---|---|---|
+| base | does not compile | does not compile | does not compile |
+| base + prompt | kills 14 of 17, not `.10` | kills 15 of 17, not `.10` | compiles, fails on the original |
+| step 2 (submitted) | kills 17 of 17 | kills 16 of 17 | does not compile |
+
+The prompted base's two graded suites only call `supportsAllInterfaces` on a mock that really implements ERC-165, where the check passes anyway, or on a contract with no `supportsInterface` at all, where every query fails and the answer is false with or without the check. Either way `.10` lives. Its seed-0 suite even has a contract that says yes to everything, but uses it only on `supportsERC165` and `supportsERC165InterfaceUnchecked`. Base didn't get a single file through the compiler, in any turn of any seed. Its last files trip on an empty `returns ()`, a call to `vm.random`, which this forge-std doesn't have, and a library function called on the mock contract instead of on its address. Step 2 has a bad seed here too: its seed-2 file names a variable `partial`, a reserved word, and never compiles.
+
+Where to check: every cell of the table is line 38 of `selfdistill/stageF/out/stageF_transfer/transfer_{base,prompted,e2_ep1}_s{0,1,2}/extra.jsonl`. The audit's forge regrade of the passing suites (`selfdistill/audit/regrade_stageF.jsonl`, lines 30 and 40 for the prompted base, 86 and 103 for step 2) matches the stored kills. For this section I also reran the nine stored files against the hash-checked contract with forge, with no model calls. The outcomes came out the same, and the names of the tests that fail on `.10` come from that rerun.
+
+## Real files: where the episodes drop out
+
+![Bar chart for Stage F, 75 real third-party files, 225 episodes per arm. Ends with a file that compiles: base 33.3%, base + prompt 32.4%, adapter 43.6%. Passes on the original contract: 8.0%, 9.8%, 15.1%. Kills at least one mutant: 6.7%, 8.9%, 14.7%. Kill rate: 4.88%, 7.28%, 11.26%.](funnel.svg)
+
+*Drawn by `writeup/figures.py` from `selfdistill/audit/funnel.json`, an audit of the stored rows that I ran after the fact, not a pre-registered test.*
+
+This is the weak spot. On real library code most episodes never get a suite that can be run against a mutant. Share of all episodes that reach each step, per arm, with Gate 2A for comparison:
+
+| contracts | arm | compiles | passes on the original | kills at least one | kill rate |
+|---|---|---|---|---|---|
+| Gate 2A, 194 | base | 72.0% | 39.2% | 39.2% | 33.7% |
+| | base + prompt | 82.0% | 46.2% | 46.2% | 42.0% |
+| | step 1 | 78.4% | 45.4% | 45.4% | 39.8% |
+| | step 2 | 82.8% | 53.8% | 53.6% | 47.6% |
+| Stage F, 75 third-party | base | 33.3% | 8.0% | 6.7% | 4.9% |
+| | base + prompt | 32.4% | 9.8% | 8.9% | 7.3% |
+| | step 1 | 32.9% | 7.1% | 6.2% | 4.4% |
+| | step 2 | 43.6% | 15.1% | 14.7% | 11.3% |
+
+The same table for all 84 Stage F contracts is in `writeup/numbers.txt`. On the generated contracts the prompt brings compiling up to step 2's level (82.0% against 82.8%), and for every arm the biggest drop comes after that, between a suite that compiles and one that passes on the original contract. That step is where step 2 pulls ahead. A passing suite there nearly always kills something, because Gate 2A only samples mutants the reference suite kills. On the third-party files about two thirds of episodes end without a file that compiles, 56% for step 2, the only arm there that compiles more often than base.
+
+### The 44 real contracts with no kill
+
+On 44 of the 84 Stage F contracts no arm killed a mutant in any seed. That is 43 of the 75 third-party files (24 OpenZeppelin, 12 Solady, 7 solmate) and one of the hand-written contracts. Taking each contract's best episode over all arms and seeds, 9 never got a suite that compiled, 33 got suites that compiled but none that passed on the original contract, and 2 got a passing suite that then killed nothing. So on all but 2 of them no mutant was ever run against a working suite. Per arm, on the same 44 contracts, best of its three seeds:
+
+| arm | never compiled | compiled, never passed | passed, killed nothing |
+|---|---|---|---|
+| base | 22 | 21 | 1 |
+| base + prompt | 24 | 20 | 0 |
+| step 1 | 19 | 24 | 1 |
+| step 2 | 17 | 26 | 1 |
+
+Out of all 84 contracts, base never passes on the original on 67, the prompted base on 65, step 1 on 66 and step 2 on 54.
+
+The eight lost third turns, the 152 mutants that survived every passing suite and a rescoring on killed mutants only are in [Audits](#audits).
 
 ## For the judges, on one screen
 
@@ -16,7 +125,7 @@ Team lead: @itsolaph
 | Against step 1 | +7.8 over the self-distilled adapter that was the submission before step 2 existed (39.8% here, CI +3.1 to +12.4) |
 | Does it replicate | Step 2 retrained from scratch three times: 55.8%, 50.6% and 50.4% on the same 194 contracts (one decoding seed), each ahead of step 1 with an interval above zero. The three land 5.4 points apart, and the submitted run scored 47.3% in the same check, below all of them |
 | On real contracts | Pre-registered, 84 contracts, 3 seeds: 75 OpenZeppelin, Solady and solmate files plus 9 small contracts written for this project (7 hand-written, 2 with historical audit bugs). On the 75: 11.3% for step 2 against 4.9% for base (+6.4, CI +2.7 to +10.4) and 4.4% for step 1 (+6.9, CI +3.0 to +11.1). The prompted base gets 7.3%, and step 2's +4.0 over it has an interval from -0.4 to +8.4, so here it does not separate from the prompt. No arm killed a single mutant on 43 of the 75 (44 of the 84) |
-| Against a frontier model | Not pre-registered. DeepSeek V4 Pro over an API, reasoning off, one decoding seed, same harness and grader. Fresh 194: 50.4%, 2.8 points above step 2 (CI -5.4 to +11.2), with swings from +40 to -35 points by family. 75 real files: 20.5% against 11.3%, +9.3 (CI +1.3 to +17.9), so on real code it is clearly better. 7.6 cents per episode at API prices ([details](#a-frontier-model-in-the-same-harness)) |
+| Against a frontier model | Not pre-registered. DeepSeek V4 Pro over an API, reasoning off, one decoding seed, same harness and grader. Fresh 194: 50.4% against 47.6%, no clear difference on templated contracts (+2.8, CI -5.4 to +11.2), with swings from +40 to -35 points by family. 75 real files: 20.5% against 11.3%, +9.3 (CI +1.3 to +17.9), so DeepSeek wins on real files. 7.6 cents per episode at API prices ([details](#a-frontier-model-in-the-same-harness)) |
 | Audits, after the fact | Not pre-registered, run on the stored rows ([Audits](#audits)). Averaged over the submitted run and its three retrains, step 2 is 9.1 points above the prompt (CI +3.1 to +15.0); on decoding seed 0 alone that interval crosses zero. The submitted run is the lowest of the four. Step 2's passing suites are no longer than the other arms'. On all but 2 of the 44 real contracts with no kill, no suite ever passed on the original contract |
 | General ability | Thinking off, within 0.8 points of base on IFEval, GSM8K, MMLU and BFCL; full MMLU 82.19% (base: 82.30% in an earlier run on other hardware) |
 | Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`) and `--max-lora-rank 128`. With thinking on and a 32k budget it scores 67% on 100 IFEval and 100 GSM8K items against 89% and 88% for base. Step 1 failed the same way (see [General ability, more of it](#general-ability-more-of-it)) |
@@ -613,7 +722,7 @@ Every arm so far is the same 26B model with 4B active parameters. To see where t
 | Gate 2A: 194 fresh contracts | 50.4% | 47.6% | 42.0% | 33.7% |
 | Stage F: 75 third-party files | 20.5% | 11.3% | 7.3% | 4.9% |
 
-On the fresh contracts DeepSeek is 2.8 points above step 2 (CI -5.4 to +11.2, p = 0.53), which is noise. It is 8.4 above the prompted base (CI -0.3 to +17.2) and 16.7 above base (CI +9.1 to +24.3). The average hides how differently the two models do by family:
+On the fresh contracts DeepSeek is 2.8 points above step 2 (CI -5.4 to +11.2, p = 0.53). That is no clear difference on templated contracts, and the interval is too wide to call it a tie either. It is 8.4 above the prompted base (CI -0.3 to +17.2) and 16.7 above base (CI +9.1 to +24.3). The average hides how differently the two models do by family:
 
 | family | contracts | DeepSeek | step 2 | difference (95% CI) |
 |---|---|---|---|---|
@@ -626,7 +735,7 @@ It is far ahead on the state machines and the vote tallies. On fixed-point math 
 
 Real code is a different story. On the 75 OpenZeppelin, Solady and solmate files DeepSeek kills 20.5% against 11.3% for step 2: +9.3, CI +1.3 to +17.9, p = 0.035, and +13.2 over the prompted base. The lead comes from solmate (39.9% against 8.2% on 12 files) and OpenZeppelin (20.8% against 13.3% on 45, not separable on its own). On Solady step 2 is a little ahead, 8.2% against 6.9%. Over all 84 Stage F contracts it is 24.2% against 14.7%.
 
-The short version: a 26B open model with 4B active parameters, trained on about $110 of rented GPU time, closes most of the gap to a much bigger frontier model on templated contracts, even from families it never saw, and does not close it on real code. Base trails DeepSeek by 16.7 points on the fresh contracts and step 2 by 2.8. On the real files the gap goes from 15.6 points to 9.3, and 9.3 is still clearly there. The $110 is my estimate: about 22 H200-hours of GRPO whose rollouts became step 1's training data, at the $5 an hour Hugging Face charges per H200, plus about 14 minutes of actual training for the two steps. It leaves out evaluation and the ck12 rollouts behind step 2's pairs.
+The short version: on templated contracts, even from families it never saw, there is no clear difference between a 26B open model with 4B active parameters, trained on about $110 of rented GPU time, and a much bigger frontier model (CI -5.4 to +11.2). DeepSeek wins on real files. Base trails DeepSeek by 16.7 points on the fresh contracts and step 2 by 2.8. On the real files the gap goes from 15.6 points to 9.3, and 9.3 is still clearly there. The $110 is my estimate: about 22 H200-hours of GRPO whose rollouts became step 1's training data, at the $5 an hour Hugging Face charges per H200, plus about 14 minutes of actual training for the two steps. It leaves out evaluation and the ck12 rollouts behind step 2's pairs.
 
 Per episode, DeepSeek cost 7.6 cents at the API's list price ($14.78 for the 194 Gate 2A episodes, $6.37 for the 84 Stage F ones). Gemma on one rented H200 came to about 1.5 cents, going by the six prompted default-split jobs above (120 H200-minutes, $10.03, 666 episodes, model loading included). Those are different kinds of bills, so take the ratio as rough.
 
@@ -674,37 +783,11 @@ By Gambit mutation operator, over all episodes, step 2 is ahead of both base and
 
 I also scanned every final suite, on Gate 2A and on the real contracts, for ways to pass without testing anything: the grader's banned patterns (inline assembly, raw storage writes, `assert(true)` and the rest) plus a few it does not ban, such as Vm aliases, deploying from build artifacts, gas-limited calls and long hex blobs. No passing suite matches any of them. Suites that try a banned trick never get graded. The grader's static guard rejects them, along with suites missing the required structure, and on Gate 2A it ended 4 base episodes, 1 of step 1's, 2 of step 2's and none of the prompted base's.
 
-### Where episodes drop out
+### Zero-kill contracts and surviving mutants
 
-Share of all episodes that reach each step, per arm:
+The funnel table and the breakdown of the 44 real contracts with no kill are near the top, in [Real files: where the episodes drop out](#real-files-where-the-episodes-drop-out).
 
-| contracts | arm | compiles | passes on the original | kills at least one | kill rate |
-|---|---|---|---|---|---|
-| Gate 2A, 194 | base | 72.0% | 39.2% | 39.2% | 33.7% |
-| | base + prompt | 82.0% | 46.2% | 46.2% | 42.0% |
-| | step 1 | 78.4% | 45.4% | 45.4% | 39.8% |
-| | step 2 | 82.8% | 53.8% | 53.6% | 47.6% |
-| Stage F, 75 third-party | base | 33.3% | 8.0% | 6.7% | 4.9% |
-| | base + prompt | 32.4% | 9.8% | 8.9% | 7.3% |
-| | step 1 | 32.9% | 7.1% | 6.2% | 4.4% |
-| | step 2 | 43.6% | 15.1% | 14.7% | 11.3% |
-
-The same table for all 84 Stage F contracts is in `writeup/numbers.txt`. On the generated contracts the prompt brings compiling up to step 2's level (82.0% against 82.8%), and for every arm the biggest drop comes after that, between a suite that compiles and one that passes on the original contract. That step is where step 2 pulls ahead. A passing suite there nearly always kills something, because Gate 2A only samples mutants the reference suite kills. On the third-party files about two thirds of episodes end without a file that compiles, 56% for step 2, the only arm there that compiles more often than base.
-
-### The 44 real contracts with no kill
-
-On 44 of the 84 Stage F contracts no arm killed a mutant in any seed. That is 43 of the 75 third-party files (24 OpenZeppelin, 12 Solady, 7 solmate) and one of the hand-written contracts. Taking each contract's best episode over all arms and seeds, 9 never got a suite that compiled, 33 got suites that compiled but none that passed on the original contract, and 2 got a passing suite that then killed nothing. So on all but 2 of them no mutant was ever run against a working suite. Per arm, on the same 44 contracts, best of its three seeds:
-
-| arm | never compiled | compiled, never passed | passed, killed nothing |
-|---|---|---|---|
-| base | 22 | 21 | 1 |
-| base + prompt | 24 | 20 | 0 |
-| step 1 | 19 | 24 | 1 |
-| step 2 | 17 | 26 | 1 |
-
-Out of all 84 contracts, base never passes on the original on 67, the prompted base on 65, step 1 on 66 and step 2 on 54.
-
-Seven of the eight third turns lost to HTTP 400 errors (see above) were on these contracts, but that changes little. A third turn turned a failing suite into a passing one only 4.2% to 7.8% of the time, depending on the arm, so the eight lost turns cost about half a passing suite in expectation.
+Seven of the eight third turns lost to HTTP 400 errors (see above) were on those 44 contracts, but that changes little. A third turn turned a failing suite into a passing one only 4.2% to 7.8% of the time, depending on the arm, so the eight lost turns cost about half a passing suite in expectation.
 
 Next, the mutants that did face a working suite. Of the 1,660 graded mutants, 830 sit on contracts where at least one suite passed. 678 of those were killed by some suite, and the other 152, on 28 contracts, survived every passing suite. I drew 40 of the 152 at random and read each diff against the source:
 
@@ -838,7 +921,7 @@ A mutation score is only worth something if every kill is a test failing because
 - Results move between training runs. Step 2's three retrains, which differ only in seed, land 5.4 points apart, and the submitted run scored under all of them. Training is not bit-reproducible either: step 1's original seed gave +9.9 once and +7.2 the second time.
 - Step 1's 380-contract result used one decoding seed per contract, so its interval comes from contracts, not from repeated runs of the same contract. Step 2's 194 used three. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun gives a slightly different number: the same step-2 adapter scored 46.4% and 47.3% on the same decoding seed in two sessions.
 - The training and fresh contracts are generated: small, single-file, from 14 templates. On 57 real library files no model separates from the others, and all of them compile only about a third of the time. That was step 1. Step 2 does better on 84 real contracts, but over half of its episodes on the 75 third-party ones (56%) still end without a file that compiles, and on 43 of those 75 (44 of all 84) no arm caught a single mutant.
-- A much larger model does better on real code. DeepSeek V4 Pro, with reasoning off and one seed, beats step 2 by 9.3 points on the 75 real files (CI +1.3 to +17.9). On the fresh generated contracts the two are within noise. I could afford one frontier model on the full sets, so I don't know where GPT, Gemini or Claude would land.
+- A much larger model does better on real code. DeepSeek V4 Pro, with reasoning off and one seed, beats step 2 by 9.3 points on the 75 real files (CI +1.3 to +17.9). On the fresh templated contracts there is no clear difference (CI -5.4 to +11.2), which is not the same as a tie. I could afford one frontier model on the full sets, so I don't know where GPT, Gemini or Claude would land.
 - The audits were not planned before the runs. The equivalent-mutant estimate rests on my reading of 40 diffs, with only the block-hash ones checked by running a test, and the killable subset is picked from the same runs it scores.
 - About half of episodes still fail, 46% for step 2 on the newest set. Step 1 raised the floor and left most of the hard cases where they were. I have not redone that per-contract breakdown for step 2, but the funnel in [Audits](#audits) shows where its episodes fail: 17% of them on the newest set end without a file that compiles, and 29% compile but fail on the original contract.
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.

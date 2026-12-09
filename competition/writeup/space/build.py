@@ -2,6 +2,7 @@
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 
 import markdown
@@ -12,18 +13,41 @@ nums = json.loads((HERE.parent / "numbers.json").read_text())
 d1_path = HERE.parent.parent / "selfdistill" / "stageD" / "d1_result.json"
 d1 = json.loads(d1_path.read_text()) if d1_path.is_file() else None
 
-# Title and the lines before "## Summary" become the hero; the rest is the article.
+# The SVG figures that WRITEUP.md embeds (drawn by ../figures.py) are served next to index.html.
+svg_size = {}
+for name in sorted(set(re.findall(r"\]\(([\w.-]+\.svg)\)", md_text))):
+    shutil.copyfile(HERE.parent / name, HERE / name)
+    head = (HERE / name).read_text()[:400]
+    svg_size[name] = (re.search(r'width="(\d+)"', head).group(1), re.search(r'height="(\d+)"', head).group(1))
+
+
+def figures(fragment):
+    """A Markdown image followed by an italic caption paragraph becomes <figure> with a <figcaption>."""
+    def sub(m):
+        alt, src, cap = m.group(1), m.group(2), m.group(3)
+        w, h = svg_size.get(src, ("", ""))
+        size = f' width="{w}" height="{h}"' if w else ""
+        return f'<figure class="plot"><img src="{src}" alt="{alt}"{size}><figcaption>{cap}</figcaption></figure>'
+    return re.sub(r'<p><img alt="([^"]*)" src="([^"]+)"\s*/?></p>\s*<p><em>(.*?)</em></p>', sub, fragment, flags=re.S)
+
+
+# Title, then everything before the first "## " heading becomes the hero: the judge card and the
+# hero figure. The rest is the article.
 lines = md_text.splitlines()
 title = lines[0].lstrip("# ").strip()
 start = next(i for i, l in enumerate(lines) if l.startswith("## "))
-lede = "\n".join(lines[1:start]).strip()
+pre = lines[1:start]
+img_at = next((i for i, l in enumerate(pre) if l.startswith("![")), len(pre))
+lede = "\n".join(pre[:img_at]).strip()
+hero_fig_md = "\n".join(pre[img_at:]).strip()
 body = "\n".join(lines[start:])
 
 md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
                        extension_configs={"toc": {"toc_depth": "2-2"}})
-body_html = md.convert(body)
+body_html = figures(md.convert(body))
 toc_html = md.toc
 lede_html = markdown.markdown(lede)
+hero_fig_html = figures(markdown.markdown(hero_fig_md)).replace('class="plot"', 'class="plot hero-plot"', 1) if hero_fig_md else ""
 # External links open in a new tab.
 body_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body_html)
 lede_html = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', lede_html)
@@ -70,14 +94,12 @@ if d1 is not None:
         1,
     )
 
-# Hero: the submitted step-2 adapter on the 194 Gate 2A contracts (pre-registered, three decoding seeds),
-# read from numbers.json["stageE"], which numbers.py copies from selfdistill/stageE/gate2a_result.json.
+# Per-family dumbbell for the submitted step-2 adapter on the 194 Gate 2A contracts (pre-registered,
+# three decoding seeds), read from numbers.json["stageE"], which numbers.py copies from
+# selfdistill/stageE/gate2a_result.json. It sits right under the by-family table of the Gate 2A section.
 g2 = nums["stageE"]["gate2a"]
-base_k, ad_k, pr_k = g2["mean"]["base"], g2["mean"]["e2_ep1"], g2["mean"]["prompted"]
-pair = g2["comparisons"]["e2_ep1_minus_base"]
+base_k, ad_k = g2["mean"]["base"], g2["mean"]["e2_ep1"]
 n_targets = g2["targets"]
-
-# Signature figure: per-family dumbbell, base -> step 2, with the prompted base as a small marker.
 names = {"escrow_fsm": "Escrow state machine", "fixed_point": "Fixed-point math",
          "interval_map": "Interval map", "tally_vote": "Vote tally"}
 fam = g2["per_family"]
@@ -97,7 +119,16 @@ for k in order:
         f'<span class="dot a" style="left:{pos(a):.2f}%"></span>'
         f'<span class="delta{near}" style="left:{pos(a):.2f}%">+{a-b_:.1f}</span></span></li>')
 ticks = "".join(f'<span style="left:{pos(t):.2f}%">{t}%</span>' for t in range(lo + 5, hi + 1, 10))
-figure = '<ul class="dumbbell">' + "".join(rows) + f'<li class="axis" aria-hidden="true"><span class="fam"></span><span class="track">{ticks}</span></li></ul>'
+fam_fig = (
+    '<figure class="figure figure-inline"><ul class="dumbbell">' + "".join(rows)
+    + f'<li class="axis" aria-hidden="true"><span class="fam"></span><span class="track">{ticks}</span></li></ul>'
+    '<figcaption><span class="key b"></span> base &nbsp; <span class="key a"></span> adapter &nbsp; '
+    '<span class="key p"></span> base + prompt &nbsp;·&nbsp; mean kill rate per held-out family, '
+    f'on the {n_targets} fresh contracts, three seeds each</figcaption></figure>'
+)
+at = body_html.index('id="gate-2a-194-fresh-contracts"')
+at = body_html.index("</table></div>", body_html.index("<td>fixed-point math</td>", at)) + len("</table></div>")
+body_html = body_html[:at] + "\n" + fam_fig + body_html[at:]
 
 page = f"""<!doctype html>
 <html lang="en">
@@ -115,19 +146,7 @@ page = f"""<!doctype html>
 <header class="hero">
   <h1>{html.escape(title)}</h1>
   <div class="lede">{lede_html}</div>
-  <div class="headline" aria-label="Kill rate on {n_targets} fresh held-out contracts">
-    <div class="stats">
-      <div class="stat"><span class="v">{base_k:.1f}%</span><span class="k">base model</span></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="stat accent"><span class="v">{ad_k:.1f}%</span><span class="k">with the adapter</span></div>
-    </div>
-    <p class="cap">Share of injected bugs the model's test suite catches, on {n_targets} new contracts from four contract families it never trained on, three decoding seeds each.
-    Paired difference +{pair['pp']:.1f} points, 95% CI +{pair['ci95'][0]:.1f} to +{pair['ci95'][1]:.1f}. The base model with a careful prompt gets {pr_k:.1f}%.</p>
-  </div>
-  <figure class="figure">
-    {figure}
-    <figcaption><span class="key b"></span> base &nbsp; <span class="key a"></span> adapter &nbsp; <span class="key p"></span> base + prompt &nbsp;·&nbsp; mean kill rate per held-out family, on the {n_targets} fresh contracts, three seeds each</figcaption>
-  </figure>
+  {hero_fig_html}
 </header>
 <div class="layout">
   <nav class="toc" aria-label="Sections"><p>Contents</p>{toc_html}</nav>
@@ -135,7 +154,7 @@ page = f"""<!doctype html>
 {body_html}
   </main>
 </div>
-<footer class="foot">Every number on this page comes from stored eval rows. <code>writeup/numbers.py</code> in the code repo rebuilds step 1's and reads step 2's from the result files that the <code>selfdistill/stageE/</code> and <code>selfdistill/stageF/</code> scorers rebuild, and the audits from <code>selfdistill/audit/</code>.</footer>
+<footer class="foot">Every number on this page comes from stored eval rows. <code>writeup/numbers.py</code> in the code repo rebuilds step 1's and reads step 2's from the result files that the <code>selfdistill/stageE/</code> and <code>selfdistill/stageF/</code> scorers rebuild, and the audits from <code>selfdistill/audit/</code>. <code>writeup/figures.py</code> draws the two charts from the same files.</footer>
 </body>
 </html>
 """

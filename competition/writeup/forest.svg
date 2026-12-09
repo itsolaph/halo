@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="655" viewBox="0 0 460 655" role="img" aria-labelledby="forest-t forest-d" font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" style="font-variant-numeric: tabular-nums">
+<title id="forest-t">Paired differences in kill rate with 95% intervals</title>
+<desc id="forest-d">Gate 2A: 194 fresh contracts, adapter vs base: +13.87 points, 95% CI +9.06 to +18.61; Gate 2A: 194 fresh contracts, adapter vs base + prompt: +5.57 points, 95% CI +0.28 to +10.78; Gate 2A: 194 fresh contracts, DeepSeek V4 Pro vs adapter: +2.78 points, 95% CI −5.44 to +11.18; Default split: 111 contracts, adapter vs base: +23.15 points, 95% CI +16.73 to +29.68; Default split: 111 contracts, adapter vs base + prompt: +12.90 points, 95% CI +6.34 to +19.42; Default split: 111 contracts, DeepSeek V4 Pro vs adapter: not run; Stage F: 75 real third-party files, adapter vs base: +6.38 points, 95% CI +2.72 to +10.39; Stage F: 75 real third-party files, adapter vs base + prompt: +3.99 points, 95% CI −0.36 to +8.45; Stage F: 75 real third-party files, DeepSeek V4 Pro vs adapter: +9.25 points, 95% CI +1.29 to +17.85</desc>
+<rect width="460" height="655" fill="#faf9f5"/>
+<line x1="16.0" y1="72" x2="16.0" y2="90" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="72" x2="123.0" y2="90" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="72" x2="230.0" y2="90" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="72" x2="337.0" y2="90" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="72" x2="444.0" y2="90" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="112" x2="16.0" y2="130" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="112" x2="123.0" y2="130" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="112" x2="230.0" y2="130" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="112" x2="337.0" y2="130" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="112" x2="444.0" y2="130" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="152" x2="16.0" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="152" x2="123.0" y2="170" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="152" x2="230.0" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="152" x2="337.0" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="152" x2="444.0" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="246" x2="16.0" y2="264" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="246" x2="123.0" y2="264" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="246" x2="230.0" y2="264" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="246" x2="337.0" y2="264" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="246" x2="444.0" y2="264" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="286" x2="16.0" y2="304" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="286" x2="123.0" y2="304" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="286" x2="230.0" y2="304" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="286" x2="337.0" y2="304" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="286" x2="444.0" y2="304" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="420" x2="16.0" y2="438" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="420" x2="123.0" y2="438" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="420" x2="230.0" y2="438" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="420" x2="337.0" y2="438" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="420" x2="444.0" y2="438" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="460" x2="16.0" y2="478" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="460" x2="123.0" y2="478" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="460" x2="230.0" y2="478" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="460" x2="337.0" y2="478" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="460" x2="444.0" y2="478" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="500" x2="16.0" y2="518" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="123.0" y1="500" x2="123.0" y2="518" stroke="#87867f" stroke-width="1.2"/>
+<line x1="230.0" y1="500" x2="230.0" y2="518" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="337.0" y1="500" x2="337.0" y2="518" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="444.0" y1="500" x2="444.0" y2="518" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="16.0" y1="524" x2="16.0" y2="530" stroke="#87867f" stroke-width="1"/>
+<line x1="123.0" y1="524" x2="123.0" y2="530" stroke="#87867f" stroke-width="1"/>
+<line x1="230.0" y1="524" x2="230.0" y2="530" stroke="#87867f" stroke-width="1"/>
+<line x1="337.0" y1="524" x2="337.0" y2="530" stroke="#87867f" stroke-width="1"/>
+<line x1="444.0" y1="524" x2="444.0" y2="530" stroke="#87867f" stroke-width="1"/>
+<line x1="219.9" y1="81" x2="322.1" y2="81" stroke="#c96442" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="271.4" cy="81" r="5.5" fill="#c96442"/>
+<line x1="126.0" y1="121" x2="238.3" y2="121" stroke="#c96442" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="182.6" cy="121" r="5.5" fill="#c96442"/>
+<line x1="64.8" y1="161" x2="242.6" y2="161" stroke="#4d4c48" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="152.7" cy="161" r="5.5" fill="#4d4c48"/>
+<line x1="302.0" y1="255" x2="440.6" y2="255" stroke="#c96442" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="370.7" cy="255" r="5.5" fill="#c96442"/>
+<line x1="190.8" y1="295" x2="330.8" y2="295" stroke="#c96442" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="261.0" cy="295" r="5.5" fill="#c96442"/>
+<line x1="152.1" y1="429" x2="234.2" y2="429" stroke="#c96442" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="191.3" cy="429" r="5.5" fill="#c96442"/>
+<line x1="119.1" y1="469" x2="213.4" y2="469" stroke="#c96442" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="165.7" cy="469" r="5.5" fill="#c96442"/>
+<line x1="136.8" y1="509" x2="314.0" y2="509" stroke="#4d4c48" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="222.0" cy="509" r="5.5" fill="#4d4c48"/>
+<text x="16.0" y="25.0" font-size="15" font-weight="600" fill="#141413" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Gate 2A: 194 fresh contracts</text>
+<text x="16.0" y="43.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">held-out families, drawn after freezing; pre-registered</text>
+<text x="16.0" y="68.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">adapter vs base</text>
+<text x="444.0" y="68.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+13.87  [+9.06, +18.61]</text>
+<text x="16.0" y="108.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">adapter vs base + prompt</text>
+<text x="444.0" y="108.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+5.57  [+0.28, +10.78]</text>
+<text x="16.0" y="148.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">DeepSeek V4 Pro vs adapter</text>
+<text x="444.0" y="148.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+2.78  [−5.44, +11.18]</text>
+<text x="16.0" y="199.0" font-size="15" font-weight="600" fill="#141413" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Default split: 111 contracts</text>
+<text x="16.0" y="217.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">the unseen_families split; it picked step 1's checkpoint</text>
+<text x="16.0" y="242.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">adapter vs base</text>
+<text x="444.0" y="242.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+23.15  [+16.73, +29.68]</text>
+<text x="16.0" y="282.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">adapter vs base + prompt</text>
+<text x="444.0" y="282.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+12.90  [+6.34, +19.42]</text>
+<text x="16.0" y="322.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">DeepSeek V4 Pro vs adapter</text>
+<text x="444.0" y="322.0" font-size="13.5" font-weight="400" fill="#87867f" text-anchor="end" font-style="italic" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">not run on this set</text>
+<text x="16.0" y="373.0" font-size="15" font-weight="600" fill="#141413" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Stage F: 75 real third-party files</text>
+<text x="16.0" y="391.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">OpenZeppelin, Solady, solmate; pre-registered</text>
+<text x="16.0" y="416.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">adapter vs base</text>
+<text x="444.0" y="416.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+6.38  [+2.72, +10.39]</text>
+<text x="16.0" y="456.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">adapter vs base + prompt</text>
+<text x="444.0" y="456.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+3.99  [−0.36, +8.45]</text>
+<text x="16.0" y="496.0" font-size="14" font-weight="400" fill="#4d4c48" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">DeepSeek V4 Pro vs adapter</text>
+<text x="444.0" y="496.0" font-size="14" font-weight="400" fill="#141413" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+9.25  [+1.29, +17.85]</text>
+<text x="16.0" y="544.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">−10</text>
+<text x="123.0" y="544.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="middle" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="230.0" y="544.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="middle" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+10</text>
+<text x="337.0" y="544.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="middle" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+20</text>
+<text x="444.0" y="544.0" font-size="12.5" font-weight="400" fill="#87867f" text-anchor="end" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">+30</text>
+<text x="230.0" y="565.0" font-size="12.5" font-weight="400" fill="#4d4c48" text-anchor="middle" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">difference in kill rate, points: first named minus second</text>
+<text x="16.0" y="590.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Dot: paired difference over contracts. Line: 95% bootstrap</text>
+<text x="16.0" y="607.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">interval. Not pre-registered: the 111-contract rows and the</text>
+<text x="16.0" y="624.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">DeepSeek rows (one decoding seed against the adapter's</text>
+<text x="16.0" y="641.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="start" stroke="#faf9f5" stroke-width="5" stroke-linejoin="round" paint-order="stroke">three-seed mean, reasoning off).</text>
+</svg>

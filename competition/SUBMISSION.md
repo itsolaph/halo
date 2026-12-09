@@ -37,7 +37,7 @@ The headline is Stage E: 194 new contracts from the four held-out families (gene
 
 - On `unseen_families`, the base model with the strong prompt scores 42.29 and this adapter 55.19 (+12.90, CI +6.34 to +19.42). Adding the prompt to the adapter pulls it down to 48.86 (-6.33, CI -13.09 to +0.21), so serve it without the prompt. All four arms ran in the same vLLM image with the same pinned chat template (`selfdistill/stageC/defaultsplit_prompt/`).
 - Averaged over the submitted run and its three retrains, step 2 is 9.05 points above the strong prompt on the Stage E contracts (CI +3.11 to +15.02). The submitted run is the lowest of the four (`selfdistill/audit/`).
-- DeepSeek V4 Pro over an API (reasoning off, one decoding seed, same harness and grader) scores 50.39 on the Stage E contracts, within noise of this adapter (-2.78 for us, CI -11.2 to +5.4), and 20.51 against 11.26 on the 75 real contracts, where it is clearly better (-9.25 for us, CI -17.9 to -1.3). It cost about $0.076 per episode (`selfdistill/frontier/`).
+- DeepSeek V4 Pro over an API (reasoning off, one decoding seed, same harness and grader) scores 50.39 on the Stage E contracts against 47.61 for this adapter: no clear difference on templated contracts (-2.78 for us, CI -11.2 to +5.4). DeepSeek wins on real files: 20.51 against 11.26 on the 75 real contracts (-9.25 for us, CI -17.9 to -1.3). It cost about $0.076 per episode (`selfdistill/frontier/`).
 - Counting only the 678 Stage F mutants that some suite killed (40 contracts), this adapter gets 36.71 against 25.62 for the prompted base (+11.09, CI +0.87 to +21.20). The subset is picked from the same runs it scores, so it favours whichever arm kills most (`selfdistill/audit/`).
 
 ## How to reproduce
@@ -61,7 +61,7 @@ Gambit (Certora, Apache-2.0) for mutants, forge-std (MIT/Apache-2.0), nine OpenZ
 ## Limits
 
 - The generated contracts are small single-file components from 14 templates. On 75 real OpenZeppelin, Solady and solmate files (pre-registered Stage F, 3 seeds) this adapter kills 11.3% of mutants, against 4.9% for base, 7.3% with the strong prompt and 4.4% for ck12. Its lead over the strong prompt (+4.0, CI -0.4 to +8.4) isn't significant, and on 44 of the 84 Stage F contracts none of the four setups kills a single mutant.
-- DeepSeek V4 Pro, a much larger model, beats this adapter on the 75 real contracts: 20.5% against 11.3% (CI for the gap +1.3 to +17.9). On the Stage E contracts the two are within noise.
+- DeepSeek V4 Pro, a much larger model, wins on real files: 20.5% against 11.3% on the 75 real contracts (CI for the gap +1.3 to +17.9). On the Stage E templated contracts there is no clear difference (CI for DeepSeek's lead -5.4 to +11.2).
 - 46% of Stage E episodes still end without a passing suite.
 - Thinking on costs about 22 points on IFEval and 21 on GSM8K.
 - The strong prompt still wins on one family (fixed_point), and the adapter's lead over it is thin.

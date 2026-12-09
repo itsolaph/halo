@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="486" viewBox="0 0 460 486" role="img" aria-labelledby="funnel-t funnel-d" font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" style="font-variant-numeric: tabular-nums">
+<title id="funnel-t">Stage F, 75 third-party files: how far episodes get, per arm</title>
+<desc id="funnel-d">Ends with a file that compiles: base 33.3%, base + prompt 32.4%, adapter 43.6%; Passes on the original contract: base 8.0%, base + prompt 9.8%, adapter 15.1%; Kills at least one mutant: base 6.7%, base + prompt 8.9%, adapter 14.7%; Kill rate: share of mutants caught: base 4.88%, base + prompt 7.28%, adapter 11.26%</desc>
+<rect width="460" height="486" fill="#faf9f5"/>
+<text x="16.0" y="24.0" font-size="14" font-weight="600" fill="#141413" text-anchor="start" >Ends with a file that compiles</text>
+<line x1="197.0" y1="32" x2="197.0" y2="91" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="266.0" y1="32" x2="266.0" y2="91" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="335.0" y1="32" x2="335.0" y2="91" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="404.0" y1="32" x2="404.0" y2="91" stroke="#e8e6dc" stroke-width="1"/>
+<text x="16.0" y="45.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base</text>
+<rect x="128" y="34" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="34" width="91.9" height="13" fill="#b0aea5"/>
+<text x="225.9" y="45.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >33.3%</text>
+<text x="16.0" y="66.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base + prompt</text>
+<rect x="128" y="55" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="55" width="89.4" height="13" fill="#4d4c48"/>
+<text x="223.4" y="66.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >32.4%</text>
+<text x="16.0" y="87.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >adapter</text>
+<rect x="128" y="76" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="76" width="120.3" height="13" fill="#c96442"/>
+<text x="254.3" y="87.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >43.6%</text>
+<text x="16.0" y="123.0" font-size="14" font-weight="600" fill="#141413" text-anchor="start" >Passes on the original contract</text>
+<line x1="197.0" y1="131" x2="197.0" y2="190" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="266.0" y1="131" x2="266.0" y2="190" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="335.0" y1="131" x2="335.0" y2="190" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="404.0" y1="131" x2="404.0" y2="190" stroke="#e8e6dc" stroke-width="1"/>
+<text x="16.0" y="144.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base</text>
+<rect x="128" y="133" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="133" width="22.1" height="13" fill="#b0aea5"/>
+<text x="156.1" y="144.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >8.0%</text>
+<text x="16.0" y="165.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base + prompt</text>
+<rect x="128" y="154" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="154" width="27.0" height="13" fill="#4d4c48"/>
+<text x="161.0" y="165.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >9.8%</text>
+<text x="16.0" y="186.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >adapter</text>
+<rect x="128" y="175" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="175" width="41.7" height="13" fill="#c96442"/>
+<text x="175.7" y="186.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >15.1%</text>
+<text x="16.0" y="222.0" font-size="14" font-weight="600" fill="#141413" text-anchor="start" >Kills at least one mutant</text>
+<line x1="197.0" y1="230" x2="197.0" y2="289" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="266.0" y1="230" x2="266.0" y2="289" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="335.0" y1="230" x2="335.0" y2="289" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="404.0" y1="230" x2="404.0" y2="289" stroke="#e8e6dc" stroke-width="1"/>
+<text x="16.0" y="243.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base</text>
+<rect x="128" y="232" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="232" width="18.5" height="13" fill="#b0aea5"/>
+<text x="152.5" y="243.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >6.7%</text>
+<text x="16.0" y="264.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base + prompt</text>
+<rect x="128" y="253" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="253" width="24.6" height="13" fill="#4d4c48"/>
+<text x="158.6" y="264.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >8.9%</text>
+<text x="16.0" y="285.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >adapter</text>
+<rect x="128" y="274" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="274" width="40.6" height="13" fill="#c96442"/>
+<text x="174.6" y="285.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >14.7%</text>
+<text x="16.0" y="321.0" font-size="14" font-weight="600" fill="#141413" text-anchor="start" >Kill rate: share of mutants caught</text>
+<line x1="197.0" y1="329" x2="197.0" y2="388" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="266.0" y1="329" x2="266.0" y2="388" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="335.0" y1="329" x2="335.0" y2="388" stroke="#e8e6dc" stroke-width="1"/>
+<line x1="404.0" y1="329" x2="404.0" y2="388" stroke="#e8e6dc" stroke-width="1"/>
+<text x="16.0" y="342.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base</text>
+<rect x="128" y="331" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="331" width="13.5" height="13" fill="#b0aea5"/>
+<text x="147.5" y="342.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >4.88%</text>
+<text x="16.0" y="363.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >base + prompt</text>
+<rect x="128" y="352" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="352" width="20.1" height="13" fill="#4d4c48"/>
+<text x="154.1" y="363.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >7.28%</text>
+<text x="16.0" y="384.0" font-size="13" font-weight="400" fill="#4d4c48" text-anchor="start" >adapter</text>
+<rect x="128" y="373" width="276" height="13" fill="#f0eee6"/>
+<rect x="128" y="373" width="31.1" height="13" fill="#c96442"/>
+<text x="165.1" y="384.0" font-size="13" font-weight="400" fill="#141413" text-anchor="start" >11.26%</text>
+<text x="128.0" y="412.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="middle" >0%</text>
+<text x="197.0" y="412.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="middle" >25%</text>
+<text x="266.0" y="412.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="middle" >50%</text>
+<text x="335.0" y="412.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="middle" >75%</text>
+<text x="404.0" y="412.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="middle" >100%</text>
+<text x="16.0" y="438.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="start" >Stage F: 75 real third-party files, three decoding seeds,</text>
+<text x="16.0" y="455.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="start" >225 episodes per arm. The first three bars are shares of</text>
+<text x="16.0" y="472.0" font-size="12" font-weight="400" fill="#87867f" text-anchor="start" >episodes; kill rate counts failed episodes as zero.</text>
+</svg>
