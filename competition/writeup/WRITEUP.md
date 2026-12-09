@@ -1,6 +1,6 @@
 # Teaching Gemma 4 to write Foundry tests that catch bugs
 
-On 194 contracts from four families it never trained on, the adapter's Foundry test suites catch 47.6% of injected bugs, up from 33.7% for the base model. Scores come from an executable verifier. Foundry runs each suite on the original contract and on mutated copies of it, and a bug counts as caught only when the suite passes on the original and fails on the copy. No language model grades anything. A strong prompt still competes. The base model with a 1,757-token system prompt gets 42.0% on the same contracts and beats the adapter on fixed-point math (68.2% against 58.1%). On 75 real library files the adapter is 4.0 points ahead of it, but the 95% interval runs from -0.4 to +8.4, so that lead could be zero.
+On 194 contracts from four families it never trained on, the adapter's Foundry test suites catch 47.6% of injected bugs, up from 33.7% for the base model. Scores come from an executable verifier. Foundry runs each suite on the original contract and on mutated copies of it, and a bug counts as caught only when the suite passes on the original and fails on the copy. No language model grades anything. A strong prompt still competes. The base model with a 1,757-token system prompt gets 42.0% on the same contracts and beats the adapter on fixed-point math (68.2% against 58.1%). On 75 real library files the adapter is 4.0 points ahead of it, but the 95% interval runs from -0.4 to +8.4, so that lead could be zero. DeepSeek V4 Pro, a much larger frontier model that I ran through the same harness afterwards, is within noise of the adapter on the fresh contracts (50.4%) and clearly ahead of it on the real files (20.5% against 11.3%).
 
 Track: ft-gemma. Base model: `google/gemma-4-26B-A4B-it`. Trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo competition.
 
@@ -12,10 +12,11 @@ Team lead: @itsolaph
 |---|---|
 | What this is | An environment (InvariantGym: write a Foundry suite, get scored by mutation testing), a two-step recipe that trains Gemma 4 on its own graded attempts, and the LoRA that recipe produced |
 | Headline, pre-registered | 33.7% to 47.6% of bugs caught on 194 contracts from four families the model never trained on, generated after the adapter was frozen and hash-committed before any model saw them, 3 decoding seeds each. +13.9 points over base, 95% CI +9.1 to +18.6 |
-| Against a good prompt | The base model with a 1,757-token system prompt gets 42.0% on the same contracts. The adapter is 5.6 points ahead (CI +0.3 to +10.8, p = 0.043). That is the first time in this project the fine-tune separates from the prompt, and only just |
+| Against a good prompt | The base model with a 1,757-token system prompt gets 42.0% on the same contracts. The adapter is 5.6 points ahead (CI +0.3 to +10.8, p = 0.043). That is the first time in this project the fine-tune separates from the prompt, and only just. On the default split in `submission.yaml` (111 contracts, 3 seeds, a later follow-up) it is 55.2% against 42.3%, +12.9 (CI +6.3 to +19.4), but that split picked step 1's checkpoint. Adding the prompt to the adapter pulls it down to 48.9% there (-6.3, CI -13.1 to +0.2) |
 | Against step 1 | +7.8 over the self-distilled adapter that was the submission before step 2 existed (39.8% here, CI +3.1 to +12.4) |
 | Does it replicate | Step 2 retrained from scratch three times: 55.8%, 50.6% and 50.4% on the same 194 contracts (one decoding seed), each ahead of step 1 with an interval above zero. The three land 5.4 points apart, and the submitted run scored 47.3% in the same check, below all of them |
 | On real contracts | Pre-registered, 84 contracts, 3 seeds: 75 OpenZeppelin, Solady and solmate files plus 9 small contracts written for this project (7 hand-written, 2 with historical audit bugs). On the 75: 11.3% for step 2 against 4.9% for base (+6.4, CI +2.7 to +10.4) and 4.4% for step 1 (+6.9, CI +3.0 to +11.1). The prompted base gets 7.3%, and step 2's +4.0 over it has an interval from -0.4 to +8.4, so here it does not separate from the prompt. No arm killed a single mutant on 43 of the 75 (44 of the 84) |
+| Against a frontier model | Not pre-registered. DeepSeek V4 Pro over an API, reasoning off, one decoding seed, same harness and grader. Fresh 194: 50.4%, 2.8 points above step 2 (CI -5.4 to +11.2), with swings from +40 to -35 points by family. 75 real files: 20.5% against 11.3%, +9.3 (CI +1.3 to +17.9), so on real code it is clearly better. 7.6 cents per episode at API prices ([details](#a-frontier-model-in-the-same-harness)) |
 | Audits, after the fact | Not pre-registered, run on the stored rows ([Audits](#audits)). Averaged over the submitted run and its three retrains, step 2 is 9.1 points above the prompt (CI +3.1 to +15.0); on decoding seed 0 alone that interval crosses zero. The submitted run is the lowest of the four. Step 2's passing suites are no longer than the other arms'. On all but 2 of the 44 real contracts with no kill, no suite ever passed on the original contract |
 | General ability | Thinking off, within 0.8 points of base on IFEval, GSM8K, MMLU and BFCL; full MMLU 82.19% (base: 82.30% in an earlier run on other hardware) |
 | Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`) and `--max-lora-rank 128`. With thinking on and a 32k budget it scores 67% on 100 IFEval and 100 GSM8K items against 89% and 88% for base. Step 1 failed the same way (see [General ability, more of it](#general-ability-more-of-it)) |
@@ -28,7 +29,7 @@ The submitted adapter:
 | Hub repo | [olaphlol/invariantgym-gemma4-26b-smpo](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-smpo), served as `tuned` by `eval.sh` |
 | What it is | One rank-128 LoRA on `q_proj`, `k_proj`, `v_proj` and `o_proj`: step 1's rank-64 LoRA and step 2's rank-64 LoRA side by side, exact up to float rounding |
 | `adapter_model.safetensors` sha256 | `fdda496495de343117e6feaaa13dbd8dffb4e5abcbb79f63bea7bcbbff49b3bd` |
-| Data | Step 1: 262 rows from 68 training contracts ([olaphlol/invariantgym-selfdistill-sft](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft)). Step 2: 359 preference pairs from 235 training contracts ([olaphlol/invariantgym-smpo-pref](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref)). No held-out contract in either |
+| Data | Step 1: 262 rows from 68 training contracts ([olaphlol/invariantgym-selfdistill-sft](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft)). Step 2: 377 preference pairs from 235 training contracts, 359 to train on and 18 held out for the validation loss ([olaphlol/invariantgym-smpo-pref](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref)). No held-out contract in either |
 | Training time | Step 1: 6 minutes on one H200. Step 2: 3 minutes to merge step 1 into the base, then 5 minutes of SMPO, on one H200 |
 
 The commands in `submission.yaml`, and what they should give you:
@@ -281,7 +282,22 @@ The fourth row was a follow-up: if the prompt and the fine-tune fix different th
 
 None of this undoes the recipe. Nobody wrote the prompt into the adapter; it got there from its own graded rollouts, with no human in the loop. But I can no longer claim the fine-tune beats a good prompt, and I am not.
 
-<!-- DEFAULTSPLIT_PROMPT -->
+Everything above is step 1. After step 2 replaced it, I ran the same check once more for the submitted adapter, this time on the default split in `submission.yaml` (`unseen_families`, 111 contracts), because that is the set a judge scores with `eval.sh`. It was a follow-up and not in any plan file. Four arms: base, base with the same prompt, step 2, and step 2 with the prompt, three decoding seeds each. The two prompted arms are new clean-room H200 jobs, one per arm and seed; the unprompted rows are the reruns in [Can someone else run it?](#can-someone-else-run-it). All four ran in Halo's `vllm-0.32.0-1.3.0` image with the same Gemma 4 chat template. The unprompted pair ran before I pinned the template, but on a Halo commit whose template is byte-identical to the pinned copy.
+
+| model | kill rate | passing suite | compiles |
+|---|---|---|---|
+| base | 32.0% | 36.6% | 71.2% |
+| base + prompt | 42.3% | 46.3% | 84.4% |
+| step 2 | 55.2% | 60.7% | 86.2% |
+| step 2 + prompt | 48.9% | 53.2% | 86.8% |
+
+| comparison | difference | 95% CI |
+|---|---|---|
+| base + prompt vs base | +10.3 | +2.8 to +17.7 |
+| step 2 vs base + prompt | +12.9 | +6.3 to +19.4 |
+| step 2 + prompt vs step 2 | -6.3 | -13.1 to +0.2 |
+
+Here step 2 clears the prompt by a wide margin: 12.9 points, ahead on 59 contracts and behind on 34. Don't read too much into the size. This split is the one that picked step 1's checkpoint, so it flatters anything built on step 1, and on the fresh 194 the same margin is 5.6. Stacking the prompt on the adapter hurts again, as it did for step 1: 6.3 points lower, with the interval just reaching zero, and fewer passing suites (-7.5, CI -15.0 to -0.3) at the same compile rate. The intervals come from a paired bootstrap over the 111 contracts, each averaged over three seeds. Rows and scorer are in `selfdistill/stageC/defaultsplit_prompt/`.
 
 ### Does it carry over to real contracts?
 
@@ -398,7 +414,7 @@ All of it comes from rollouts I already had, so building it cost nothing (`build
 | White Circle checklist: a suite it scored as clean against one it flagged as hollow, same contract | 25 |
 | repair turns | 3 |
 
-That makes 359 training pairs and 18 validation pairs over 235 training contracts. None of them come from the held-out families or from real contracts. The longest pair is under 4,800 tokens, so nothing was cut.
+That makes 377 pairs over 235 training contracts. The trainer saw 359 of them (one epoch, 45 optimizer steps); the other 18, from 14 contracts of their own, were held out and only used for the validation loss. None of them come from the held-out families or from real contracts. The longest pair is under 4,800 tokens, so nothing was cut.
 
 ### Two candidates
 
@@ -588,7 +604,38 @@ The two real-bug targets go against step 2. In six episodes it never wrote a sui
 
 Two things to keep in mind. These files have no reference suite, so every compiling mutant counts, equivalent ones included, and the absolute numbers are low for everyone; compare arms, not levels. And 8 of the 1,008 episodes lost their third turn because the server rejected the request (HTTP 400): 4 for step 2, 3 for base, 1 for step 1. All eight were third turns after two failed ones, and they were the eight slowest three-turn episodes of the run (11 to 12 minutes, against a median of 2.4), so the earlier replies were very long. Most likely the third prompt plus the 16,384 new tokens the eval asks for no longer fit in the 32k window. The eval code scores such a turn as no answer, the same rule as every earlier run.
 
-<!-- FRONTIER -->
+## A frontier model in the same harness
+
+Every arm so far is the same 26B model with 4B active parameters. To see where that sits against a frontier model, I ran one through the same harness at the end: DeepSeek V4 Pro (`deepseek/deepseek-v4-pro-0813` over an OpenAI-compatible API), a far larger model. Reasoning was off, to match the arms' thinking-off setup, and every call came back with zero reasoning tokens. The rest is what the unprompted arms got: the same system prompt, the same three-turn feedback loop, the same 16,384-token turn budget, temperature 0.6, the same grader and the same mutants. It got one decoding seed against three for the arms, so each comparison pairs its run on a contract with the arm's 3-seed mean there. None of this was pre-registered. Code, rows and a per-call token and cost log are in `selfdistill/frontier/`.
+
+| | DeepSeek V4 Pro | step 2 | base + prompt | base |
+|---|---|---|---|---|
+| Gate 2A: 194 fresh contracts | 50.4% | 47.6% | 42.0% | 33.7% |
+| Stage F: 75 third-party files | 20.5% | 11.3% | 7.3% | 4.9% |
+
+On the fresh contracts DeepSeek is 2.8 points above step 2 (CI -5.4 to +11.2, p = 0.53), which is noise. It is 8.4 above the prompted base (CI -0.3 to +17.2) and 16.7 above base (CI +9.1 to +24.3). The average hides how differently the two models do by family:
+
+| family | contracts | DeepSeek | step 2 | difference (95% CI) |
+|---|---|---|---|---|
+| escrow_fsm | 50 | 78.2% | 38.0% | +40.2 (+26.5 to +53.3) |
+| tally_vote | 50 | 67.8% | 48.8% | +18.9 (+3.6 to +33.7) |
+| interval_map | 50 | 29.6% | 46.8% | -17.2 (-31.9 to -1.9) |
+| fixed_point | 44 | 22.7% | 58.1% | -35.4 (-50.1 to -20.5) |
+
+It is far ahead on the state machines and the vote tallies. On fixed-point math it scores under even unprompted base (33.7%, though that gap is inside the noise), and on interval maps its first file never passed.
+
+Real code is a different story. On the 75 OpenZeppelin, Solady and solmate files DeepSeek kills 20.5% against 11.3% for step 2: +9.3, CI +1.3 to +17.9, p = 0.035, and +13.2 over the prompted base. The lead comes from solmate (39.9% against 8.2% on 12 files) and OpenZeppelin (20.8% against 13.3% on 45, not separable on its own). On Solady step 2 is a little ahead, 8.2% against 6.9%. Over all 84 Stage F contracts it is 24.2% against 14.7%.
+
+The short version: a 26B open model with 4B active parameters, trained on about $110 of rented GPU time, closes most of the gap to a much bigger frontier model on templated contracts, even from families it never saw, and does not close it on real code. Base trails DeepSeek by 16.7 points on the fresh contracts and step 2 by 2.8. On the real files the gap goes from 15.6 points to 9.3, and 9.3 is still clearly there. The $110 is my estimate: about 22 H200-hours of GRPO whose rollouts became step 1's training data, at the $5 an hour Hugging Face charges per H200, plus about 14 minutes of actual training for the two steps. It leaves out evaluation and the ck12 rollouts behind step 2's pairs.
+
+Per episode, DeepSeek cost 7.6 cents at the API's list price ($14.78 for the 194 Gate 2A episodes, $6.37 for the 84 Stage F ones). Gemma on one rented H200 came to about 1.5 cents, going by the six prompted default-split jobs above (120 H200-minutes, $10.03, 666 episodes, model loading included). Those are different kinds of bills, so take the ratio as rough.
+
+Things to keep in mind:
+
+- One seed, reasoning off. In a 6-contract pilot with DeepSeek's default reasoning on, it killed 81.3% against 66.0% for the reasoning-off run on the same contracts. With reasoning it would probably score higher than the table shows.
+- GPT-6.2 Astra Pro, Gemini 4 Hydrogen and Qwen4 Max only got pilot runs of 1 to 6 contracts before the budget ran out. They are in the folder but too small to compare. Still, Gemini, which can't turn reasoning off, killed every mutant on its 6 pilot contracts, where step 2 averaged 39.6%, so DeepSeek is probably not the ceiling. Claude was not run.
+- The budget also split the Gate 2A run in two: the first 129 contracts, then the other 65 about an hour later with the same settings and endpoint. The first 129 alone gave +3.0 over step 2.
+- DeepSeek V4 Pro wrote some reference suites earlier in the project (see [Platforms used](#platforms-used)). The Gate 2A mutants are calibrated with the generator's own reference suites, and on the 75 real files every mutant counts, so that doesn't feed into these numbers.
 
 ## Audits
 
@@ -791,6 +838,7 @@ A mutation score is only worth something if every kill is a test failing because
 - Results move between training runs. Step 2's three retrains, which differ only in seed, land 5.4 points apart, and the submitted run scored under all of them. Training is not bit-reproducible either: step 1's original seed gave +9.9 once and +7.2 the second time.
 - Step 1's 380-contract result used one decoding seed per contract, so its interval comes from contracts, not from repeated runs of the same contract. Step 2's 194 used three. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun gives a slightly different number: the same step-2 adapter scored 46.4% and 47.3% on the same decoding seed in two sessions.
 - The training and fresh contracts are generated: small, single-file, from 14 templates. On 57 real library files no model separates from the others, and all of them compile only about a third of the time. That was step 1. Step 2 does better on 84 real contracts, but over half of its episodes on the 75 third-party ones (56%) still end without a file that compiles, and on 43 of those 75 (44 of all 84) no arm caught a single mutant.
+- A much larger model does better on real code. DeepSeek V4 Pro, with reasoning off and one seed, beats step 2 by 9.3 points on the 75 real files (CI +1.3 to +17.9). On the fresh generated contracts the two are within noise. I could afford one frontier model on the full sets, so I don't know where GPT, Gemini or Claude would land.
 - The audits were not planned before the runs. The equivalent-mutant estimate rests on my reading of 40 diffs, with only the block-hash ones checked by running a test, and the killable subset is picked from the same runs it scores.
 - About half of episodes still fail, 46% for step 2 on the newest set. Step 1 raised the floor and left most of the hard cases where they were. I have not redone that per-contract breakdown for step 2, but the funnel in [Audits](#audits) shows where its episodes fail: 17% of them on the newest set end without a file that compiles, and 29% compile but fail on the original contract.
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.

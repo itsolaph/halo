@@ -3569,5 +3569,3128 @@
     }
    }
   }
+ },
+ "defaultsplit_prompt": {
+  "n_contracts": 111,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "arms": {
+   "base": {
+    "kill": {
+     "per_seed": [
+      32.7,
+      26.5,
+      36.94
+     ],
+     "mean": 32.04
+    },
+    "valid": {
+     "per_seed": [
+      37.84,
+      29.73,
+      42.34
+     ],
+     "mean": 36.64
+    },
+    "compile": {
+     "per_seed": [
+      69.37,
+      69.37,
+      74.77
+     ],
+     "mean": 71.17
+    },
+    "first_turn_valid": {
+     "per_seed": [
+      4.5,
+      4.5,
+      4.5
+     ],
+     "mean": 4.5
+    }
+   },
+   "tuned": {
+    "kill": {
+     "per_seed": [
+      53.34,
+      57.17,
+      55.07
+     ],
+     "mean": 55.19
+    },
+    "valid": {
+     "per_seed": [
+      58.56,
+      63.06,
+      60.36
+     ],
+     "mean": 60.66
+    },
+    "compile": {
+     "per_seed": [
+      84.68,
+      90.09,
+      83.78
+     ],
+     "mean": 86.19
+    },
+    "first_turn_valid": {
+     "per_seed": [
+      14.41,
+      12.61,
+      13.51
+     ],
+     "mean": 13.51
+    }
+   },
+   "pbase": {
+    "kill": {
+     "per_seed": [
+      46.32,
+      40.05,
+      40.5
+     ],
+     "mean": 42.29
+    },
+    "valid": {
+     "per_seed": [
+      50.45,
+      43.24,
+      45.05
+     ],
+     "mean": 46.25
+    },
+    "compile": {
+     "per_seed": [
+      81.08,
+      90.99,
+      81.08
+     ],
+     "mean": 84.38
+    },
+    "first_turn_valid": {
+     "per_seed": [
+      10.81,
+      10.81,
+      9.01
+     ],
+     "mean": 10.21
+    }
+   },
+   "ptuned": {
+    "kill": {
+     "per_seed": [
+      46.25,
+      50.68,
+      49.66
+     ],
+     "mean": 48.86
+    },
+    "valid": {
+     "per_seed": [
+      49.55,
+      55.86,
+      54.05
+     ],
+     "mean": 53.15
+    },
+    "compile": {
+     "per_seed": [
+      89.19,
+      87.39,
+      83.78
+     ],
+     "mean": 86.79
+    },
+    "first_turn_valid": {
+     "per_seed": [
+      12.61,
+      8.11,
+      13.51
+     ],
+     "mean": 11.41
+    }
+   }
+  },
+  "paired": {
+   "pbase-base": {
+    "diff_pp": 10.25,
+    "ci95": [
+     2.8,
+     17.72
+    ],
+    "contracts_better": 62,
+    "contracts_worse": 34,
+    "per_seed_diff_pp": [
+     13.63,
+     13.55,
+     3.57
+    ],
+    "valid_diff": {
+     "diff_pp": 9.61,
+     "ci95": [
+      1.5,
+      17.72
+     ],
+     "contracts_better": 50,
+     "contracts_worse": 30,
+     "per_seed_diff_pp": [
+      12.61,
+      13.51,
+      2.7
+     ]
+    }
+   },
+   "tuned-base": {
+    "diff_pp": 23.15,
+    "ci95": [
+     16.73,
+     29.68
+    ],
+    "contracts_better": 78,
+    "contracts_worse": 25,
+    "per_seed_diff_pp": [
+     20.65,
+     30.67,
+     18.13
+    ],
+    "valid_diff": {
+     "diff_pp": 24.02,
+     "ci95": [
+      16.82,
+      31.23
+     ],
+     "contracts_better": 63,
+     "contracts_worse": 19,
+     "per_seed_diff_pp": [
+      20.72,
+      33.33,
+      18.02
+     ]
+    }
+   },
+   "ptuned-base": {
+    "diff_pp": 16.82,
+    "ci95": [
+     9.56,
+     24.0
+    ],
+    "contracts_better": 69,
+    "contracts_worse": 25,
+    "per_seed_diff_pp": [
+     13.55,
+     24.17,
+     12.73
+    ],
+    "valid_diff": {
+     "diff_pp": 16.52,
+     "ci95": [
+      8.41,
+      24.32
+     ],
+     "contracts_better": 53,
+     "contracts_worse": 23,
+     "per_seed_diff_pp": [
+      11.71,
+      26.13,
+      11.71
+     ]
+    }
+   },
+   "ptuned-tuned": {
+    "diff_pp": -6.33,
+    "ci95": [
+     -13.09,
+     0.21
+    ],
+    "contracts_better": 43,
+    "contracts_worse": 52,
+    "per_seed_diff_pp": [
+     -7.09,
+     -6.49,
+     -5.41
+    ],
+    "valid_diff": {
+     "diff_pp": -7.51,
+     "ci95": [
+      -15.02,
+      -0.3
+     ],
+     "contracts_better": 28,
+     "contracts_worse": 44,
+     "per_seed_diff_pp": [
+      -9.01,
+      -7.21,
+      -6.31
+     ]
+    }
+   },
+   "tuned-pbase": {
+    "diff_pp": 12.9,
+    "ci95": [
+     6.34,
+     19.42
+    ],
+    "contracts_better": 59,
+    "contracts_worse": 34,
+    "per_seed_diff_pp": [
+     7.02,
+     17.12,
+     14.56
+    ],
+    "valid_diff": {
+     "diff_pp": 14.41,
+     "ci95": [
+      7.21,
+      21.62
+     ],
+     "contracts_better": 48,
+     "contracts_worse": 21,
+     "per_seed_diff_pp": [
+      8.11,
+      19.82,
+      15.32
+     ]
+    }
+   },
+   "ptuned-pbase": {
+    "diff_pp": 6.57,
+    "ci95": [
+     -0.6,
+     13.61
+    ],
+    "contracts_better": 54,
+    "contracts_worse": 38,
+    "per_seed_diff_pp": [
+     -0.08,
+     10.62,
+     9.16
+    ],
+    "valid_diff": {
+     "diff_pp": 6.91,
+     "ci95": [
+      -0.9,
+      14.71
+     ],
+     "contracts_better": 45,
+     "contracts_worse": 30,
+     "per_seed_diff_pp": [
+      -0.9,
+      12.61,
+      9.01
+     ]
+    }
+   }
+  }
+ },
+ "frontier": {
+  "note": "frontier models: one decoding seed (0); our arms: decoding seeds 0/1/2. Claude not run.",
+  "sets": {
+   "gate2a": {
+    "targets": 194,
+    "models": {
+     "deepseek-v4-pro-0813": {
+      "api_model": "deepseek/deepseek-v4-pro-0813",
+      "scored": 194,
+      "complete": true,
+      "settings": {
+       "temperature": 0.6,
+       "max_tokens": 16384,
+       "max_turns": 3,
+       "mutants": 24,
+       "extra_body": {
+        "reasoning": {
+         "enabled": false
+        }
+       },
+       "workers": 8,
+       "grade_jobs": 3
+      },
+      "usage": {
+       "episodes_logged": 194,
+       "episodes_infra_failed": 0,
+       "calls": 483,
+       "prompt_tokens": 3404649,
+       "completion_tokens": 2982310,
+       "reasoning_tokens": 0,
+       "cached_tokens": 1959552,
+       "cost_usd": 14.777,
+       "cost_per_episode_usd": 0.0762,
+       "finish": {
+        "stop": 445,
+        "length": 36,
+        "error": 2
+       },
+       "rejected_requests": 0,
+       "turns_without_code": 0,
+       "served_models": {
+        "deepseek/deepseek-v4-pro-0813": 483
+       },
+       "by_api": {
+        "nous": {
+         "episodes": 194,
+         "calls": 483,
+         "cost_usd": 14.777
+        }
+       }
+      }
+     }
+    },
+    "coverage": {
+     "contracts_in_set": 194,
+     "covered_by_every_model": 194,
+     "complete": true
+    },
+    "arms_on_whole_set": {
+     "all": {
+      "base": {
+       "kill": 33.74,
+       "kill_ci95": [
+        30.06,
+        37.47
+       ],
+       "per_seed": [
+        35.57,
+        37.61,
+        28.05
+       ],
+       "valid": 39.2,
+       "compile": 72.0,
+       "first_file_passes": 5.0,
+       "no_code_turns": 0,
+       "mean_turns": 2.75
+      },
+      "prompted": {
+       "kill": 42.04,
+       "kill_ci95": [
+        37.75,
+        46.28
+       ],
+       "per_seed": [
+        44.42,
+        38.55,
+        43.15
+       ],
+       "valid": 46.2,
+       "compile": 82.0,
+       "first_file_passes": 8.6,
+       "no_code_turns": 1,
+       "mean_turns": 2.66
+      },
+      "ck12": {
+       "kill": 39.81,
+       "kill_ci95": [
+        36.09,
+        43.42
+       ],
+       "per_seed": [
+        38.92,
+        41.02,
+        39.48
+       ],
+       "valid": 45.4,
+       "compile": 78.4,
+       "first_file_passes": 9.3,
+       "no_code_turns": 0,
+       "mean_turns": 2.63
+      },
+      "e2_ep1": {
+       "kill": 47.61,
+       "kill_ci95": [
+        43.43,
+        51.75
+       ],
+       "per_seed": [
+        46.39,
+        49.51,
+        46.93
+       ],
+       "valid": 53.8,
+       "compile": 82.8,
+       "first_file_passes": 10.5,
+       "no_code_turns": 2,
+       "mean_turns": 2.56
+      }
+     }
+    },
+    "subsets": {
+     "all": {
+      "n": 194,
+      "arms": {
+       "base": {
+        "kill": 33.74,
+        "kill_ci95": [
+         30.06,
+         37.47
+        ],
+        "per_seed": [
+         35.57,
+         37.61,
+         28.05
+        ],
+        "valid": 39.2,
+        "compile": 72.0,
+        "first_file_passes": 5.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.75
+       },
+       "prompted": {
+        "kill": 42.04,
+        "kill_ci95": [
+         37.75,
+         46.28
+        ],
+        "per_seed": [
+         44.42,
+         38.55,
+         43.15
+        ],
+        "valid": 46.2,
+        "compile": 82.0,
+        "first_file_passes": 8.6,
+        "no_code_turns": 1,
+        "mean_turns": 2.66
+       },
+       "ck12": {
+        "kill": 39.81,
+        "kill_ci95": [
+         36.09,
+         43.42
+        ],
+        "per_seed": [
+         38.92,
+         41.02,
+         39.48
+        ],
+        "valid": 45.4,
+        "compile": 78.4,
+        "first_file_passes": 9.3,
+        "no_code_turns": 0,
+        "mean_turns": 2.63
+       },
+       "e2_ep1": {
+        "kill": 47.61,
+        "kill_ci95": [
+         43.43,
+         51.75
+        ],
+        "per_seed": [
+         46.39,
+         49.51,
+         46.93
+        ],
+        "valid": 53.8,
+        "compile": 82.8,
+        "first_file_passes": 10.5,
+        "no_code_turns": 2,
+        "mean_turns": 2.56
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 50.39,
+        "kill_ci95": [
+         43.64,
+         57.24
+        ],
+        "valid": 51.0,
+        "compile": 89.2,
+        "first_file_passes": 16.5,
+        "no_code_turns": 0,
+        "mean_turns": 2.49,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 194,
+          "pp": 16.65,
+          "ci95": [
+           9.05,
+           24.29
+          ],
+          "p": 0.0001,
+          "wins": 99,
+          "losses": 68,
+          "ties": 27
+         },
+         "prompted": {
+          "n": 194,
+          "pp": 8.35,
+          "ci95": [
+           -0.31,
+           17.24
+          ],
+          "p": 0.0657,
+          "wins": 96,
+          "losses": 78,
+          "ties": 20
+         },
+         "ck12": {
+          "n": 194,
+          "pp": 10.58,
+          "ci95": [
+           2.51,
+           18.74
+          ],
+          "p": 0.0135,
+          "wins": 98,
+          "losses": 81,
+          "ties": 15
+         },
+         "e2_ep1": {
+          "n": 194,
+          "pp": 2.78,
+          "ci95": [
+           -5.44,
+           11.18
+          ],
+          "p": 0.53,
+          "wins": 96,
+          "losses": 84,
+          "ties": 14
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 194,
+          "pp": 14.82,
+          "ci95": [
+           5.73,
+           24.31
+          ],
+          "p": 0.0025,
+          "wins": 94,
+          "losses": 41,
+          "ties": 59
+         },
+         "prompted": {
+          "n": 194,
+          "pp": 5.97,
+          "ci95": [
+           -4.27,
+           16.34
+          ],
+          "p": 0.2666,
+          "wins": 89,
+          "losses": 55,
+          "ties": 50
+         },
+         "ck12": {
+          "n": 194,
+          "pp": 11.47,
+          "ci95": [
+           1.89,
+           21.24
+          ],
+          "p": 0.0247,
+          "wins": 94,
+          "losses": 44,
+          "ties": 56
+         },
+         "e2_ep1": {
+          "n": 194,
+          "pp": 3.99,
+          "ci95": [
+           -5.58,
+           13.75
+          ],
+          "p": 0.4251,
+          "wins": 88,
+          "losses": 51,
+          "ties": 55
+         }
+        }
+       }
+      }
+     },
+     "family_escrow_fsm": {
+      "n": 50,
+      "arms": {
+       "base": {
+        "kill": 26.25,
+        "kill_ci95": [
+         20.33,
+         32.19
+        ],
+        "per_seed": [
+         28.08,
+         26.42,
+         24.25
+        ],
+        "valid": 34.7,
+        "compile": 79.3,
+        "first_file_passes": 7.3,
+        "no_code_turns": 0,
+        "mean_turns": 2.73
+       },
+       "prompted": {
+        "kill": 28.14,
+        "kill_ci95": [
+         21.75,
+         34.83
+        ],
+        "per_seed": [
+         34.33,
+         21.25,
+         28.83
+        ],
+        "valid": 33.3,
+        "compile": 86.0,
+        "first_file_passes": 6.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.74
+       },
+       "ck12": {
+        "kill": 29.44,
+        "kill_ci95": [
+         23.0,
+         35.81
+        ],
+        "per_seed": [
+         28.0,
+         33.17,
+         27.17
+        ],
+        "valid": 36.7,
+        "compile": 87.3,
+        "first_file_passes": 8.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.68
+       },
+       "e2_ep1": {
+        "kill": 37.97,
+        "kill_ci95": [
+         30.28,
+         45.92
+        ],
+        "per_seed": [
+         38.08,
+         44.0,
+         31.83
+        ],
+        "valid": 46.0,
+        "compile": 92.0,
+        "first_file_passes": 8.7,
+        "no_code_turns": 0,
+        "mean_turns": 2.67
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 78.17,
+        "kill_ci95": [
+         66.75,
+         88.42
+        ],
+        "valid": 80.0,
+        "compile": 98.0,
+        "first_file_passes": 42.0,
+        "no_code_turns": 0,
+        "mean_turns": 1.84,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 50,
+          "pp": 51.92,
+          "ci95": [
+           38.94,
+           64.11
+          ],
+          "p": 0.0001,
+          "wins": 40,
+          "losses": 7,
+          "ties": 3
+         },
+         "prompted": {
+          "n": 50,
+          "pp": 50.03,
+          "ci95": [
+           36.83,
+           62.03
+          ],
+          "p": 0.0001,
+          "wins": 40,
+          "losses": 7,
+          "ties": 3
+         },
+         "ck12": {
+          "n": 50,
+          "pp": 48.72,
+          "ci95": [
+           35.31,
+           61.58
+          ],
+          "p": 0.0001,
+          "wins": 40,
+          "losses": 8,
+          "ties": 2
+         },
+         "e2_ep1": {
+          "n": 50,
+          "pp": 40.19,
+          "ci95": [
+           26.5,
+           53.31
+          ],
+          "p": 0.0001,
+          "wins": 40,
+          "losses": 8,
+          "ties": 2
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 50,
+          "pp": 50.08,
+          "ci95": [
+           34.5,
+           65.0
+          ],
+          "p": 0.0001,
+          "wins": 40,
+          "losses": 4,
+          "ties": 6
+         },
+         "prompted": {
+          "n": 50,
+          "pp": 43.83,
+          "ci95": [
+           25.92,
+           61.08
+          ],
+          "p": 0.0001,
+          "wins": 40,
+          "losses": 6,
+          "ties": 4
+         },
+         "ck12": {
+          "n": 50,
+          "pp": 50.17,
+          "ci95": [
+           33.33,
+           66.33
+          ],
+          "p": 0.0001,
+          "wins": 40,
+          "losses": 5,
+          "ties": 5
+         },
+         "e2_ep1": {
+          "n": 50,
+          "pp": 40.08,
+          "ci95": [
+           22.42,
+           57.08
+          ],
+          "p": 0.0001,
+          "wins": 38,
+          "losses": 6,
+          "ties": 6
+         }
+        }
+       }
+      }
+     },
+     "family_fixed_point": {
+      "n": 44,
+      "arms": {
+       "base": {
+        "kill": 33.74,
+        "kill_ci95": [
+         25.73,
+         42.36
+        ],
+        "per_seed": [
+         32.29,
+         36.17,
+         32.77
+        ],
+        "valid": 35.6,
+        "compile": 86.4,
+        "first_file_passes": 6.1,
+        "no_code_turns": 0,
+        "mean_turns": 2.73
+       },
+       "prompted": {
+        "kill": 68.15,
+        "kill_ci95": [
+         60.51,
+         75.51
+        ],
+        "per_seed": [
+         75.76,
+         59.38,
+         69.32
+        ],
+        "valid": 69.7,
+        "compile": 93.9,
+        "first_file_passes": 28.8,
+        "no_code_turns": 1,
+        "mean_turns": 2.1
+       },
+       "ck12": {
+        "kill": 48.36,
+        "kill_ci95": [
+         40.56,
+         56.22
+        ],
+        "per_seed": [
+         47.54,
+         49.81,
+         47.73
+        ],
+        "valid": 50.8,
+        "compile": 85.6,
+        "first_file_passes": 18.2,
+        "no_code_turns": 0,
+        "mean_turns": 2.41
+       },
+       "e2_ep1": {
+        "kill": 58.14,
+        "kill_ci95": [
+         49.18,
+         66.79
+        ],
+        "per_seed": [
+         58.71,
+         60.98,
+         54.73
+        ],
+        "valid": 60.6,
+        "compile": 87.1,
+        "first_file_passes": 20.5,
+        "no_code_turns": 0,
+        "mean_turns": 2.27
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 22.73,
+        "kill_ci95": [
+         11.36,
+         36.36
+        ],
+        "valid": 22.7,
+        "compile": 90.9,
+        "first_file_passes": 2.3,
+        "no_code_turns": 0,
+        "mean_turns": 2.91,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 44,
+          "pp": -11.02,
+          "ci95": [
+           -24.21,
+           2.71
+          ],
+          "p": 0.1199,
+          "wins": 10,
+          "losses": 22,
+          "ties": 12
+         },
+         "prompted": {
+          "n": 44,
+          "pp": -45.42,
+          "ci95": [
+           -59.06,
+           -31.44
+          ],
+          "p": 0.0001,
+          "wins": 7,
+          "losses": 32,
+          "ties": 5
+         },
+         "ck12": {
+          "n": 44,
+          "pp": -25.63,
+          "ci95": [
+           -40.09,
+           -10.83
+          ],
+          "p": 0.002,
+          "wins": 9,
+          "losses": 31,
+          "ties": 4
+         },
+         "e2_ep1": {
+          "n": 44,
+          "pp": -35.42,
+          "ci95": [
+           -50.09,
+           -20.49
+          ],
+          "p": 0.0002,
+          "wins": 9,
+          "losses": 31,
+          "ties": 4
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 44,
+          "pp": -9.56,
+          "ci95": [
+           -27.27,
+           8.05
+          ],
+          "p": 0.336,
+          "wins": 8,
+          "losses": 11,
+          "ties": 25
+         },
+         "prompted": {
+          "n": 44,
+          "pp": -53.03,
+          "ci95": [
+           -68.75,
+           -37.41
+          ],
+          "p": 0.0001,
+          "wins": 1,
+          "losses": 25,
+          "ties": 18
+         },
+         "ck12": {
+          "n": 44,
+          "pp": -24.81,
+          "ci95": [
+           -44.32,
+           -4.92
+          ],
+          "p": 0.0245,
+          "wins": 8,
+          "losses": 18,
+          "ties": 18
+         },
+         "e2_ep1": {
+          "n": 44,
+          "pp": -35.98,
+          "ci95": [
+           -54.26,
+           -17.33
+          ],
+          "p": 0.0012,
+          "wins": 7,
+          "losses": 21,
+          "ties": 16
+         }
+        }
+       }
+      }
+     },
+     "family_interval_map": {
+      "n": 50,
+      "arms": {
+       "base": {
+        "kill": 36.25,
+        "kill_ci95": [
+         28.17,
+         44.53
+        ],
+        "per_seed": [
+         37.58,
+         40.0,
+         31.17
+        ],
+        "valid": 41.3,
+        "compile": 64.0,
+        "first_file_passes": 6.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.69
+       },
+       "prompted": {
+        "kill": 39.11,
+        "kill_ci95": [
+         31.5,
+         46.78
+        ],
+        "per_seed": [
+         46.25,
+         34.42,
+         36.67
+        ],
+        "valid": 45.3,
+        "compile": 72.0,
+        "first_file_passes": 2.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.77
+       },
+       "ck12": {
+        "kill": 43.31,
+        "kill_ci95": [
+         36.19,
+         50.44
+        ],
+        "per_seed": [
+         38.92,
+         45.5,
+         45.5
+        ],
+        "valid": 50.0,
+        "compile": 75.3,
+        "first_file_passes": 10.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.57
+       },
+       "e2_ep1": {
+        "kill": 46.78,
+        "kill_ci95": [
+         38.89,
+         54.72
+        ],
+        "per_seed": [
+         45.08,
+         42.75,
+         52.5
+        ],
+        "valid": 54.0,
+        "compile": 76.7,
+        "first_file_passes": 10.7,
+        "no_code_turns": 0,
+        "mean_turns": 2.52
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 29.58,
+        "kill_ci95": [
+         17.75,
+         43.33
+        ],
+        "valid": 30.0,
+        "compile": 82.0,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.86,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 50,
+          "pp": -6.67,
+          "ci95": [
+           -20.58,
+           7.78
+          ],
+          "p": 0.363,
+          "wins": 15,
+          "losses": 25,
+          "ties": 10
+         },
+         "prompted": {
+          "n": 50,
+          "pp": -9.53,
+          "ci95": [
+           -24.89,
+           6.67
+          ],
+          "p": 0.2488,
+          "wins": 15,
+          "losses": 28,
+          "ties": 7
+         },
+         "ck12": {
+          "n": 50,
+          "pp": -13.72,
+          "ci95": [
+           -29.33,
+           2.67
+          ],
+          "p": 0.1011,
+          "wins": 15,
+          "losses": 32,
+          "ties": 3
+         },
+         "e2_ep1": {
+          "n": 50,
+          "pp": -17.19,
+          "ci95": [
+           -31.89,
+           -1.86
+          ],
+          "p": 0.0325,
+          "wins": 15,
+          "losses": 29,
+          "ties": 6
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 50,
+          "pp": -8.0,
+          "ci95": [
+           -25.08,
+           8.75
+          ],
+          "p": 0.3579,
+          "wins": 14,
+          "losses": 14,
+          "ties": 22
+         },
+         "prompted": {
+          "n": 50,
+          "pp": -16.67,
+          "ci95": [
+           -36.58,
+           4.58
+          ],
+          "p": 0.1227,
+          "wins": 15,
+          "losses": 23,
+          "ties": 12
+         },
+         "ck12": {
+          "n": 50,
+          "pp": -9.33,
+          "ci95": [
+           -27.75,
+           9.58
+          ],
+          "p": 0.3488,
+          "wins": 14,
+          "losses": 17,
+          "ties": 19
+         },
+         "e2_ep1": {
+          "n": 50,
+          "pp": -15.5,
+          "ci95": [
+           -32.08,
+           1.08
+          ],
+          "p": 0.0798,
+          "wins": 15,
+          "losses": 17,
+          "ties": 18
+         }
+        }
+       }
+      }
+     },
+     "family_tally_vote": {
+      "n": 50,
+      "arms": {
+       "base": {
+        "kill": 38.72,
+        "kill_ci95": [
+         32.08,
+         45.5
+        ],
+        "per_seed": [
+         43.92,
+         47.67,
+         24.58
+        ],
+        "valid": 44.7,
+        "compile": 60.0,
+        "first_file_passes": 0.7,
+        "no_code_turns": 0,
+        "mean_turns": 2.87
+       },
+       "prompted": {
+        "kill": 35.89,
+        "kill_ci95": [
+         27.72,
+         44.33
+        ],
+        "per_seed": [
+         25.08,
+         41.67,
+         40.92
+        ],
+        "valid": 39.3,
+        "compile": 77.3,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.97
+       },
+       "ck12": {
+        "kill": 39.14,
+        "kill_ci95": [
+         31.72,
+         46.56
+        ],
+        "per_seed": [
+         42.25,
+         36.67,
+         38.5
+        ],
+        "valid": 44.7,
+        "compile": 66.0,
+        "first_file_passes": 2.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.82
+       },
+       "e2_ep1": {
+        "kill": 48.81,
+        "kill_ci95": [
+         40.58,
+         57.11
+        ],
+        "per_seed": [
+         45.17,
+         51.67,
+         49.58
+        ],
+        "valid": 55.3,
+        "compile": 76.0,
+        "first_file_passes": 3.3,
+        "no_code_turns": 2,
+        "mean_turns": 2.74
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 67.75,
+        "kill_ci95": [
+         53.83,
+         79.83
+        ],
+        "valid": 68.0,
+        "compile": 86.0,
+        "first_file_passes": 20.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.4,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 50,
+          "pp": 29.03,
+          "ci95": [
+           15.39,
+           42.14
+          ],
+          "p": 0.0001,
+          "wins": 34,
+          "losses": 14,
+          "ties": 2
+         },
+         "prompted": {
+          "n": 50,
+          "pp": 31.86,
+          "ci95": [
+           17.31,
+           46.36
+          ],
+          "p": 0.0004,
+          "wins": 34,
+          "losses": 11,
+          "ties": 5
+         },
+         "ck12": {
+          "n": 50,
+          "pp": 28.61,
+          "ci95": [
+           15.92,
+           40.75
+          ],
+          "p": 0.0002,
+          "wins": 34,
+          "losses": 10,
+          "ties": 6
+         },
+         "e2_ep1": {
+          "n": 50,
+          "pp": 18.94,
+          "ci95": [
+           3.64,
+           33.67
+          ],
+          "p": 0.0178,
+          "wins": 32,
+          "losses": 16,
+          "ties": 2
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 50,
+          "pp": 23.83,
+          "ci95": [
+           3.58,
+           43.42
+          ],
+          "p": 0.0283,
+          "wins": 32,
+          "losses": 12,
+          "ties": 6
+         },
+         "prompted": {
+          "n": 50,
+          "pp": 42.67,
+          "ci95": [
+           28.5,
+           56.83
+          ],
+          "p": 0.0001,
+          "wins": 33,
+          "losses": 1,
+          "ties": 16
+         },
+         "ck12": {
+          "n": 50,
+          "pp": 25.5,
+          "ci95": [
+           10.0,
+           40.42
+          ],
+          "p": 0.0021,
+          "wins": 32,
+          "losses": 4,
+          "ties": 14
+         },
+         "e2_ep1": {
+          "n": 50,
+          "pp": 22.58,
+          "ci95": [
+           4.67,
+           39.75
+          ],
+          "p": 0.0123,
+          "wins": 28,
+          "losses": 7,
+          "ties": 15
+         }
+        }
+       }
+      }
+     }
+    },
+    "pilot": {
+     "deepseek-v4-pro-0813__reasoning-default": {
+      "api_model": "deepseek/deepseek-v4-pro-0813",
+      "settings": {
+       "temperature": 0.6,
+       "max_tokens": 16384,
+       "max_turns": 3,
+       "mutants": 24,
+       "extra_body": {},
+       "workers": 6,
+       "grade_jobs": 4
+      },
+      "n": 6,
+      "kill": 81.25,
+      "valid": 83.3,
+      "compile": 100.0,
+      "first_file_passes": 0.0,
+      "no_code_turns": 1,
+      "mean_turns": 2.17,
+      "arms_same_contracts": {
+       "base": 32.18,
+       "prompted": 40.28,
+       "ck12": 18.98,
+       "e2_ep1": 39.58
+      },
+      "usage": {
+       "episodes_logged": 6,
+       "episodes_infra_failed": 0,
+       "calls": 13,
+       "prompt_tokens": 49265,
+       "completion_tokens": 156156,
+       "reasoning_tokens": 102989,
+       "cached_tokens": 11520,
+       "cost_usd": 0.7071,
+       "cost_per_episode_usd": 0.1179,
+       "finish": {
+        "stop": 9,
+        "length": 4
+       },
+       "rejected_requests": 0,
+       "turns_without_code": 1,
+       "served_models": {
+        "deepseek/deepseek-v4-pro-0813": 13
+       }
+      },
+      "main_run_same_contracts": {
+       "n": 6,
+       "main_kill": 65.97,
+       "pilot_kill": 81.25
+      }
+     },
+     "gemini-4-hydrogen__reasoning-default": {
+      "api_model": "google/gemini-4-hydrogen",
+      "settings": {
+       "temperature": 0.6,
+       "max_tokens": 16384,
+       "max_turns": 3,
+       "mutants": 24,
+       "extra_body": {},
+       "workers": 6,
+       "grade_jobs": 4
+      },
+      "n": 6,
+      "kill": 100.0,
+      "valid": 100.0,
+      "compile": 100.0,
+      "first_file_passes": 50.0,
+      "no_code_turns": 0,
+      "mean_turns": 1.83,
+      "arms_same_contracts": {
+       "base": 32.18,
+       "prompted": 40.28,
+       "ck12": 18.98,
+       "e2_ep1": 39.58
+      },
+      "usage": {
+       "episodes_logged": 6,
+       "episodes_infra_failed": 0,
+       "calls": 11,
+       "prompt_tokens": 65786,
+       "completion_tokens": 138470,
+       "reasoning_tokens": 59694,
+       "cached_tokens": 16108,
+       "cost_usd": 1.1142,
+       "cost_per_episode_usd": 0.1857,
+       "finish": {
+        "stop": 9,
+        "length": 2
+       },
+       "rejected_requests": 0,
+       "turns_without_code": 0,
+       "served_models": {
+        "google/gemini-4-hydrogen": 11
+       }
+      }
+     },
+     "gpt-6.2-astra-pro__reasoning-default": {
+      "api_model": "openai/gpt-6.2-astra-pro",
+      "settings": {
+       "temperature": 0.6,
+       "max_tokens": 16384,
+       "max_turns": 3,
+       "mutants": 24,
+       "extra_body": {},
+       "workers": 1,
+       "grade_jobs": 4
+      },
+      "n": 1,
+      "kill": 100.0,
+      "valid": 100.0,
+      "compile": 100.0,
+      "first_file_passes": 0.0,
+      "no_code_turns": 0,
+      "mean_turns": 2,
+      "arms_same_contracts": {
+       "base": 25.0,
+       "prompted": 27.78,
+       "ck12": 0.0,
+       "e2_ep1": 0.0
+      },
+      "usage": {
+       "episodes_logged": 1,
+       "episodes_infra_failed": 0,
+       "calls": 2,
+       "prompt_tokens": 28091,
+       "completion_tokens": 10564,
+       "reasoning_tokens": 544,
+       "cached_tokens": 8450,
+       "cost_usd": 0.5878,
+       "cost_per_episode_usd": 0.5878,
+       "finish": {
+        "stop": 2
+       },
+       "rejected_requests": 0,
+       "turns_without_code": 0,
+       "served_models": {
+        "openai/gpt-6.2-astra-pro": 2
+       }
+      }
+     },
+     "qwen4-max__reasoning-default": {
+      "api_model": "qwen/qwen4-max",
+      "settings": {
+       "temperature": 0.6,
+       "max_tokens": 16384,
+       "max_turns": 3,
+       "mutants": 24,
+       "extra_body": {},
+       "workers": 6,
+       "grade_jobs": 4
+      },
+      "n": 6,
+      "kill": 50.0,
+      "valid": 50.0,
+      "compile": 83.3,
+      "first_file_passes": 0.0,
+      "no_code_turns": 2,
+      "mean_turns": 2.83,
+      "arms_same_contracts": {
+       "base": 32.18,
+       "prompted": 40.28,
+       "ck12": 18.98,
+       "e2_ep1": 39.58
+      },
+      "usage": {
+       "episodes_logged": 6,
+       "episodes_infra_failed": 0,
+       "calls": 17,
+       "prompt_tokens": 81731,
+       "completion_tokens": 227824,
+       "reasoning_tokens": 130872,
+       "cached_tokens": 25344,
+       "cost_usd": 1.0561,
+       "cost_per_episode_usd": 0.176,
+       "finish": {
+        "length": 9,
+        "stop": 8
+       },
+       "rejected_requests": 0,
+       "turns_without_code": 2,
+       "served_models": {
+        "qwen/qwen4-max": 17
+       }
+      }
+     },
+     "qwen4-max__reasoning-off": {
+      "api_model": "qwen/qwen4-max",
+      "settings": {
+       "temperature": 0.6,
+       "max_tokens": 16384,
+       "max_turns": 3,
+       "mutants": 24,
+       "extra_body": {
+        "reasoning": {
+         "enabled": false
+        }
+       },
+       "workers": 6,
+       "grade_jobs": 3
+      },
+      "n": 3,
+      "kill": 100.0,
+      "valid": 100.0,
+      "compile": 100.0,
+      "first_file_passes": 100.0,
+      "no_code_turns": 0,
+      "mean_turns": 1,
+      "arms_same_contracts": {
+       "base": 48.15,
+       "prompted": 52.78,
+       "ck12": 20.37,
+       "e2_ep1": 72.69
+      },
+      "usage": {
+       "episodes_logged": 3,
+       "episodes_infra_failed": 0,
+       "calls": 3,
+       "prompt_tokens": 4013,
+       "completion_tokens": 19026,
+       "reasoning_tokens": 0,
+       "cached_tokens": 512,
+       "cost_usd": 0.0864,
+       "cost_per_episode_usd": 0.0288,
+       "finish": {
+        "stop": 3
+       },
+       "rejected_requests": 0,
+       "turns_without_code": 0,
+       "served_models": {
+        "qwen/qwen4-max": 3
+       }
+      }
+     }
+    }
+   },
+   "stageF": {
+    "targets": 84,
+    "models": {
+     "deepseek-v4-pro-0813": {
+      "api_model": "deepseek/deepseek-v4-pro-0813",
+      "scored": 84,
+      "complete": true,
+      "settings": {
+       "temperature": 0.6,
+       "max_tokens": 16384,
+       "max_turns": 3,
+       "mutants": 24,
+       "extra_body": {
+        "reasoning": {
+         "enabled": false
+        }
+       },
+       "workers": 6,
+       "grade_jobs": 3
+      },
+      "usage": {
+       "episodes_logged": 84,
+       "episodes_infra_failed": 0,
+       "calls": 228,
+       "prompt_tokens": 1793899,
+       "completion_tokens": 1263139,
+       "reasoning_tokens": 0,
+       "cached_tokens": 1052222,
+       "cost_usd": 6.3652,
+       "cost_per_episode_usd": 0.0758,
+       "finish": {
+        "stop": 207,
+        "length": 19,
+        "error": 2
+       },
+       "rejected_requests": 0,
+       "turns_without_code": 0,
+       "served_models": {
+        "deepseek/deepseek-v4-pro-0813": 228
+       }
+      }
+     }
+    },
+    "coverage": {
+     "contracts_in_set": 84,
+     "covered_by_every_model": 84,
+     "complete": true
+    },
+    "arms_on_whole_set": {
+     "all": {
+      "base": {
+       "kill": 6.13,
+       "kill_ci95": [
+        3.04,
+        9.78
+       ],
+       "per_seed": [
+        5.8,
+        7.38,
+        5.2
+       ],
+       "valid": 9.1,
+       "compile": 37.3,
+       "first_file_passes": 0.8,
+       "no_code_turns": 3,
+       "mean_turns": 2.94
+      },
+      "prompted": {
+       "kill": 10.48,
+       "kill_ci95": [
+        5.78,
+        15.77
+       ],
+       "per_seed": [
+        13.1,
+        8.04,
+        10.3
+       ],
+       "valid": 13.5,
+       "compile": 38.5,
+       "first_file_passes": 3.6,
+       "no_code_turns": 0,
+       "mean_turns": 2.88
+      },
+      "ck12": {
+       "kill": 6.45,
+       "kill_ci95": [
+        3.48,
+        9.98
+       ],
+       "per_seed": [
+        6.33,
+        6.24,
+        6.78
+       ],
+       "valid": 9.5,
+       "compile": 37.3,
+       "first_file_passes": 2.8,
+       "no_code_turns": 1,
+       "mean_turns": 2.92
+      },
+      "e2_ep1": {
+       "kill": 14.65,
+       "kill_ci95": [
+        9.7,
+        20.25
+       ],
+       "per_seed": [
+        14.24,
+        15.04,
+        14.68
+       ],
+       "valid": 18.7,
+       "compile": 48.4,
+       "first_file_passes": 4.8,
+       "no_code_turns": 4,
+       "mean_turns": 2.83
+      }
+     },
+     "real_third_party": {
+      "base": {
+       "kill": 4.88,
+       "kill_ci95": [
+        2.05,
+        8.56
+       ],
+       "per_seed": [
+        3.94,
+        6.93,
+        3.77
+       ],
+       "valid": 8.0,
+       "compile": 33.3,
+       "first_file_passes": 0.0,
+       "no_code_turns": 3,
+       "mean_turns": 2.96
+      },
+      "prompted": {
+       "kill": 7.28,
+       "kill_ci95": [
+        3.42,
+        11.83
+       ],
+       "per_seed": [
+        10.18,
+        5.62,
+        6.04
+       ],
+       "valid": 9.8,
+       "compile": 32.4,
+       "first_file_passes": 0.9,
+       "no_code_turns": 0,
+       "mean_turns": 2.94
+      },
+      "ck12": {
+       "kill": 4.35,
+       "kill_ci95": [
+        2.11,
+        6.85
+       ],
+       "per_seed": [
+        4.87,
+        3.6,
+        4.59
+       ],
+       "valid": 7.1,
+       "compile": 32.9,
+       "first_file_passes": 2.2,
+       "no_code_turns": 1,
+       "mean_turns": 2.94
+      },
+      "e2_ep1": {
+       "kill": 11.26,
+       "kill_ci95": [
+        6.74,
+        16.42
+       ],
+       "per_seed": [
+        9.83,
+        12.13,
+        11.83
+       ],
+       "valid": 15.1,
+       "compile": 43.6,
+       "first_file_passes": 3.1,
+       "no_code_turns": 4,
+       "mean_turns": 2.88
+      }
+     }
+    },
+    "subsets": {
+     "all": {
+      "n": 84,
+      "arms": {
+       "base": {
+        "kill": 6.13,
+        "kill_ci95": [
+         3.04,
+         9.78
+        ],
+        "per_seed": [
+         5.8,
+         7.38,
+         5.2
+        ],
+        "valid": 9.1,
+        "compile": 37.3,
+        "first_file_passes": 0.8,
+        "no_code_turns": 3,
+        "mean_turns": 2.94
+       },
+       "prompted": {
+        "kill": 10.48,
+        "kill_ci95": [
+         5.78,
+         15.77
+        ],
+        "per_seed": [
+         13.1,
+         8.04,
+         10.3
+        ],
+        "valid": 13.5,
+        "compile": 38.5,
+        "first_file_passes": 3.6,
+        "no_code_turns": 0,
+        "mean_turns": 2.88
+       },
+       "ck12": {
+        "kill": 6.45,
+        "kill_ci95": [
+         3.48,
+         9.98
+        ],
+        "per_seed": [
+         6.33,
+         6.24,
+         6.78
+        ],
+        "valid": 9.5,
+        "compile": 37.3,
+        "first_file_passes": 2.8,
+        "no_code_turns": 1,
+        "mean_turns": 2.92
+       },
+       "e2_ep1": {
+        "kill": 14.65,
+        "kill_ci95": [
+         9.7,
+         20.25
+        ],
+        "per_seed": [
+         14.24,
+         15.04,
+         14.68
+        ],
+        "valid": 18.7,
+        "compile": 48.4,
+        "first_file_passes": 4.8,
+        "no_code_turns": 4,
+        "mean_turns": 2.83
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 24.22,
+        "kill_ci95": [
+         15.6,
+         33.23
+        ],
+        "valid": 27.4,
+        "compile": 64.3,
+        "first_file_passes": 8.3,
+        "no_code_turns": 0,
+        "mean_turns": 2.71,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 84,
+          "pp": 18.09,
+          "ci95": [
+           10.25,
+           26.41
+          ],
+          "p": 0.0002,
+          "wins": 21,
+          "losses": 8,
+          "ties": 55
+         },
+         "prompted": {
+          "n": 84,
+          "pp": 13.74,
+          "ci95": [
+           4.73,
+           23.25
+          ],
+          "p": 0.005,
+          "wins": 22,
+          "losses": 11,
+          "ties": 51
+         },
+         "ck12": {
+          "n": 84,
+          "pp": 17.77,
+          "ci95": [
+           9.5,
+           26.51
+          ],
+          "p": 0.0003,
+          "wins": 21,
+          "losses": 10,
+          "ties": 53
+         },
+         "e2_ep1": {
+          "n": 84,
+          "pp": 9.57,
+          "ci95": [
+           1.39,
+           18.13
+          ],
+          "p": 0.0255,
+          "wins": 20,
+          "losses": 18,
+          "ties": 46
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 84,
+          "pp": 18.42,
+          "ci95": [
+           9.43,
+           27.64
+          ],
+          "p": 0.0003,
+          "wins": 20,
+          "losses": 3,
+          "ties": 61
+         },
+         "prompted": {
+          "n": 84,
+          "pp": 11.12,
+          "ci95": [
+           1.24,
+           21.45
+          ],
+          "p": 0.0329,
+          "wins": 18,
+          "losses": 8,
+          "ties": 58
+         },
+         "ck12": {
+          "n": 84,
+          "pp": 17.89,
+          "ci95": [
+           8.86,
+           27.39
+          ],
+          "p": 0.0004,
+          "wins": 20,
+          "losses": 5,
+          "ties": 59
+         },
+         "e2_ep1": {
+          "n": 84,
+          "pp": 9.98,
+          "ci95": [
+           0.67,
+           19.48
+          ],
+          "p": 0.0403,
+          "wins": 17,
+          "losses": 8,
+          "ties": 59
+         }
+        }
+       }
+      }
+     },
+     "real_third_party": {
+      "n": 75,
+      "arms": {
+       "base": {
+        "kill": 4.88,
+        "kill_ci95": [
+         2.05,
+         8.56
+        ],
+        "per_seed": [
+         3.94,
+         6.93,
+         3.77
+        ],
+        "valid": 8.0,
+        "compile": 33.3,
+        "first_file_passes": 0.0,
+        "no_code_turns": 3,
+        "mean_turns": 2.96
+       },
+       "prompted": {
+        "kill": 7.28,
+        "kill_ci95": [
+         3.42,
+         11.83
+        ],
+        "per_seed": [
+         10.18,
+         5.62,
+         6.04
+        ],
+        "valid": 9.8,
+        "compile": 32.4,
+        "first_file_passes": 0.9,
+        "no_code_turns": 0,
+        "mean_turns": 2.94
+       },
+       "ck12": {
+        "kill": 4.35,
+        "kill_ci95": [
+         2.11,
+         6.85
+        ],
+        "per_seed": [
+         4.87,
+         3.6,
+         4.59
+        ],
+        "valid": 7.1,
+        "compile": 32.9,
+        "first_file_passes": 2.2,
+        "no_code_turns": 1,
+        "mean_turns": 2.94
+       },
+       "e2_ep1": {
+        "kill": 11.26,
+        "kill_ci95": [
+         6.74,
+         16.42
+        ],
+        "per_seed": [
+         9.83,
+         12.13,
+         11.83
+        ],
+        "valid": 15.1,
+        "compile": 43.6,
+        "first_file_passes": 3.1,
+        "no_code_turns": 4,
+        "mean_turns": 2.88
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 20.51,
+        "kill_ci95": [
+         12.3,
+         29.82
+        ],
+        "valid": 24.0,
+        "compile": 61.3,
+        "first_file_passes": 8.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.76,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 75,
+          "pp": 15.63,
+          "ci95": [
+           8.3,
+           23.98
+          ],
+          "p": 0.0004,
+          "wins": 16,
+          "losses": 6,
+          "ties": 53
+         },
+         "prompted": {
+          "n": 75,
+          "pp": 13.24,
+          "ci95": [
+           4.54,
+           22.72
+          ],
+          "p": 0.0047,
+          "wins": 17,
+          "losses": 9,
+          "ties": 49
+         },
+         "ck12": {
+          "n": 75,
+          "pp": 16.16,
+          "ci95": [
+           8.38,
+           24.95
+          ],
+          "p": 0.0003,
+          "wins": 17,
+          "losses": 6,
+          "ties": 52
+         },
+         "e2_ep1": {
+          "n": 75,
+          "pp": 9.25,
+          "ci95": [
+           1.29,
+           17.85
+          ],
+          "p": 0.0349,
+          "wins": 16,
+          "losses": 15,
+          "ties": 44
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 75,
+          "pp": 16.57,
+          "ci95": [
+           8.39,
+           25.67
+          ],
+          "p": 0.0003,
+          "wins": 15,
+          "losses": 2,
+          "ties": 58
+         },
+         "prompted": {
+          "n": 75,
+          "pp": 10.34,
+          "ci95": [
+           0.68,
+           20.48
+          ],
+          "p": 0.0431,
+          "wins": 14,
+          "losses": 6,
+          "ties": 55
+         },
+         "ck12": {
+          "n": 75,
+          "pp": 15.64,
+          "ci95": [
+           7.2,
+           25.09
+          ],
+          "p": 0.0011,
+          "wins": 16,
+          "losses": 3,
+          "ties": 56
+         },
+         "e2_ep1": {
+          "n": 75,
+          "pp": 10.68,
+          "ci95": [
+           1.76,
+           20.14
+          ],
+          "p": 0.0266,
+          "wins": 15,
+          "losses": 6,
+          "ties": 54
+         }
+        }
+       }
+      }
+     },
+     "family_openzeppelin": {
+      "n": 45,
+      "arms": {
+       "base": {
+        "kill": 6.31,
+        "kill_ci95": [
+         2.1,
+         11.95
+        ],
+        "per_seed": [
+         3.23,
+         11.56,
+         4.15
+        ],
+        "valid": 9.6,
+        "compile": 28.1,
+        "first_file_passes": 0.0,
+        "no_code_turns": 3,
+        "mean_turns": 2.95
+       },
+       "prompted": {
+        "kill": 11.33,
+        "kill_ci95": [
+         5.11,
+         18.51
+        ],
+        "per_seed": [
+         14.55,
+         9.36,
+         10.07
+        ],
+        "valid": 14.8,
+        "compile": 32.6,
+        "first_file_passes": 1.5,
+        "no_code_turns": 0,
+        "mean_turns": 2.91
+       },
+       "ck12": {
+        "kill": 5.34,
+        "kill_ci95": [
+         2.19,
+         8.92
+        ],
+        "per_seed": [
+         6.27,
+         4.05,
+         5.71
+        ],
+        "valid": 9.6,
+        "compile": 31.1,
+        "first_file_passes": 3.0,
+        "no_code_turns": 1,
+        "mean_turns": 2.91
+       },
+       "e2_ep1": {
+        "kill": 13.29,
+        "kill_ci95": [
+         6.55,
+         21.3
+        ],
+        "per_seed": [
+         11.8,
+         14.47,
+         13.6
+        ],
+        "valid": 17.8,
+        "compile": 45.9,
+        "first_file_passes": 3.7,
+        "no_code_turns": 3,
+        "mean_turns": 2.85
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 20.76,
+        "kill_ci95": [
+         10.12,
+         32.51
+        ],
+        "valid": 22.2,
+        "compile": 60.0,
+        "first_file_passes": 8.9,
+        "no_code_turns": 0,
+        "mean_turns": 2.73,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 45,
+          "pp": 14.45,
+          "ci95": [
+           4.86,
+           25.07
+          ],
+          "p": 0.0061,
+          "wins": 9,
+          "losses": 5,
+          "ties": 31
+         },
+         "prompted": {
+          "n": 45,
+          "pp": 9.44,
+          "ci95": [
+           -2.17,
+           21.54
+          ],
+          "p": 0.1276,
+          "wins": 10,
+          "losses": 7,
+          "ties": 28
+         },
+         "ck12": {
+          "n": 45,
+          "pp": 15.42,
+          "ci95": [
+           5.14,
+           26.65
+          ],
+          "p": 0.0055,
+          "wins": 10,
+          "losses": 5,
+          "ties": 30
+         },
+         "e2_ep1": {
+          "n": 45,
+          "pp": 7.47,
+          "ci95": [
+           -3.31,
+           18.95
+          ],
+          "p": 0.2031,
+          "wins": 9,
+          "losses": 9,
+          "ties": 27
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 45,
+          "pp": 17.53,
+          "ci95": [
+           6.87,
+           29.18
+          ],
+          "p": 0.0032,
+          "wins": 9,
+          "losses": 1,
+          "ties": 35
+         },
+         "prompted": {
+          "n": 45,
+          "pp": 6.21,
+          "ci95": [
+           -6.58,
+           19.25
+          ],
+          "p": 0.3421,
+          "wins": 7,
+          "losses": 4,
+          "ties": 34
+         },
+         "ck12": {
+          "n": 45,
+          "pp": 14.5,
+          "ci95": [
+           2.43,
+           27.16
+          ],
+          "p": 0.0256,
+          "wins": 9,
+          "losses": 3,
+          "ties": 33
+         },
+         "e2_ep1": {
+          "n": 45,
+          "pp": 8.97,
+          "ci95": [
+           -3.01,
+           21.06
+          ],
+          "p": 0.1651,
+          "wins": 8,
+          "losses": 4,
+          "ties": 33
+         }
+        }
+       }
+      }
+     },
+     "family_real_bugs": {
+      "n": 2,
+      "arms": {
+       "base": {
+        "kill": 0.0,
+        "kill_ci95": [
+         0.0,
+         0.0
+        ],
+        "per_seed": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "valid": 0.0,
+        "compile": 66.7,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 3
+       },
+       "prompted": {
+        "kill": 12.5,
+        "kill_ci95": [
+         0.0,
+         25.0
+        ],
+        "per_seed": [
+         0.0,
+         0.0,
+         37.5
+        ],
+        "valid": 16.7,
+        "compile": 100.0,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 3
+       },
+       "ck12": {
+        "kill": 4.17,
+        "kill_ci95": [
+         0.0,
+         8.33
+        ],
+        "per_seed": [
+         0.0,
+         0.0,
+         12.5
+        ],
+        "valid": 16.7,
+        "compile": 66.7,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 3
+       },
+       "e2_ep1": {
+        "kill": 0.0,
+        "kill_ci95": [
+         0.0,
+         0.0
+        ],
+        "per_seed": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "valid": 0.0,
+        "compile": 66.7,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 3
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 50.0,
+        "kill_ci95": [
+         0.0,
+         100.0
+        ],
+        "valid": 50.0,
+        "compile": 100.0,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.5,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 2,
+          "pp": 50.0,
+          "ci95": [
+           0.0,
+           100.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+         },
+         "prompted": {
+          "n": 2,
+          "pp": 37.5,
+          "ci95": [
+           0.0,
+           75.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+         },
+         "ck12": {
+          "n": 2,
+          "pp": 45.83,
+          "ci95": [
+           -8.33,
+           100.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 1,
+          "ties": 0
+         },
+         "e2_ep1": {
+          "n": 2,
+          "pp": 50.0,
+          "ci95": [
+           0.0,
+           100.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 2,
+          "pp": 50.0,
+          "ci95": [
+           0.0,
+           100.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+         },
+         "prompted": {
+          "n": 2,
+          "pp": 50.0,
+          "ci95": [
+           0.0,
+           100.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+         },
+         "ck12": {
+          "n": 2,
+          "pp": 50.0,
+          "ci95": [
+           0.0,
+           100.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+         },
+         "e2_ep1": {
+          "n": 2,
+          "pp": 50.0,
+          "ci95": [
+           0.0,
+           100.0
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 0,
+          "ties": 1
+         }
+        }
+       }
+      }
+     },
+     "family_solady": {
+      "n": 18,
+      "arms": {
+       "base": {
+        "kill": 1.16,
+        "kill_ci95": [
+         0.0,
+         3.47
+        ],
+        "per_seed": [
+         3.47,
+         0.0,
+         0.0
+        ],
+        "valid": 5.6,
+        "compile": 38.9,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.98
+       },
+       "prompted": {
+        "kill": 1.62,
+        "kill_ci95": [
+         0.0,
+         4.86
+        ],
+        "per_seed": [
+         4.86,
+         0.0,
+         0.0
+        ],
+        "valid": 1.9,
+        "compile": 35.2,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 3
+       },
+       "ck12": {
+        "kill": 1.62,
+        "kill_ci95": [
+         0.0,
+         4.86
+        ],
+        "per_seed": [
+         0.0,
+         0.0,
+         4.86
+        ],
+        "valid": 1.9,
+        "compile": 27.8,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 3
+       },
+       "e2_ep1": {
+        "kill": 8.23,
+        "kill_ci95": [
+         2.84,
+         14.15
+        ],
+        "per_seed": [
+         6.85,
+         5.56,
+         12.27
+        ],
+        "valid": 11.1,
+        "compile": 38.9,
+        "first_file_passes": 1.9,
+        "no_code_turns": 0,
+        "mean_turns": 2.93
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 6.94,
+        "kill_ci95": [
+         0.0,
+         19.44
+        ],
+        "valid": 16.7,
+        "compile": 50.0,
+        "first_file_passes": 5.6,
+        "no_code_turns": 0,
+        "mean_turns": 2.89,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 18,
+          "pp": 5.79,
+          "ci95": [
+           -2.31,
+           18.29
+          ],
+          "p": 0.4965,
+          "wins": 2,
+          "losses": 1,
+          "ties": 15
+         },
+         "prompted": {
+          "n": 18,
+          "pp": 5.32,
+          "ci95": [
+           -3.24,
+           18.06
+          ],
+          "p": 0.7477,
+          "wins": 2,
+          "losses": 1,
+          "ties": 15
+         },
+         "ck12": {
+          "n": 18,
+          "pp": 5.32,
+          "ci95": [
+           -3.24,
+           18.06
+          ],
+          "p": 0.7477,
+          "wins": 2,
+          "losses": 1,
+          "ties": 15
+         },
+         "e2_ep1": {
+          "n": 18,
+          "pp": -1.28,
+          "ci95": [
+           -10.31,
+           9.81
+          ],
+          "p": 0.8422,
+          "wins": 2,
+          "losses": 5,
+          "ties": 11
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 18,
+          "pp": 3.47,
+          "ci95": [
+           -8.33,
+           18.06
+          ],
+          "p": 0.7477,
+          "wins": 2,
+          "losses": 1,
+          "ties": 15
+         },
+         "prompted": {
+          "n": 18,
+          "pp": 2.08,
+          "ci95": [
+           -13.19,
+           18.06
+          ],
+          "p": 0.7477,
+          "wins": 2,
+          "losses": 1,
+          "ties": 15
+         },
+         "ck12": {
+          "n": 18,
+          "pp": 6.94,
+          "ci95": [
+           0.0,
+           19.44
+          ],
+          "p": 0.4965,
+          "wins": 2,
+          "losses": 0,
+          "ties": 16
+         },
+         "e2_ep1": {
+          "n": 18,
+          "pp": 0.09,
+          "ci95": [
+           -14.17,
+           15.56
+          ],
+          "p": 1.0,
+          "wins": 2,
+          "losses": 2,
+          "ties": 14
+         }
+        }
+       }
+      }
+     },
+     "family_solmate": {
+      "n": 12,
+      "arms": {
+       "base": {
+        "kill": 5.09,
+        "kill_ci95": [
+         0.0,
+         12.62
+        ],
+        "per_seed": [
+         7.29,
+         0.0,
+         7.99
+        ],
+        "valid": 5.6,
+        "compile": 44.4,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.97
+       },
+       "prompted": {
+        "kill": 0.58,
+        "kill_ci95": [
+         0.0,
+         1.74
+        ],
+        "per_seed": [
+         1.74,
+         0.0,
+         0.0
+        ],
+        "valid": 2.8,
+        "compile": 27.8,
+        "first_file_passes": 0.0,
+        "no_code_turns": 0,
+        "mean_turns": 2.97
+       },
+       "ck12": {
+        "kill": 4.75,
+        "kill_ci95": [
+         0.0,
+         11.81
+        ],
+        "per_seed": [
+         6.94,
+         7.29,
+         0.0
+        ],
+        "valid": 5.6,
+        "compile": 47.2,
+        "first_file_passes": 2.8,
+        "no_code_turns": 0,
+        "mean_turns": 2.94
+       },
+       "e2_ep1": {
+        "kill": 8.22,
+        "kill_ci95": [
+         0.0,
+         18.52
+        ],
+        "per_seed": [
+         6.94,
+         13.19,
+         4.51
+        ],
+        "valid": 11.1,
+        "compile": 41.7,
+        "first_file_passes": 2.8,
+        "no_code_turns": 1,
+        "mean_turns": 2.94
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 39.93,
+        "kill_ci95": [
+         15.62,
+         65.28
+        ],
+        "valid": 41.7,
+        "compile": 83.3,
+        "first_file_passes": 8.3,
+        "no_code_turns": 0,
+        "mean_turns": 2.67,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 12,
+          "pp": 34.84,
+          "ci95": [
+           11.34,
+           59.14
+          ],
+          "p": 0.0623,
+          "wins": 5,
+          "losses": 0,
+          "ties": 7
+         },
+         "prompted": {
+          "n": 12,
+          "pp": 39.35,
+          "ci95": [
+           14.35,
+           64.93
+          ],
+          "p": 0.0623,
+          "wins": 5,
+          "losses": 1,
+          "ties": 6
+         },
+         "ck12": {
+          "n": 12,
+          "pp": 35.19,
+          "ci95": [
+           12.04,
+           59.49
+          ],
+          "p": 0.0623,
+          "wins": 5,
+          "losses": 0,
+          "ties": 7
+         },
+         "e2_ep1": {
+          "n": 12,
+          "pp": 31.71,
+          "ci95": [
+           8.22,
+           55.79
+          ],
+          "p": 0.0623,
+          "wins": 5,
+          "losses": 1,
+          "ties": 6
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 12,
+          "pp": 32.64,
+          "ci95": [
+           8.33,
+           57.64
+          ],
+          "p": 0.1245,
+          "wins": 4,
+          "losses": 0,
+          "ties": 8
+         },
+         "prompted": {
+          "n": 12,
+          "pp": 38.19,
+          "ci95": [
+           11.46,
+           64.58
+          ],
+          "p": 0.0623,
+          "wins": 5,
+          "losses": 1,
+          "ties": 6
+         },
+         "ck12": {
+          "n": 12,
+          "pp": 32.99,
+          "ci95": [
+           8.68,
+           57.29
+          ],
+          "p": 0.0623,
+          "wins": 5,
+          "losses": 0,
+          "ties": 7
+         },
+         "e2_ep1": {
+          "n": 12,
+          "pp": 32.99,
+          "ci95": [
+           8.68,
+           57.29
+          ],
+          "p": 0.0623,
+          "wins": 5,
+          "losses": 0,
+          "ties": 7
+         }
+        }
+       }
+      }
+     },
+     "family_synth_b": {
+      "n": 7,
+      "arms": {
+       "base": {
+        "kill": 21.23,
+        "kill_ci95": [
+         5.16,
+         38.1
+        ],
+        "per_seed": [
+         27.38,
+         14.29,
+         22.02
+        ],
+        "valid": 23.8,
+        "compile": 71.4,
+        "first_file_passes": 9.5,
+        "no_code_turns": 0,
+        "mean_turns": 2.71
+       },
+       "prompted": {
+        "kill": 44.25,
+        "kill_ci95": [
+         14.29,
+         72.82
+        ],
+        "per_seed": [
+         48.21,
+         36.31,
+         48.21
+        ],
+        "valid": 52.4,
+        "compile": 85.7,
+        "first_file_passes": 33.3,
+        "no_code_turns": 0,
+        "mean_turns": 2.19
+       },
+       "ck12": {
+        "kill": 29.56,
+        "kill_ci95": [
+         9.13,
+         56.15
+        ],
+        "per_seed": [
+         23.81,
+         36.31,
+         28.57
+        ],
+        "valid": 33.3,
+        "compile": 76.2,
+        "first_file_passes": 9.5,
+        "no_code_turns": 0,
+        "mean_turns": 2.71
+       },
+       "e2_ep1": {
+        "kill": 55.16,
+        "kill_ci95": [
+         32.34,
+         74.6
+        ],
+        "per_seed": [
+         65.48,
+         50.6,
+         49.4
+        ],
+        "valid": 61.9,
+        "compile": 95.2,
+        "first_file_passes": 23.8,
+        "no_code_turns": 0,
+        "mean_turns": 2.24
+       }
+      },
+      "models": {
+       "deepseek-v4-pro-0813": {
+        "kill": 56.55,
+        "kill_ci95": [
+         14.29,
+         85.71
+        ],
+        "valid": 57.1,
+        "compile": 85.7,
+        "first_file_passes": 14.3,
+        "no_code_turns": 0,
+        "mean_turns": 2.29,
+        "vs_arm_3seed_mean": {
+         "base": {
+          "n": 7,
+          "pp": 35.32,
+          "ci95": [
+           -2.58,
+           72.62
+          ],
+          "p": 0.1866,
+          "wins": 4,
+          "losses": 2,
+          "ties": 1
+         },
+         "prompted": {
+          "n": 7,
+          "pp": 12.3,
+          "ci95": [
+           -40.28,
+           62.3
+          ],
+          "p": 0.7187,
+          "wins": 4,
+          "losses": 2,
+          "ties": 1
+         },
+         "ck12": {
+          "n": 7,
+          "pp": 26.98,
+          "ci95": [
+           -13.89,
+           70.44
+          ],
+          "p": 0.3108,
+          "wins": 3,
+          "losses": 3,
+          "ties": 1
+         },
+         "e2_ep1": {
+          "n": 7,
+          "pp": 1.39,
+          "ci95": [
+           -33.93,
+           34.72
+          ],
+          "p": 0.9368,
+          "wins": 3,
+          "losses": 3,
+          "ties": 1
+         }
+        },
+        "vs_arm_seed0": {
+         "base": {
+          "n": 7,
+          "pp": 29.17,
+          "ci95": [
+           -27.38,
+           72.62
+          ],
+          "p": 0.379,
+          "wins": 4,
+          "losses": 1,
+          "ties": 2
+         },
+         "prompted": {
+          "n": 7,
+          "pp": 8.33,
+          "ci95": [
+           -43.45,
+           60.12
+          ],
+          "p": 0.8146,
+          "wins": 3,
+          "losses": 2,
+          "ties": 2
+         },
+         "ck12": {
+          "n": 7,
+          "pp": 32.74,
+          "ci95": [
+           -14.29,
+           76.19
+          ],
+          "p": 0.249,
+          "wins": 3,
+          "losses": 2,
+          "ties": 2
+         },
+         "e2_ep1": {
+          "n": 7,
+          "pp": -8.93,
+          "ci95": [
+           -51.79,
+           33.93
+          ],
+          "p": 1.0,
+          "wins": 1,
+          "losses": 2,
+          "ties": 4
+         }
+        }
+       }
+      }
+     }
+    },
+    "pilot": {}
+   }
+  }
  }
 }

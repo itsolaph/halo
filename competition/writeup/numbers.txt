@@ -206,4 +206,109 @@ audits (post-hoc, not pre-registered; scripts and outputs in selfdistill/audit/)
       ck12      32.9 -> 7.1 -> 6.2 | 4.35 | 61.2  final stages {"no_code": 1, "guard": 6, "compile": 144, "pass": 58, "graded": 16}
       e2_ep1    43.6 -> 15.1 -> 14.7 | 11.26 | 74.5  final stages {"no_code": 4, "guard": 5, "compile": 118, "pass": 64, "graded": 34}
 
+prompted arms on the default split (unseen_families, 111 contracts x seeds [0, 1, 2]; follow-up, not pre-registered; selfdistill/stageC/defaultsplit_prompt/)
+   base    kill  32.04 per seed [32.7, 26.5, 36.94]  passing suite 36.64  compiles 71.17  first turn valid 4.5
+   tuned   kill  55.19 per seed [53.34, 57.17, 55.07]  passing suite 60.66  compiles 86.19  first turn valid 13.51
+   pbase   kill  42.29 per seed [46.32, 40.05, 40.5]  passing suite 46.25  compiles 84.38  first turn valid 10.21
+   ptuned  kill  48.86 per seed [46.25, 50.68, 49.66]  passing suite 53.15  compiles 86.79  first turn valid 11.41
+   pbase-base     kill +10.25 pp  CI +2.80..+17.72  contracts better/worse 62/34 | passing suite +9.61 pp  CI +1.50..+17.72
+   tuned-base     kill +23.15 pp  CI +16.73..+29.68  contracts better/worse 78/25 | passing suite +24.02 pp  CI +16.82..+31.23
+   ptuned-base    kill +16.82 pp  CI +9.56..+24.00  contracts better/worse 69/25 | passing suite +16.52 pp  CI +8.41..+24.32
+   ptuned-tuned   kill  -6.33 pp  CI -13.09..+0.21  contracts better/worse 43/52 | passing suite -7.51 pp  CI -15.02..-0.30
+   tuned-pbase    kill +12.90 pp  CI +6.34..+19.42  contracts better/worse 59/34 | passing suite +14.41 pp  CI +7.21..+21.62
+   ptuned-pbase   kill  +6.57 pp  CI -0.60..+13.61  contracts better/worse 54/38 | passing suite +6.91 pp  CI -0.90..+14.71
+
+frontier API baseline (post-hoc, not pre-registered; selfdistill/frontier/): frontier models: one decoding seed (0); our arms: decoding seeds 0/1/2. Claude not run.
+   gate2a deepseek-v4-pro-0813: scored 194/194, $14.777 ($0.0762 per episode), reasoning tokens 0, settings {"temperature": 0.6, "max_tokens": 16384, "max_turns": 3, "mutants": 24, "extra_body": {"reasoning": {"enabled": false}}, "workers": 8, "grade_jobs": 3}, by endpoint {"nous": {"episodes": 194, "calls": 483, "cost_usd": 14.777}}
+   gate2a / all (n=194): ours {"base": 33.74, "prompted": 42.04, "ck12": 39.81, "e2_ep1": 47.61}
+      deepseek-v4-pro-0813 kill 50.39 CI [43.64, 57.24], passing suite 51.0, compiles 89.2, first file passes 16.5
+      minus base (3-seed mean)           +16.65 pp  CI +9.05..+24.29  p=0.0001  wins/losses/ties 99/68/27
+      minus prompted (3-seed mean)        +8.35 pp  CI -0.31..+17.24  p=0.0657  wins/losses/ties 96/78/20
+      minus ck12 (3-seed mean)           +10.58 pp  CI +2.51..+18.74  p=0.0135  wins/losses/ties 98/81/15
+      minus e2_ep1 (3-seed mean)          +2.78 pp  CI -5.44..+11.18  p=0.53  wins/losses/ties 96/84/14
+      minus e2_ep1 (seed 0)               +3.99 pp  CI -5.58..+13.75  p=0.4251  wins/losses/ties 88/51/55
+   gate2a / family_escrow_fsm (n=50): ours {"base": 26.25, "prompted": 28.14, "ck12": 29.44, "e2_ep1": 37.97}
+      deepseek-v4-pro-0813 kill 78.17 CI [66.75, 88.42], passing suite 80.0, compiles 98.0, first file passes 42.0
+      minus base (3-seed mean)           +51.92 pp  CI +38.94..+64.11  p=0.0001  wins/losses/ties 40/7/3
+      minus prompted (3-seed mean)       +50.03 pp  CI +36.83..+62.03  p=0.0001  wins/losses/ties 40/7/3
+      minus ck12 (3-seed mean)           +48.72 pp  CI +35.31..+61.58  p=0.0001  wins/losses/ties 40/8/2
+      minus e2_ep1 (3-seed mean)         +40.19 pp  CI +26.50..+53.31  p=0.0001  wins/losses/ties 40/8/2
+      minus e2_ep1 (seed 0)              +40.08 pp  CI +22.42..+57.08  p=0.0001  wins/losses/ties 38/6/6
+   gate2a / family_fixed_point (n=44): ours {"base": 33.74, "prompted": 68.15, "ck12": 48.36, "e2_ep1": 58.14}
+      deepseek-v4-pro-0813 kill 22.73 CI [11.36, 36.36], passing suite 22.7, compiles 90.9, first file passes 2.3
+      minus base (3-seed mean)           -11.02 pp  CI -24.21..+2.71  p=0.1199  wins/losses/ties 10/22/12
+      minus prompted (3-seed mean)       -45.42 pp  CI -59.06..-31.44  p=0.0001  wins/losses/ties 7/32/5
+      minus ck12 (3-seed mean)           -25.63 pp  CI -40.09..-10.83  p=0.002  wins/losses/ties 9/31/4
+      minus e2_ep1 (3-seed mean)         -35.42 pp  CI -50.09..-20.49  p=0.0002  wins/losses/ties 9/31/4
+      minus e2_ep1 (seed 0)              -35.98 pp  CI -54.26..-17.33  p=0.0012  wins/losses/ties 7/21/16
+   gate2a / family_interval_map (n=50): ours {"base": 36.25, "prompted": 39.11, "ck12": 43.31, "e2_ep1": 46.78}
+      deepseek-v4-pro-0813 kill 29.58 CI [17.75, 43.33], passing suite 30.0, compiles 82.0, first file passes 0.0
+      minus base (3-seed mean)            -6.67 pp  CI -20.58..+7.78  p=0.363  wins/losses/ties 15/25/10
+      minus prompted (3-seed mean)        -9.53 pp  CI -24.89..+6.67  p=0.2488  wins/losses/ties 15/28/7
+      minus ck12 (3-seed mean)           -13.72 pp  CI -29.33..+2.67  p=0.1011  wins/losses/ties 15/32/3
+      minus e2_ep1 (3-seed mean)         -17.19 pp  CI -31.89..-1.86  p=0.0325  wins/losses/ties 15/29/6
+      minus e2_ep1 (seed 0)              -15.50 pp  CI -32.08..+1.08  p=0.0798  wins/losses/ties 15/17/18
+   gate2a / family_tally_vote (n=50): ours {"base": 38.72, "prompted": 35.89, "ck12": 39.14, "e2_ep1": 48.81}
+      deepseek-v4-pro-0813 kill 67.75 CI [53.83, 79.83], passing suite 68.0, compiles 86.0, first file passes 20.0
+      minus base (3-seed mean)           +29.03 pp  CI +15.39..+42.14  p=0.0001  wins/losses/ties 34/14/2
+      minus prompted (3-seed mean)       +31.86 pp  CI +17.31..+46.36  p=0.0004  wins/losses/ties 34/11/5
+      minus ck12 (3-seed mean)           +28.61 pp  CI +15.92..+40.75  p=0.0002  wins/losses/ties 34/10/6
+      minus e2_ep1 (3-seed mean)         +18.94 pp  CI +3.64..+33.67  p=0.0178  wins/losses/ties 32/16/2
+      minus e2_ep1 (seed 0)              +22.58 pp  CI +4.67..+39.75  p=0.0123  wins/losses/ties 28/7/15
+   gate2a pilot deepseek-v4-pro-0813__reasoning-default: n=6 kill 81.25 (main run, same contracts: 65.97; ours same contracts {"base": 32.18, "prompted": 40.28, "ck12": 18.98, "e2_ep1": 39.58}), $0.7071
+   gate2a pilot gemini-4-hydrogen__reasoning-default: n=6 kill 100.0 (main run, same contracts: None; ours same contracts {"base": 32.18, "prompted": 40.28, "ck12": 18.98, "e2_ep1": 39.58}), $1.1142
+   gate2a pilot gpt-6.2-astra-pro__reasoning-default: n=1 kill 100.0 (main run, same contracts: None; ours same contracts {"base": 25.0, "prompted": 27.78, "ck12": 0.0, "e2_ep1": 0.0}), $0.5878
+   gate2a pilot qwen4-max__reasoning-default: n=6 kill 50.0 (main run, same contracts: None; ours same contracts {"base": 32.18, "prompted": 40.28, "ck12": 18.98, "e2_ep1": 39.58}), $1.0561
+   gate2a pilot qwen4-max__reasoning-off: n=3 kill 100.0 (main run, same contracts: None; ours same contracts {"base": 48.15, "prompted": 52.78, "ck12": 20.37, "e2_ep1": 72.69}), $0.0864
+   stageF deepseek-v4-pro-0813: scored 84/84, $6.3652 ($0.0758 per episode), reasoning tokens 0, settings {"temperature": 0.6, "max_tokens": 16384, "max_turns": 3, "mutants": 24, "extra_body": {"reasoning": {"enabled": false}}, "workers": 6, "grade_jobs": 3}
+   stageF / all (n=84): ours {"base": 6.13, "prompted": 10.48, "ck12": 6.45, "e2_ep1": 14.65}
+      deepseek-v4-pro-0813 kill 24.22 CI [15.6, 33.23], passing suite 27.4, compiles 64.3, first file passes 8.3
+      minus base (3-seed mean)           +18.09 pp  CI +10.25..+26.41  p=0.0002  wins/losses/ties 21/8/55
+      minus prompted (3-seed mean)       +13.74 pp  CI +4.73..+23.25  p=0.005  wins/losses/ties 22/11/51
+      minus ck12 (3-seed mean)           +17.77 pp  CI +9.50..+26.51  p=0.0003  wins/losses/ties 21/10/53
+      minus e2_ep1 (3-seed mean)          +9.57 pp  CI +1.39..+18.13  p=0.0255  wins/losses/ties 20/18/46
+      minus e2_ep1 (seed 0)               +9.98 pp  CI +0.67..+19.48  p=0.0403  wins/losses/ties 17/8/59
+   stageF / real_third_party (n=75): ours {"base": 4.88, "prompted": 7.28, "ck12": 4.35, "e2_ep1": 11.26}
+      deepseek-v4-pro-0813 kill 20.51 CI [12.3, 29.82], passing suite 24.0, compiles 61.3, first file passes 8.0
+      minus base (3-seed mean)           +15.63 pp  CI +8.30..+23.98  p=0.0004  wins/losses/ties 16/6/53
+      minus prompted (3-seed mean)       +13.24 pp  CI +4.54..+22.72  p=0.0047  wins/losses/ties 17/9/49
+      minus ck12 (3-seed mean)           +16.16 pp  CI +8.38..+24.95  p=0.0003  wins/losses/ties 17/6/52
+      minus e2_ep1 (3-seed mean)          +9.25 pp  CI +1.29..+17.85  p=0.0349  wins/losses/ties 16/15/44
+      minus e2_ep1 (seed 0)              +10.68 pp  CI +1.76..+20.14  p=0.0266  wins/losses/ties 15/6/54
+   stageF / family_openzeppelin (n=45): ours {"base": 6.31, "prompted": 11.33, "ck12": 5.34, "e2_ep1": 13.29}
+      deepseek-v4-pro-0813 kill 20.76 CI [10.12, 32.51], passing suite 22.2, compiles 60.0, first file passes 8.9
+      minus base (3-seed mean)           +14.45 pp  CI +4.86..+25.07  p=0.0061  wins/losses/ties 9/5/31
+      minus prompted (3-seed mean)        +9.44 pp  CI -2.17..+21.54  p=0.1276  wins/losses/ties 10/7/28
+      minus ck12 (3-seed mean)           +15.42 pp  CI +5.14..+26.65  p=0.0055  wins/losses/ties 10/5/30
+      minus e2_ep1 (3-seed mean)          +7.47 pp  CI -3.31..+18.95  p=0.2031  wins/losses/ties 9/9/27
+      minus e2_ep1 (seed 0)               +8.97 pp  CI -3.01..+21.06  p=0.1651  wins/losses/ties 8/4/33
+   stageF / family_real_bugs (n=2): ours {"base": 0.0, "prompted": 12.5, "ck12": 4.17, "e2_ep1": 0.0}
+      deepseek-v4-pro-0813 kill 50.0 CI [0.0, 100.0], passing suite 50.0, compiles 100.0, first file passes 0.0
+      minus base (3-seed mean)           +50.00 pp  CI +0.00..+100.00  p=1.0  wins/losses/ties 1/0/1
+      minus prompted (3-seed mean)       +37.50 pp  CI +0.00..+75.00  p=1.0  wins/losses/ties 1/0/1
+      minus ck12 (3-seed mean)           +45.83 pp  CI -8.33..+100.00  p=1.0  wins/losses/ties 1/1/0
+      minus e2_ep1 (3-seed mean)         +50.00 pp  CI +0.00..+100.00  p=1.0  wins/losses/ties 1/0/1
+      minus e2_ep1 (seed 0)              +50.00 pp  CI +0.00..+100.00  p=1.0  wins/losses/ties 1/0/1
+   stageF / family_solady (n=18): ours {"base": 1.16, "prompted": 1.62, "ck12": 1.62, "e2_ep1": 8.23}
+      deepseek-v4-pro-0813 kill 6.94 CI [0.0, 19.44], passing suite 16.7, compiles 50.0, first file passes 5.6
+      minus base (3-seed mean)            +5.79 pp  CI -2.31..+18.29  p=0.4965  wins/losses/ties 2/1/15
+      minus prompted (3-seed mean)        +5.32 pp  CI -3.24..+18.06  p=0.7477  wins/losses/ties 2/1/15
+      minus ck12 (3-seed mean)            +5.32 pp  CI -3.24..+18.06  p=0.7477  wins/losses/ties 2/1/15
+      minus e2_ep1 (3-seed mean)          -1.28 pp  CI -10.31..+9.81  p=0.8422  wins/losses/ties 2/5/11
+      minus e2_ep1 (seed 0)               +0.09 pp  CI -14.17..+15.56  p=1.0  wins/losses/ties 2/2/14
+   stageF / family_solmate (n=12): ours {"base": 5.09, "prompted": 0.58, "ck12": 4.75, "e2_ep1": 8.22}
+      deepseek-v4-pro-0813 kill 39.93 CI [15.62, 65.28], passing suite 41.7, compiles 83.3, first file passes 8.3
+      minus base (3-seed mean)           +34.84 pp  CI +11.34..+59.14  p=0.0623  wins/losses/ties 5/0/7
+      minus prompted (3-seed mean)       +39.35 pp  CI +14.35..+64.93  p=0.0623  wins/losses/ties 5/1/6
+      minus ck12 (3-seed mean)           +35.19 pp  CI +12.04..+59.49  p=0.0623  wins/losses/ties 5/0/7
+      minus e2_ep1 (3-seed mean)         +31.71 pp  CI +8.22..+55.79  p=0.0623  wins/losses/ties 5/1/6
+      minus e2_ep1 (seed 0)              +32.99 pp  CI +8.68..+57.29  p=0.0623  wins/losses/ties 5/0/7
+   stageF / family_synth_b (n=7): ours {"base": 21.23, "prompted": 44.25, "ck12": 29.56, "e2_ep1": 55.16}
+      deepseek-v4-pro-0813 kill 56.55 CI [14.29, 85.71], passing suite 57.1, compiles 85.7, first file passes 14.3
+      minus base (3-seed mean)           +35.32 pp  CI -2.58..+72.62  p=0.1866  wins/losses/ties 4/2/1
+      minus prompted (3-seed mean)       +12.30 pp  CI -40.28..+62.30  p=0.7187  wins/losses/ties 4/2/1
+      minus ck12 (3-seed mean)           +26.98 pp  CI -13.89..+70.44  p=0.3108  wins/losses/ties 3/3/1
+      minus e2_ep1 (3-seed mean)          +1.39 pp  CI -33.93..+34.72  p=0.9368  wins/losses/ties 3/3/1
+      minus e2_ep1 (seed 0)               -8.93 pp  CI -51.79..+33.93  p=1.0  wins/losses/ties 1/2/4
+
 wrote writeup/numbers.json

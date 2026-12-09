@@ -415,6 +415,55 @@ def main():
                     print(f"      {arm:<9} {f['compiled_pct']} -> {f['passes_original_pct']} -> {f['kills_ge1_pct']} | {f['kill_pct']}"
                           f" | {f['kill_pct_when_passing']}  final stages {json.dumps(f['final_stage_counts'])}")
 
+    def diff_line(name, c):
+        return (f"      {name:<34} {c['pp']:+6.2f} pp  CI {c['ci95'][0]:+.2f}..{c['ci95'][1]:+.2f}  p={c['p']}"
+                + (f"  wins/losses/ties {c['wins']}/{c['losses']}/{c['ties']}" if "wins" in c else ""))
+
+    # ---- prompted arms on the judges' default split (follow-up, not pre-registered) ------------------------------
+    # selfdistill/stageC/defaultsplit_prompt/summary.json is written by score_defaultsplit_prompt.py from the stored
+    # rows of four clean-room arms (unseen_families, 111 contracts x decoding seeds 0-2). Copied here unchanged.
+    DP = os.path.join(ROOT, "selfdistill", "stageC", "defaultsplit_prompt", "summary.json")
+    if os.path.exists(DP):
+        d = json.load(open(DP))
+        N["defaultsplit_prompt"] = d
+        print(f"\nprompted arms on the default split (unseen_families, {d['n_contracts']} contracts x seeds {d['seeds']};"
+              " follow-up, not pre-registered; selfdistill/stageC/defaultsplit_prompt/)")
+        for arm, x in d["arms"].items():
+            print(f"   {arm:<7} kill {x['kill']['mean']:6.2f} per seed {x['kill']['per_seed']}  passing suite {x['valid']['mean']}"
+                  f"  compiles {x['compile']['mean']}  first turn valid {x['first_turn_valid']['mean']}")
+        for k, c in d["paired"].items():
+            v = c["valid_diff"]
+            print(f"   {k:<14} kill {c['diff_pp']:+6.2f} pp  CI {c['ci95'][0]:+.2f}..{c['ci95'][1]:+.2f}"
+                  f"  contracts better/worse {c['contracts_better']}/{c['contracts_worse']}"
+                  f" | passing suite {v['diff_pp']:+.2f} pp  CI {v['ci95'][0]:+.2f}..{v['ci95'][1]:+.2f}")
+
+    # ---- frontier API baseline (post-hoc, not pre-registered) ------------------------------------------------------
+    # selfdistill/frontier/frontier_result.json is written by score_frontier.py from the frontier model's rows (one
+    # decoding seed) and our arms' stored rows (mean of seeds 0-2, and seed 0 alone). Copied here unchanged.
+    FR = os.path.join(ROOT, "selfdistill", "frontier", "frontier_result.json")
+    if os.path.exists(FR):
+        fr = json.load(open(FR))
+        N["frontier"] = fr
+        print("\nfrontier API baseline (post-hoc, not pre-registered; selfdistill/frontier/):", fr["note"])
+        for set_name, s in fr["sets"].items():
+            for m, x in s["models"].items():
+                u = x["usage"] or {}
+                print(f"   {set_name} {m}: scored {x['scored']}/{s['targets']}, ${u.get('cost_usd')} (${u.get('cost_per_episode_usd')}"
+                      f" per episode), reasoning tokens {u.get('reasoning_tokens')}, settings {json.dumps(x['settings'])}"
+                      + (f", by endpoint {json.dumps(u['by_api'])}" if u.get("by_api") else ""))
+            for sub, r in s["subsets"].items():
+                print(f"   {set_name} / {sub} (n={r['n']}): ours", json.dumps({a: x["kill"] for a, x in r["arms"].items()}))
+                for m, x in r["models"].items():
+                    print(f"      {m} kill {x['kill']} CI {x['kill_ci95']}, passing suite {x['valid']}, compiles {x['compile']},"
+                          f" first file passes {x['first_file_passes']}")
+                    for arm, c in x["vs_arm_3seed_mean"].items():
+                        print(diff_line(f"minus {arm} (3-seed mean)", c))
+                    print(diff_line("minus e2_ep1 (seed 0)", x["vs_arm_seed0"]["e2_ep1"]))
+            for k, x in s["pilot"].items():
+                mr = x.get("main_run_same_contracts") or {}
+                print(f"   {set_name} pilot {k}: n={x['n']} kill {x['kill']} (main run, same contracts: {mr.get('main_kill')};"
+                      f" ours same contracts {json.dumps(x['arms_same_contracts'])}), ${x['usage']['cost_usd']}")
+
     json.dump(N, open(os.path.join(ROOT, "writeup", "numbers.json"), "w"), indent=1)
     print("\nwrote writeup/numbers.json")
 
