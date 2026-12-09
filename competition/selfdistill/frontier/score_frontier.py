@@ -81,13 +81,25 @@ def usage(set_dir):
         for k in ("prompt_tokens", "completion_tokens", "reasoning_tokens", "cached_tokens"):
             tot[k] += c.get(k, 0) or 0
     ok = [e for e in eps if e["status"] == "ok"]
-    return {"episodes_logged": len(eps), "episodes_infra_failed": len(eps) - len(ok), "calls": len(calls), **tot,
-            "cost_usd": round(sum(e["cost"] for e in eps), 4),
-            "cost_per_episode_usd": round(sum(e["cost"] for e in ok) / len(ok), 4) if ok else None,
-            "finish": dict(collections.Counter(str(c.get("finish")) for c in calls)),
-            "rejected_requests": sum(1 for c in calls if c.get("rejected")),
-            "turns_without_code": sum(1 for c in calls if not c.get("has_code")),
-            "served_models": dict(collections.Counter(str(c.get("served_model")) for c in calls))}
+    out = {"episodes_logged": len(eps), "episodes_infra_failed": len(eps) - len(ok), "calls": len(calls), **tot,
+           "cost_usd": round(sum(e["cost"] for e in eps), 4),
+           "cost_per_episode_usd": round(sum(e["cost"] for e in ok) / len(ok), 4) if ok else None,
+           "finish": dict(collections.Counter(str(c.get("finish")) for c in calls)),
+           "rejected_requests": sum(1 for c in calls if c.get("rejected")),
+           "turns_without_code": sum(1 for c in calls if not c.get("has_code")),
+           "served_models": dict(collections.Counter(str(c.get("served_model")) for c in calls))}
+    if any("api" in c for c in calls):
+        # which endpoint served each call (run_frontier.py --fallback-base-url); calls logged before the runner
+        # recorded it had only the primary endpoint, the Nous API
+        api = lambda x: x.get("api") or "nous"  # noqa: E731
+        out["by_api"] = {k: {"episodes": sum(1 for e in eps if api(e) == k),
+                             "calls": sum(1 for c in calls if api(c) == k),
+                             "cost_usd": round(sum(c.get("cost") or 0 for c in calls if api(c) == k), 4)}
+                         for k in sorted({api(e) for e in eps} | {api(c) for c in calls})}
+        ups = collections.Counter(str(c.get("upstream_provider")) for c in calls if c.get("upstream_provider"))
+        if ups:
+            out["upstream_providers"] = dict(ups)
+    return out
 
 
 def score_subset(models, arms, tids):
@@ -229,6 +241,9 @@ def main():
             print(f"{set_name:7s} {m:24s} scored {x['scored']:3d}/{sres['targets']}  ${u.get('cost_usd', 0):7.3f}"
                   f" (${u.get('cost_per_episode_usd')}/ep)  calls {u.get('calls', 0):4d}  in {u.get('prompt_tokens', 0):>9,d}"
                   f"  out {u.get('completion_tokens', 0):>9,d}  reasoning {u.get('reasoning_tokens', 0):>7,d}  finish {u.get('finish')}")
+            if u.get("by_api"):
+                print(f"{'':7s} {'':24s} by endpoint {json.dumps(u['by_api'])}"
+                      + (f"  upstream {json.dumps(u['upstream_providers'])}" if u.get("upstream_providers") else ""))
 
 
 if __name__ == "__main__":

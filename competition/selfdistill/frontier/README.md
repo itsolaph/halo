@@ -27,6 +27,11 @@ main runs no grade timed out (`grades.jsonl`).
 - The client calls a hosted OpenAI-compatible API (the Nous inference API, `https://inference-api.nousresearch.com/v1`)
   instead of a local vLLM server, and logs every call's tokens, finish reason and the gateway's reported cost
   (`usage.jsonl`).
+- Fallback endpoint. For the last 65 Gate 2A episodes the runner also had OpenRouter (`https://openrouter.ai/api/v1`,
+  same slug, same request body) as a fallback, to be used only after 3 balance errors in a row from Nous. It never
+  fired: all 194 Gate 2A and 84 Stage F episodes ran on Nous. The 65 resumed episodes and their calls record the
+  endpoint in an `api` field (`"nous"` on every one); rows written before that have no field and had no fallback
+  configured. `summary.json` gives `episodes_by_api` and `cost_usd_by_api`.
 - Infrastructure errors (HTTP 429/5xx, timeouts, broken responses) are retried with backoff instead of being scored
   as a turn without code. No episode of the main runs failed this way.
 - A run stops starting episodes when its budget would be exceeded. Every model walks one fixed random order of the
@@ -42,35 +47,38 @@ main runs no grade timed out (`grades.jsonl`).
 
 ## Results
 
-Spend: $19.34 logged by the gateway (main runs $15.79, pilots $3.55), plus a few cents of one-call probes, against a $20 cap. With that cap only one model could cover both sets, so DeepSeek V4 Pro (`deepseek/deepseek-v4-pro-0813`; the lowest input price of the four, $0.30 per million tokens, and multi-turn episodes are input-heavy) ran the main runs with reasoning off: all 84 Stage F targets and 129 of the 194 Gate 2A contracts, where the budget stop ended the run. Those contracts are the first ones of the fixed random order, and every Gate 2A comparison below pairs on exactly them, so the arm numbers in that table differ slightly from the 194-contract ones (base 33.74, prompted 42.04, ck12 39.81, e2_ep1 47.61). GPT-6.2 Astra Pro, Gemini 4 Hydrogen and Qwen4 Max only have pilot episodes (below). Claude was not run.
+Spend: $24.69 logged by the gateway (main runs $21.14, pilots $3.55), plus a few cents of one-call probes. The first budget was a $20 cap, and with it only one model could cover both sets, so DeepSeek V4 Pro (`deepseek/deepseek-v4-pro-0813`; the lowest input price of the four, $0.30 per million tokens, and multi-turn episodes are input-heavy) ran the main runs with reasoning off: all 84 Stage F targets, and the first 129 of the 194 Gate 2A contracts before the budget stop ($9.42). A separate $6 budget then finished the other 65 Gate 2A contracts with the same settings, the same target order and the same endpoint ($5.36), so Gate 2A covers all 194 pre-registered contracts and the arm numbers below are the published 194-contract ones. GPT-6.2 Astra Pro, Gemini 4 Hydrogen and Qwen4 Max only have pilot episodes (below). Claude was not run.
 
 Kill % is the mean per-episode kill rate (0 when the suite fails on the original contract), with a bootstrap 95% CI over contracts. The paired columns give DeepSeek minus the arm per contract: bootstrap 95% CI, sign-flip permutation p and wins/losses/ties, against the arm's 3-seed mean and against its seed-0 run.
 
-### Gate 2A, the 129 contracts DeepSeek covered
+### Gate 2A, all 194 contracts
 
 | Arm or model | kill % [95% CI] | valid % | first file passes % | mean turns |
 |---|---|---|---|---|
-| base, 3-seed mean | 34.18 [29.52, 38.85] | 39.8 | 5.7 | 2.73 |
-| prompted, 3-seed mean | 43.95 [38.78, 48.98] | 48.3 | 9.3 | 2.66 |
-| ck12, 3-seed mean | 39.28 [34.81, 43.69] | 44.7 | 10.1 | 2.63 |
-| e2_ep1 (ours), 3-seed mean | 46.72 [41.55, 51.74] | 53.0 | 10.3 | 2.57 |
-| DeepSeek V4 Pro, seed 0 | **49.71** [41.21, 58.24] | 50.4 | 14.0 | 2.52 |
+| base, 3-seed mean | 33.74 [30.06, 37.47] | 39.2 | 5.0 | 2.75 |
+| prompted, 3-seed mean | 42.04 [37.75, 46.28] | 46.2 | 8.6 | 2.66 |
+| ck12, 3-seed mean | 39.81 [36.09, 43.42] | 45.4 | 9.3 | 2.63 |
+| e2_ep1 (ours), 3-seed mean | 47.61 [43.43, 51.75] | 53.8 | 10.5 | 2.56 |
+| DeepSeek V4 Pro, seed 0 | **50.39** [43.64, 57.24] | 51.0 | 16.5 | 2.49 |
 
 | DeepSeek minus | vs 3-seed mean: pp [95% CI], p, W/L/T | vs seed 0: pp [95% CI], p, W/L/T |
 |---|---|---|
-| base | +15.53 [6.56, 24.63], p 0.001, 65/44/20 | +12.63 [1.84, 23.45], p 0.0254, 62/25/42 |
-| prompted | +5.76 [-5.08, 16.87], p 0.3016, 65/54/10 | +3.97 [-8.30, 16.54], p 0.5387, 60/37/32 |
-| ck12 | +10.43 [0.28, 20.52], p 0.0493, 65/53/11 | +9.59 [-2.20, 21.61], p 0.1239, 62/31/36 |
-| e2_ep1 (ours) | +2.99 [-7.18, 13.28], p 0.5666, 63/55/11 | +0.03 [-11.92, 12.08], p 1.0, 57/37/35 |
+| base | +16.65 [9.05, 24.29], p 0.0001, 99/68/27 | +14.82 [5.73, 24.31], p 0.0025, 94/41/59 |
+| prompted | +8.35 [-0.31, 17.24], p 0.0657, 96/78/20 | +5.97 [-4.27, 16.34], p 0.2666, 89/55/50 |
+| ck12 | +10.58 [2.51, 18.74], p 0.0135, 98/81/15 | +11.47 [1.89, 21.24], p 0.0247, 94/44/56 |
+| e2_ep1 (ours) | +2.78 [-5.44, 11.18], p 0.53, 96/84/14 | +3.99 [-5.58, 13.75], p 0.4251, 88/51/55 |
 
 By generator family (kill %, 3-seed means for the arms):
 
 | Family | n | base | prompted | ck12 | e2_ep1 | DeepSeek | DeepSeek minus e2_ep1 (3-seed) |
 |---|---|---|---|---|---|---|---|
-| escrow_fsm | 33 | 28.28 | 28.32 | 28.54 | 36.57 | 73.61 | +37.04 [21.68, 51.73] |
-| fixed_point | 31 | 34.77 | 68.28 | 46.82 | 56.99 | 19.35 | -37.63 [-54.21, -20.21] |
-| interval_map | 33 | 35.40 | 42.21 | 45.50 | 44.49 | 32.95 | -11.53 [-30.85, 8.75] |
-| tally_vote | 32 | 38.45 | 38.28 | 36.63 | 49.52 | 71.74 | +22.22 [3.47, 40.54] |
+| escrow_fsm | 50 | 26.25 | 28.14 | 29.44 | 37.97 | 78.17 | +40.19 [26.50, 53.31] |
+| fixed_point | 44 | 33.74 | 68.15 | 48.36 | 58.14 | 22.73 | -35.42 [-50.09, -20.49] |
+| interval_map | 50 | 36.25 | 39.11 | 43.31 | 46.78 | 29.58 | -17.19 [-31.89, -1.86] |
+| tally_vote | 50 | 38.72 | 35.89 | 39.14 | 48.81 | 67.75 | +18.94 [3.64, 33.67] |
+
+The first 129 contracts alone (the part before the budget stop, reported earlier) gave DeepSeek 49.71 against 46.72
+for e2_ep1, +2.99 [-7.18, 13.28]. The last 65 moved the gap by 0.2 points.
 
 ### Stage F, all 84 targets
 
@@ -120,7 +128,7 @@ Stage F by family (kill %):
 
 | Set | episodes | calls | prompt tokens (cached) | completion tokens | reasoning tokens | calls at the 16,384 cap | retried API errors | cost | per episode |
 |---|---|---|---|---|---|---|---|---|---|
-| Gate 2A | 129 | 325 | 2,195,486 (1,330,252) | 1,906,473 | 0 | 17 | 3 | $9.42 | $0.073 |
+| Gate 2A | 194 | 483 | 3,404,649 (1,959,552) | 2,982,310 | 0 | 36 | 12 | $14.78 | $0.076 |
 | Stage F | 84 | 228 | 1,793,899 (1,052,222) | 1,263,139 | 0 | 19 | 2 | $6.37 | $0.076 |
 
 ### Pilots (Gate 2A, first contracts of the same order; descriptive only)
@@ -137,18 +145,20 @@ Stage F by family (kill %):
 
 - One decoding seed (0) per frontier model against three for our arms, so the frontier CIs cover contract sampling
   only. Our arms' seed-to-seed spread on all 194 Gate 2A contracts is 3.1 pp for e2_ep1 and 9.6 pp for base.
-- Coverage: DeepSeek is the only model on the full sets, and on Gate 2A it covers 129 of the 194 contracts (budget
-  stop). The 129 are a prefix of one fixed random order (33, 31, 33 and 32 per family), not the whole pre-registered set.
-- Reasoning: all 553 main-run calls returned 0 reasoning tokens, as in the arms' thinking-off setup. In the
+- Coverage: DeepSeek is the only model on the full sets. Its Gate 2A run came in two parts on 9 Dec, about an hour
+  apart: the first 129 contracts of the fixed order (budget stop), then a resume over the other 65 with the same
+  settings, seed and endpoint. Episodes are independent, so the two parts pool into one run over all 194. The gateway
+  does not say which upstream host served a call, so a change of host between the parts would not show.
+- Reasoning: all 711 main-run calls returned 0 reasoning tokens, as in the arms' thinking-off setup. In the
   6-contract pilot, DeepSeek with its default reasoning killed 81.25% against 65.97% for the reasoning-off run on the
   same contracts (n = 6, one seed), so DeepSeek with reasoning may well score higher than these numbers.
-- Turn budget: 3 turns of at most 16,384 completion tokens, as for the arms. 17 Gate 2A and 19 Stage F calls hit the
+- Turn budget: 3 turns of at most 16,384 completion tokens, as for the arms. 36 Gate 2A and 19 Stage F calls hit the
   cap; every one of those turns failed at the guard or compile stage.
 - Refusals: none. Every call returned a Solidity file (0 turns without code). Four calls (2 per set) came back with
   finish reason `error` but with a file, which was graded as returned.
-- API errors: 3 on Gate 2A (one HTTP 404 "account balance is too low", two dropped connections) and 2 on Stage F (one
-  404, one 900 s read timeout) were retried; no episode failed.
-- Cost is the gateway's per-call figure, labelled `openrouter_list` (334 calls) or `openrouter_cost_floor` (219
+- API errors: 12 on Gate 2A (two HTTP 404 "account balance is too low", eight 900 s read timeouts, two dropped
+  connections) and 2 on Stage F (one 404, one 900 s read timeout) were retried; no episode failed.
+- Cost is the gateway's per-call figure, labelled `openrouter_list` (424 calls) or `openrouter_cost_floor` (287
   calls); it is not an invoice.
 - Pilots (1 to 6 contracts) are descriptive only. Gemini 4 Hydrogen cannot run with reasoning off on this endpoint.
   GPT-6.2 Astra Pro cost $0.59 for one episode (2 calls), which put the 278 episodes of both sets far outside the
@@ -178,9 +188,12 @@ export GATE2A_TARGETS=/path/to/gate2a/targets STAGEF_TARGETS=/path/to/stageF/tar
 export NOUS_API_KEY=...                       # or IGYM_ENV_FILE=/path/to/.env
 bash ../../invariantgym/scripts/setup_toolchain.sh   # forge 1.8.5 + solc 0.8.28, as for the arms
 ./resume.sh deepseek/deepseek-v4-pro-0813 deepseek-v4-pro-0813 stageF 7.0 6
-./resume.sh deepseek/deepseek-v4-pro-0813 deepseek-v4-pro-0813 gate2a 9.6 8
+./resume.sh deepseek/deepseek-v4-pro-0813 deepseek-v4-pro-0813 gate2a 9.6 8      # first 129 contracts, budget stop
+./resume.sh deepseek/deepseek-v4-pro-0813 deepseek-v4-pro-0813 gate2a 15.4 8 \
+    --fallback-base-url https://openrouter.ai/api/v1                              # the other 65 (OPENROUTER_API_KEY)
 python3 score_frontier.py                     # writes frontier_result.json and prints the tables
 ```
 
-`resume.sh MODEL LABEL SET BUDGET_USD WORKERS` resumes from `rows.jsonl`; to extend a committed run, copy its
-`extra.jsonl` to `rows.jsonl` first (`usage.jsonl` carries the spend so far, which counts against the budget).
+`resume.sh MODEL LABEL SET BUDGET_USD WORKERS [run_frontier.py flags]` resumes from `rows.jsonl`; to extend a
+committed run, copy its `extra.jsonl` to `rows.jsonl` first. The budget is cumulative: `usage.jsonl` carries the
+spend so far, which counts against it (15.4 = the $9.42 already spent plus the $6 top-up).

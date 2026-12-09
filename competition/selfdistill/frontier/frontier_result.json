@@ -6,8 +6,8 @@
       "models": {
         "deepseek-v4-pro-0813": {
           "api_model": "deepseek/deepseek-v4-pro-0813",
-          "scored": 129,
-          "complete": false,
+          "scored": 194,
+          "complete": true,
           "settings": {
             "temperature": 0.6,
             "max_tokens": 16384,
@@ -22,32 +22,39 @@
             "grade_jobs": 3
           },
           "usage": {
-            "episodes_logged": 129,
+            "episodes_logged": 194,
             "episodes_infra_failed": 0,
-            "calls": 325,
-            "prompt_tokens": 2195486,
-            "completion_tokens": 1906473,
+            "calls": 483,
+            "prompt_tokens": 3404649,
+            "completion_tokens": 2982310,
             "reasoning_tokens": 0,
-            "cached_tokens": 1330252,
-            "cost_usd": 9.4209,
-            "cost_per_episode_usd": 0.073,
+            "cached_tokens": 1959552,
+            "cost_usd": 14.777,
+            "cost_per_episode_usd": 0.0762,
             "finish": {
-              "stop": 306,
-              "length": 17,
+              "stop": 445,
+              "length": 36,
               "error": 2
             },
             "rejected_requests": 0,
             "turns_without_code": 0,
             "served_models": {
-              "deepseek/deepseek-v4-pro-0813": 325
+              "deepseek/deepseek-v4-pro-0813": 483
+            },
+            "by_api": {
+              "nous": {
+                "episodes": 194,
+                "calls": 483,
+                "cost_usd": 14.777
+              }
             }
           }
         }
       },
       "coverage": {
         "contracts_in_set": 194,
-        "covered_by_every_model": 129,
-        "complete": false
+        "covered_by_every_model": 194,
+        "complete": true
       },
       "arms_on_whole_set": {
         "all": {
@@ -123,373 +130,373 @@
       },
       "subsets": {
         "all": {
-          "n": 129,
+          "n": 194,
           "arms": {
             "base": {
-              "kill": 34.18,
+              "kill": 33.74,
               "kill_ci95": [
-                29.52,
-                38.85
+                30.06,
+                37.47
               ],
               "per_seed": [
-                37.08,
-                37.44,
-                28.04
+                35.57,
+                37.61,
+                28.05
               ],
-              "valid": 39.8,
-              "compile": 71.6,
-              "first_file_passes": 5.7,
+              "valid": 39.2,
+              "compile": 72.0,
+              "first_file_passes": 5.0,
               "no_code_turns": 0,
-              "mean_turns": 2.73
+              "mean_turns": 2.75
             },
             "prompted": {
-              "kill": 43.95,
+              "kill": 42.04,
               "kill_ci95": [
-                38.78,
-                48.98
+                37.75,
+                46.28
               ],
               "per_seed": [
-                45.74,
-                40.44,
-                45.67
+                44.42,
+                38.55,
+                43.15
               ],
-              "valid": 48.3,
-              "compile": 81.9,
-              "first_file_passes": 9.3,
+              "valid": 46.2,
+              "compile": 82.0,
+              "first_file_passes": 8.6,
               "no_code_turns": 1,
               "mean_turns": 2.66
             },
             "ck12": {
-              "kill": 39.28,
+              "kill": 39.81,
               "kill_ci95": [
-                34.81,
-                43.69
+                36.09,
+                43.42
               ],
               "per_seed": [
-                40.12,
-                39.73,
-                37.98
+                38.92,
+                41.02,
+                39.48
               ],
-              "valid": 44.7,
-              "compile": 78.0,
-              "first_file_passes": 10.1,
+              "valid": 45.4,
+              "compile": 78.4,
+              "first_file_passes": 9.3,
               "no_code_turns": 0,
               "mean_turns": 2.63
             },
             "e2_ep1": {
-              "kill": 46.72,
+              "kill": 47.61,
               "kill_ci95": [
-                41.55,
-                51.74
+                43.43,
+                51.75
               ],
               "per_seed": [
-                49.68,
-                46.41,
-                44.06
+                46.39,
+                49.51,
+                46.93
               ],
-              "valid": 53.0,
-              "compile": 82.7,
-              "first_file_passes": 10.3,
+              "valid": 53.8,
+              "compile": 82.8,
+              "first_file_passes": 10.5,
               "no_code_turns": 2,
-              "mean_turns": 2.57
+              "mean_turns": 2.56
             }
           },
           "models": {
             "deepseek-v4-pro-0813": {
-              "kill": 49.71,
+              "kill": 50.39,
               "kill_ci95": [
-                41.21,
-                58.24
+                43.64,
+                57.24
               ],
-              "valid": 50.4,
-              "compile": 90.7,
-              "first_file_passes": 14.0,
+              "valid": 51.0,
+              "compile": 89.2,
+              "first_file_passes": 16.5,
               "no_code_turns": 0,
-              "mean_turns": 2.52,
+              "mean_turns": 2.49,
               "vs_arm_3seed_mean": {
                 "base": {
-                  "n": 129,
-                  "pp": 15.53,
+                  "n": 194,
+                  "pp": 16.65,
                   "ci95": [
-                    6.56,
-                    24.63
+                    9.05,
+                    24.29
                   ],
-                  "p": 0.001,
-                  "wins": 65,
-                  "losses": 44,
-                  "ties": 20
+                  "p": 0.0001,
+                  "wins": 99,
+                  "losses": 68,
+                  "ties": 27
                 },
                 "prompted": {
-                  "n": 129,
-                  "pp": 5.76,
+                  "n": 194,
+                  "pp": 8.35,
                   "ci95": [
-                    -5.08,
-                    16.87
+                    -0.31,
+                    17.24
                   ],
-                  "p": 0.3016,
-                  "wins": 65,
-                  "losses": 54,
-                  "ties": 10
+                  "p": 0.0657,
+                  "wins": 96,
+                  "losses": 78,
+                  "ties": 20
                 },
                 "ck12": {
-                  "n": 129,
-                  "pp": 10.43,
+                  "n": 194,
+                  "pp": 10.58,
                   "ci95": [
-                    0.28,
-                    20.52
+                    2.51,
+                    18.74
                   ],
-                  "p": 0.0493,
-                  "wins": 65,
-                  "losses": 53,
-                  "ties": 11
+                  "p": 0.0135,
+                  "wins": 98,
+                  "losses": 81,
+                  "ties": 15
                 },
                 "e2_ep1": {
-                  "n": 129,
-                  "pp": 2.99,
+                  "n": 194,
+                  "pp": 2.78,
                   "ci95": [
-                    -7.18,
-                    13.28
+                    -5.44,
+                    11.18
                   ],
-                  "p": 0.5666,
-                  "wins": 63,
-                  "losses": 55,
-                  "ties": 11
+                  "p": 0.53,
+                  "wins": 96,
+                  "losses": 84,
+                  "ties": 14
                 }
               },
               "vs_arm_seed0": {
                 "base": {
-                  "n": 129,
-                  "pp": 12.63,
+                  "n": 194,
+                  "pp": 14.82,
                   "ci95": [
-                    1.84,
-                    23.45
+                    5.73,
+                    24.31
                   ],
-                  "p": 0.0254,
-                  "wins": 62,
-                  "losses": 25,
-                  "ties": 42
+                  "p": 0.0025,
+                  "wins": 94,
+                  "losses": 41,
+                  "ties": 59
                 },
                 "prompted": {
-                  "n": 129,
-                  "pp": 3.97,
+                  "n": 194,
+                  "pp": 5.97,
                   "ci95": [
-                    -8.3,
-                    16.54
+                    -4.27,
+                    16.34
                   ],
-                  "p": 0.5387,
-                  "wins": 60,
-                  "losses": 37,
-                  "ties": 32
+                  "p": 0.2666,
+                  "wins": 89,
+                  "losses": 55,
+                  "ties": 50
                 },
                 "ck12": {
-                  "n": 129,
-                  "pp": 9.59,
+                  "n": 194,
+                  "pp": 11.47,
                   "ci95": [
-                    -2.2,
-                    21.61
+                    1.89,
+                    21.24
                   ],
-                  "p": 0.1239,
-                  "wins": 62,
-                  "losses": 31,
-                  "ties": 36
+                  "p": 0.0247,
+                  "wins": 94,
+                  "losses": 44,
+                  "ties": 56
                 },
                 "e2_ep1": {
-                  "n": 129,
-                  "pp": 0.03,
+                  "n": 194,
+                  "pp": 3.99,
                   "ci95": [
-                    -11.92,
-                    12.08
+                    -5.58,
+                    13.75
                   ],
-                  "p": 1.0,
-                  "wins": 57,
-                  "losses": 37,
-                  "ties": 35
+                  "p": 0.4251,
+                  "wins": 88,
+                  "losses": 51,
+                  "ties": 55
                 }
               }
             }
           }
         },
         "family_escrow_fsm": {
-          "n": 33,
+          "n": 50,
           "arms": {
             "base": {
-              "kill": 28.28,
+              "kill": 26.25,
               "kill_ci95": [
-                21.21,
-                35.48
+                20.33,
+                32.19
               ],
               "per_seed": [
-                30.18,
-                27.02,
-                27.65
+                28.08,
+                26.42,
+                24.25
               ],
-              "valid": 37.4,
-              "compile": 78.8,
-              "first_file_passes": 9.1,
+              "valid": 34.7,
+              "compile": 79.3,
+              "first_file_passes": 7.3,
+              "no_code_turns": 0,
+              "mean_turns": 2.73
+            },
+            "prompted": {
+              "kill": 28.14,
+              "kill_ci95": [
+                21.75,
+                34.83
+              ],
+              "per_seed": [
+                34.33,
+                21.25,
+                28.83
+              ],
+              "valid": 33.3,
+              "compile": 86.0,
+              "first_file_passes": 6.0,
+              "no_code_turns": 0,
+              "mean_turns": 2.74
+            },
+            "ck12": {
+              "kill": 29.44,
+              "kill_ci95": [
+                23.0,
+                35.81
+              ],
+              "per_seed": [
+                28.0,
+                33.17,
+                27.17
+              ],
+              "valid": 36.7,
+              "compile": 87.3,
+              "first_file_passes": 8.0,
               "no_code_turns": 0,
               "mean_turns": 2.68
             },
-            "prompted": {
-              "kill": 28.32,
-              "kill_ci95": [
-                20.79,
-                36.28
-              ],
-              "per_seed": [
-                36.49,
-                22.47,
-                26.01
-              ],
-              "valid": 33.3,
-              "compile": 84.8,
-              "first_file_passes": 6.1,
-              "no_code_turns": 0,
-              "mean_turns": 2.76
-            },
-            "ck12": {
-              "kill": 28.54,
-              "kill_ci95": [
-                22.18,
-                35.1
-              ],
-              "per_seed": [
-                28.03,
-                33.46,
-                24.12
-              ],
-              "valid": 35.4,
-              "compile": 87.9,
-              "first_file_passes": 8.1,
-              "no_code_turns": 0,
-              "mean_turns": 2.71
-            },
             "e2_ep1": {
-              "kill": 36.57,
+              "kill": 37.97,
               "kill_ci95": [
-                28.16,
-                45.12
+                30.28,
+                45.92
               ],
               "per_seed": [
-                42.17,
-                40.66,
-                26.89
+                38.08,
+                44.0,
+                31.83
               ],
-              "valid": 45.5,
-              "compile": 91.9,
-              "first_file_passes": 7.1,
+              "valid": 46.0,
+              "compile": 92.0,
+              "first_file_passes": 8.7,
               "no_code_turns": 0,
-              "mean_turns": 2.71
+              "mean_turns": 2.67
             }
           },
           "models": {
             "deepseek-v4-pro-0813": {
-              "kill": 73.61,
+              "kill": 78.17,
               "kill_ci95": [
-                58.71,
-                87.37
+                66.75,
+                88.42
               ],
-              "valid": 75.8,
-              "compile": 100.0,
-              "first_file_passes": 36.4,
+              "valid": 80.0,
+              "compile": 98.0,
+              "first_file_passes": 42.0,
               "no_code_turns": 0,
-              "mean_turns": 1.94,
+              "mean_turns": 1.84,
               "vs_arm_3seed_mean": {
                 "base": {
-                  "n": 33,
-                  "pp": 45.33,
+                  "n": 50,
+                  "pp": 51.92,
                   "ci95": [
-                    29.0,
-                    60.73
-                  ],
-                  "p": 0.0002,
-                  "wins": 25,
-                  "losses": 6,
-                  "ties": 2
-                },
-                "prompted": {
-                  "n": 33,
-                  "pp": 45.29,
-                  "ci95": [
-                    29.17,
-                    60.4
+                    38.94,
+                    64.11
                   ],
                   "p": 0.0001,
-                  "wins": 25,
-                  "losses": 5,
+                  "wins": 40,
+                  "losses": 7,
+                  "ties": 3
+                },
+                "prompted": {
+                  "n": 50,
+                  "pp": 50.03,
+                  "ci95": [
+                    36.83,
+                    62.03
+                  ],
+                  "p": 0.0001,
+                  "wins": 40,
+                  "losses": 7,
                   "ties": 3
                 },
                 "ck12": {
-                  "n": 33,
-                  "pp": 45.08,
+                  "n": 50,
+                  "pp": 48.72,
                   "ci95": [
-                    28.62,
-                    60.35
+                    35.31,
+                    61.58
                   ],
-                  "p": 0.0002,
-                  "wins": 25,
-                  "losses": 6,
+                  "p": 0.0001,
+                  "wins": 40,
+                  "losses": 8,
                   "ties": 2
                 },
                 "e2_ep1": {
-                  "n": 33,
-                  "pp": 37.04,
+                  "n": 50,
+                  "pp": 40.19,
                   "ci95": [
-                    21.68,
-                    51.73
+                    26.5,
+                    53.31
                   ],
-                  "p": 0.0002,
-                  "wins": 25,
-                  "losses": 6,
+                  "p": 0.0001,
+                  "wins": 40,
+                  "losses": 8,
                   "ties": 2
                 }
               },
               "vs_arm_seed0": {
                 "base": {
-                  "n": 33,
-                  "pp": 43.43,
+                  "n": 50,
+                  "pp": 50.08,
                   "ci95": [
-                    24.37,
-                    61.24
+                    34.5,
+                    65.0
                   ],
-                  "p": 0.0003,
-                  "wins": 25,
-                  "losses": 3,
-                  "ties": 5
+                  "p": 0.0001,
+                  "wins": 40,
+                  "losses": 4,
+                  "ties": 6
                 },
                 "prompted": {
-                  "n": 33,
-                  "pp": 37.12,
+                  "n": 50,
+                  "pp": 43.83,
                   "ci95": [
-                    14.52,
-                    57.58
+                    25.92,
+                    61.08
                   ],
-                  "p": 0.0043,
-                  "wins": 25,
-                  "losses": 4,
+                  "p": 0.0001,
+                  "wins": 40,
+                  "losses": 6,
                   "ties": 4
                 },
                 "ck12": {
-                  "n": 33,
-                  "pp": 45.58,
+                  "n": 50,
+                  "pp": 50.17,
                   "ci95": [
-                    23.48,
-                    66.41
+                    33.33,
+                    66.33
                   ],
-                  "p": 0.0003,
-                  "wins": 25,
-                  "losses": 4,
-                  "ties": 4
+                  "p": 0.0001,
+                  "wins": 40,
+                  "losses": 5,
+                  "ties": 5
                 },
                 "e2_ep1": {
-                  "n": 33,
-                  "pp": 31.44,
+                  "n": 50,
+                  "pp": 40.08,
                   "ci95": [
-                    10.61,
-                    50.76
+                    22.42,
+                    57.08
                   ],
-                  "p": 0.0062,
-                  "wins": 23,
-                  "losses": 4,
+                  "p": 0.0001,
+                  "wins": 38,
+                  "losses": 6,
                   "ties": 6
                 }
               }
@@ -497,561 +504,561 @@
           }
         },
         "family_fixed_point": {
-          "n": 31,
+          "n": 44,
           "arms": {
             "base": {
-              "kill": 34.77,
+              "kill": 33.74,
               "kill_ci95": [
-                24.78,
-                44.85
+                25.73,
+                42.36
               ],
               "per_seed": [
-                33.6,
-                33.74,
-                36.96
+                32.29,
+                36.17,
+                32.77
               ],
-              "valid": 36.6,
-              "compile": 87.1,
-              "first_file_passes": 3.2,
+              "valid": 35.6,
+              "compile": 86.4,
+              "first_file_passes": 6.1,
               "no_code_turns": 0,
-              "mean_turns": 2.76
+              "mean_turns": 2.73
             },
             "prompted": {
-              "kill": 68.28,
+              "kill": 68.15,
               "kill_ci95": [
-                59.27,
-                76.16
+                60.51,
+                75.51
               ],
               "per_seed": [
-                72.72,
-                56.05,
-                76.08
+                75.76,
+                59.38,
+                69.32
               ],
-              "valid": 69.9,
-              "compile": 91.4,
-              "first_file_passes": 29.0,
+              "valid": 69.7,
+              "compile": 93.9,
+              "first_file_passes": 28.8,
               "no_code_turns": 1,
-              "mean_turns": 2.11
+              "mean_turns": 2.1
             },
             "ck12": {
-              "kill": 46.82,
+              "kill": 48.36,
               "kill_ci95": [
-                37.46,
-                56.18
+                40.56,
+                56.22
               ],
               "per_seed": [
-                51.61,
-                46.51,
-                42.34
+                47.54,
+                49.81,
+                47.73
               ],
-              "valid": 49.5,
-              "compile": 88.2,
-              "first_file_passes": 18.3,
+              "valid": 50.8,
+              "compile": 85.6,
+              "first_file_passes": 18.2,
               "no_code_turns": 0,
               "mean_turns": 2.41
             },
             "e2_ep1": {
-              "kill": 56.99,
+              "kill": 58.14,
               "kill_ci95": [
-                46.51,
-                67.34
+                49.18,
+                66.79
               ],
               "per_seed": [
-                61.69,
-                59.27,
-                50.0
+                58.71,
+                60.98,
+                54.73
               ],
-              "valid": 59.1,
-              "compile": 83.9,
-              "first_file_passes": 21.5,
+              "valid": 60.6,
+              "compile": 87.1,
+              "first_file_passes": 20.5,
               "no_code_turns": 0,
-              "mean_turns": 2.25
+              "mean_turns": 2.27
             }
           },
           "models": {
             "deepseek-v4-pro-0813": {
-              "kill": 19.35,
+              "kill": 22.73,
               "kill_ci95": [
-                6.45,
-                32.26
+                11.36,
+                36.36
               ],
-              "valid": 19.4,
-              "compile": 87.1,
-              "first_file_passes": 0.0,
+              "valid": 22.7,
+              "compile": 90.9,
+              "first_file_passes": 2.3,
               "no_code_turns": 0,
-              "mean_turns": 2.97,
+              "mean_turns": 2.91,
               "vs_arm_3seed_mean": {
                 "base": {
-                  "n": 31,
-                  "pp": -15.41,
+                  "n": 44,
+                  "pp": -11.02,
                   "ci95": [
-                    -30.06,
-                    0.0
+                    -24.21,
+                    2.71
                   ],
-                  "p": 0.0616,
-                  "wins": 6,
-                  "losses": 16,
-                  "ties": 9
+                  "p": 0.1199,
+                  "wins": 10,
+                  "losses": 22,
+                  "ties": 12
                 },
                 "prompted": {
-                  "n": 31,
-                  "pp": -48.92,
+                  "n": 44,
+                  "pp": -45.42,
                   "ci95": [
-                    -64.92,
-                    -31.81
+                    -59.06,
+                    -31.44
                   ],
                   "p": 0.0001,
-                  "wins": 6,
-                  "losses": 23,
-                  "ties": 2
+                  "wins": 7,
+                  "losses": 32,
+                  "ties": 5
                 },
                 "ck12": {
-                  "n": 31,
-                  "pp": -27.46,
+                  "n": 44,
+                  "pp": -25.63,
                   "ci95": [
-                    -44.89,
-                    -8.2
+                    -40.09,
+                    -10.83
                   ],
-                  "p": 0.0072,
-                  "wins": 6,
-                  "losses": 23,
-                  "ties": 2
+                  "p": 0.002,
+                  "wins": 9,
+                  "losses": 31,
+                  "ties": 4
                 },
                 "e2_ep1": {
-                  "n": 31,
-                  "pp": -37.63,
+                  "n": 44,
+                  "pp": -35.42,
                   "ci95": [
-                    -54.21,
-                    -20.21
+                    -50.09,
+                    -20.49
                   ],
-                  "p": 0.0006,
-                  "wins": 6,
-                  "losses": 23,
-                  "ties": 2
+                  "p": 0.0002,
+                  "wins": 9,
+                  "losses": 31,
+                  "ties": 4
                 }
               },
               "vs_arm_seed0": {
                 "base": {
-                  "n": 31,
-                  "pp": -14.25,
+                  "n": 44,
+                  "pp": -9.56,
                   "ci95": [
-                    -33.47,
-                    4.84
+                    -27.27,
+                    8.05
                   ],
-                  "p": 0.2298,
-                  "wins": 5,
-                  "losses": 8,
-                  "ties": 18
+                  "p": 0.336,
+                  "wins": 8,
+                  "losses": 11,
+                  "ties": 25
                 },
                 "prompted": {
-                  "n": 31,
-                  "pp": -53.36,
+                  "n": 44,
+                  "pp": -53.03,
                   "ci95": [
-                    -72.45,
-                    -33.47
+                    -68.75,
+                    -37.41
                   ],
                   "p": 0.0001,
                   "wins": 1,
-                  "losses": 18,
-                  "ties": 12
+                  "losses": 25,
+                  "ties": 18
                 },
                 "ck12": {
-                  "n": 31,
-                  "pp": -32.26,
+                  "n": 44,
+                  "pp": -24.81,
                   "ci95": [
-                    -54.03,
-                    -10.08
+                    -44.32,
+                    -4.92
                   ],
-                  "p": 0.014,
-                  "wins": 5,
-                  "losses": 14,
-                  "ties": 12
+                  "p": 0.0245,
+                  "wins": 8,
+                  "losses": 18,
+                  "ties": 18
                 },
                 "e2_ep1": {
-                  "n": 31,
-                  "pp": -42.34,
+                  "n": 44,
+                  "pp": -35.98,
                   "ci95": [
-                    -62.1,
-                    -20.43
+                    -54.26,
+                    -17.33
                   ],
-                  "p": 0.0013,
-                  "wins": 4,
-                  "losses": 16,
-                  "ties": 11
+                  "p": 0.0012,
+                  "wins": 7,
+                  "losses": 21,
+                  "ties": 16
                 }
               }
             }
           }
         },
         "family_interval_map": {
-          "n": 33,
+          "n": 50,
           "arms": {
             "base": {
-              "kill": 35.4,
+              "kill": 36.25,
               "kill_ci95": [
-                25.29,
-                45.79
+                28.17,
+                44.53
               ],
               "per_seed": [
-                37.88,
-                42.42,
-                25.88
+                37.58,
+                40.0,
+                31.17
               ],
-              "valid": 40.4,
-              "compile": 64.6,
-              "first_file_passes": 9.1,
+              "valid": 41.3,
+              "compile": 64.0,
+              "first_file_passes": 6.0,
               "no_code_turns": 0,
-              "mean_turns": 2.63
+              "mean_turns": 2.69
             },
             "prompted": {
-              "kill": 42.21,
+              "kill": 39.11,
               "kill_ci95": [
-                32.37,
-                51.85
+                31.5,
+                46.78
               ],
               "per_seed": [
-                44.44,
-                39.9,
-                42.3
+                46.25,
+                34.42,
+                36.67
               ],
-              "valid": 48.5,
-              "compile": 73.7,
-              "first_file_passes": 3.0,
+              "valid": 45.3,
+              "compile": 72.0,
+              "first_file_passes": 2.0,
               "no_code_turns": 0,
-              "mean_turns": 2.76
+              "mean_turns": 2.77
             },
             "ck12": {
-              "kill": 45.5,
+              "kill": 43.31,
               "kill_ci95": [
-                36.32,
-                54.71
+                36.19,
+                50.44
               ],
               "per_seed": [
-                38.13,
-                47.47,
-                50.88
+                38.92,
+                45.5,
+                45.5
               ],
-              "valid": 52.5,
-              "compile": 71.7,
-              "first_file_passes": 11.1,
+              "valid": 50.0,
+              "compile": 75.3,
+              "first_file_passes": 10.0,
               "no_code_turns": 0,
-              "mean_turns": 2.55
+              "mean_turns": 2.57
             },
             "e2_ep1": {
-              "kill": 44.49,
+              "kill": 46.78,
               "kill_ci95": [
-                33.88,
-                54.8
+                38.89,
+                54.72
               ],
               "per_seed": [
-                44.95,
-                40.78,
-                47.73
+                45.08,
+                42.75,
+                52.5
               ],
-              "valid": 51.5,
-              "compile": 75.8,
-              "first_file_passes": 11.1,
+              "valid": 54.0,
+              "compile": 76.7,
+              "first_file_passes": 10.7,
               "no_code_turns": 0,
-              "mean_turns": 2.54
+              "mean_turns": 2.52
             }
           },
           "models": {
             "deepseek-v4-pro-0813": {
-              "kill": 32.95,
+              "kill": 29.58,
               "kill_ci95": [
-                17.93,
-                48.36
+                17.75,
+                43.33
               ],
-              "valid": 33.3,
-              "compile": 87.9,
+              "valid": 30.0,
+              "compile": 82.0,
               "first_file_passes": 0.0,
               "no_code_turns": 0,
-              "mean_turns": 2.85,
+              "mean_turns": 2.86,
               "vs_arm_3seed_mean": {
                 "base": {
-                  "n": 33,
-                  "pp": -2.44,
+                  "n": 50,
+                  "pp": -6.67,
                   "ci95": [
-                    -19.4,
-                    15.45
+                    -20.58,
+                    7.78
                   ],
-                  "p": 0.7889,
-                  "wins": 11,
-                  "losses": 15,
-                  "ties": 7
+                  "p": 0.363,
+                  "wins": 15,
+                  "losses": 25,
+                  "ties": 10
                 },
                 "prompted": {
-                  "n": 33,
-                  "pp": -9.26,
+                  "n": 50,
+                  "pp": -9.53,
                   "ci95": [
-                    -29.55,
-                    12.5
+                    -24.89,
+                    6.67
                   ],
-                  "p": 0.4008,
-                  "wins": 11,
-                  "losses": 19,
-                  "ties": 3
+                  "p": 0.2488,
+                  "wins": 15,
+                  "losses": 28,
+                  "ties": 7
                 },
                 "ck12": {
-                  "n": 33,
-                  "pp": -12.54,
+                  "n": 50,
+                  "pp": -13.72,
                   "ci95": [
-                    -32.24,
-                    8.54
+                    -29.33,
+                    2.67
                   ],
-                  "p": 0.2445,
-                  "wins": 11,
-                  "losses": 20,
-                  "ties": 2
+                  "p": 0.1011,
+                  "wins": 15,
+                  "losses": 32,
+                  "ties": 3
                 },
                 "e2_ep1": {
-                  "n": 33,
-                  "pp": -11.53,
+                  "n": 50,
+                  "pp": -17.19,
                   "ci95": [
-                    -30.85,
-                    8.75
+                    -31.89,
+                    -1.86
                   ],
-                  "p": 0.2712,
-                  "wins": 11,
-                  "losses": 17,
-                  "ties": 5
+                  "p": 0.0325,
+                  "wins": 15,
+                  "losses": 29,
+                  "ties": 6
                 }
               },
               "vs_arm_seed0": {
                 "base": {
-                  "n": 33,
-                  "pp": -4.92,
+                  "n": 50,
+                  "pp": -8.0,
                   "ci95": [
-                    -24.62,
-                    15.28
+                    -25.08,
+                    8.75
                   ],
-                  "p": 0.6043,
-                  "wins": 10,
-                  "losses": 8,
-                  "ties": 15
+                  "p": 0.3579,
+                  "wins": 14,
+                  "losses": 14,
+                  "ties": 22
                 },
                 "prompted": {
-                  "n": 33,
-                  "pp": -11.49,
+                  "n": 50,
+                  "pp": -16.67,
                   "ci95": [
-                    -36.74,
-                    14.65
+                    -36.58,
+                    4.58
                   ],
-                  "p": 0.3977,
-                  "wins": 11,
-                  "losses": 14,
-                  "ties": 8
-                },
-                "ck12": {
-                  "n": 33,
-                  "pp": -5.18,
-                  "ci95": [
-                    -30.05,
-                    19.32
-                  ],
-                  "p": 0.6579,
-                  "wins": 10,
-                  "losses": 11,
+                  "p": 0.1227,
+                  "wins": 15,
+                  "losses": 23,
                   "ties": 12
                 },
-                "e2_ep1": {
-                  "n": 33,
-                  "pp": -11.99,
+                "ck12": {
+                  "n": 50,
+                  "pp": -9.33,
                   "ci95": [
-                    -33.84,
-                    9.97
+                    -27.75,
+                    9.58
                   ],
-                  "p": 0.2869,
-                  "wins": 11,
-                  "losses": 11,
-                  "ties": 11
+                  "p": 0.3488,
+                  "wins": 14,
+                  "losses": 17,
+                  "ties": 19
+                },
+                "e2_ep1": {
+                  "n": 50,
+                  "pp": -15.5,
+                  "ci95": [
+                    -32.08,
+                    1.08
+                  ],
+                  "p": 0.0798,
+                  "wins": 15,
+                  "losses": 17,
+                  "ties": 18
                 }
               }
             }
           }
         },
         "family_tally_vote": {
-          "n": 32,
+          "n": 50,
           "arms": {
             "base": {
-              "kill": 38.45,
+              "kill": 38.72,
               "kill_ci95": [
-                29.12,
-                47.92
+                32.08,
+                45.5
               ],
               "per_seed": [
-                46.74,
-                46.61,
-                22.01
+                43.92,
+                47.67,
+                24.58
               ],
-              "valid": 44.8,
-              "compile": 56.2,
-              "first_file_passes": 1.0,
+              "valid": 44.7,
+              "compile": 60.0,
+              "first_file_passes": 0.7,
               "no_code_turns": 0,
-              "mean_turns": 2.85
+              "mean_turns": 2.87
             },
             "prompted": {
-              "kill": 38.28,
+              "kill": 35.89,
               "kill_ci95": [
-                28.12,
-                48.44
+                27.72,
+                44.33
               ],
               "per_seed": [
-                30.47,
-                44.4,
-                39.97
+                25.08,
+                41.67,
+                40.92
               ],
-              "valid": 42.7,
-              "compile": 78.1,
+              "valid": 39.3,
+              "compile": 77.3,
               "first_file_passes": 0.0,
               "no_code_turns": 0,
-              "mean_turns": 2.98
+              "mean_turns": 2.97
             },
             "ck12": {
-              "kill": 36.63,
+              "kill": 39.14,
               "kill_ci95": [
-                28.12,
-                45.31
+                31.72,
+                46.56
               ],
               "per_seed": [
-                43.49,
-                31.64,
-                34.77
+                42.25,
+                36.67,
+                38.5
               ],
-              "valid": 41.7,
-              "compile": 64.6,
-              "first_file_passes": 3.1,
+              "valid": 44.7,
+              "compile": 66.0,
+              "first_file_passes": 2.0,
               "no_code_turns": 0,
-              "mean_turns": 2.83
+              "mean_turns": 2.82
             },
             "e2_ep1": {
-              "kill": 49.52,
+              "kill": 48.81,
               "kill_ci95": [
-                39.24,
-                59.9
+                40.58,
+                57.11
               ],
               "per_seed": [
-                50.65,
-                45.7,
-                52.21
+                45.17,
+                51.67,
+                49.58
               ],
-              "valid": 56.2,
-              "compile": 79.2,
-              "first_file_passes": 2.1,
+              "valid": 55.3,
+              "compile": 76.0,
+              "first_file_passes": 3.3,
               "no_code_turns": 2,
-              "mean_turns": 2.76
+              "mean_turns": 2.74
             }
           },
           "models": {
             "deepseek-v4-pro-0813": {
-              "kill": 71.74,
+              "kill": 67.75,
               "kill_ci95": [
-                56.12,
-                87.24
+                53.83,
+                79.83
               ],
-              "valid": 71.9,
-              "compile": 87.5,
-              "first_file_passes": 18.8,
+              "valid": 68.0,
+              "compile": 86.0,
+              "first_file_passes": 20.0,
               "no_code_turns": 0,
-              "mean_turns": 2.34,
+              "mean_turns": 2.4,
               "vs_arm_3seed_mean": {
                 "base": {
-                  "n": 32,
-                  "pp": 33.29,
+                  "n": 50,
+                  "pp": 29.03,
                   "ci95": [
-                    17.75,
-                    48.48
+                    15.39,
+                    42.14
                   ],
-                  "p": 0.0006,
-                  "wins": 23,
-                  "losses": 7,
+                  "p": 0.0001,
+                  "wins": 34,
+                  "losses": 14,
                   "ties": 2
                 },
                 "prompted": {
-                  "n": 32,
-                  "pp": 33.46,
+                  "n": 50,
+                  "pp": 31.86,
                   "ci95": [
-                    16.28,
-                    50.87
+                    17.31,
+                    46.36
                   ],
-                  "p": 0.0011,
-                  "wins": 23,
-                  "losses": 7,
-                  "ties": 2
-                },
-                "ck12": {
-                  "n": 32,
-                  "pp": 35.11,
-                  "ci95": [
-                    21.18,
-                    48.48
-                  ],
-                  "p": 0.0002,
-                  "wins": 23,
-                  "losses": 4,
+                  "p": 0.0004,
+                  "wins": 34,
+                  "losses": 11,
                   "ties": 5
                 },
-                "e2_ep1": {
-                  "n": 32,
-                  "pp": 22.22,
+                "ck12": {
+                  "n": 50,
+                  "pp": 28.61,
                   "ci95": [
-                    3.47,
-                    40.54
+                    15.92,
+                    40.75
                   ],
-                  "p": 0.0295,
-                  "wins": 21,
-                  "losses": 9,
+                  "p": 0.0002,
+                  "wins": 34,
+                  "losses": 10,
+                  "ties": 6
+                },
+                "e2_ep1": {
+                  "n": 50,
+                  "pp": 18.94,
+                  "ci95": [
+                    3.64,
+                    33.67
+                  ],
+                  "p": 0.0178,
+                  "wins": 32,
+                  "losses": 16,
                   "ties": 2
                 }
               },
               "vs_arm_seed0": {
                 "base": {
-                  "n": 32,
-                  "pp": 25.0,
+                  "n": 50,
+                  "pp": 23.83,
                   "ci95": [
-                    2.08,
-                    46.88
+                    3.58,
+                    43.42
                   ],
-                  "p": 0.0446,
-                  "wins": 22,
-                  "losses": 6,
-                  "ties": 4
+                  "p": 0.0283,
+                  "wins": 32,
+                  "losses": 12,
+                  "ties": 6
                 },
                 "prompted": {
-                  "n": 32,
-                  "pp": 41.28,
+                  "n": 50,
+                  "pp": 42.67,
                   "ci95": [
-                    23.05,
-                    59.11
+                    28.5,
+                    56.83
                   ],
-                  "p": 0.0002,
-                  "wins": 23,
+                  "p": 0.0001,
+                  "wins": 33,
                   "losses": 1,
-                  "ties": 8
+                  "ties": 16
                 },
                 "ck12": {
-                  "n": 32,
-                  "pp": 28.26,
+                  "n": 50,
+                  "pp": 25.5,
                   "ci95": [
-                    10.29,
-                    46.22
+                    10.0,
+                    40.42
                   ],
-                  "p": 0.0072,
-                  "wins": 22,
-                  "losses": 2,
-                  "ties": 8
+                  "p": 0.0021,
+                  "wins": 32,
+                  "losses": 4,
+                  "ties": 14
                 },
                 "e2_ep1": {
-                  "n": 32,
-                  "pp": 21.09,
+                  "n": 50,
+                  "pp": 22.58,
                   "ci95": [
-                    -3.26,
-                    44.53
+                    4.67,
+                    39.75
                   ],
-                  "p": 0.105,
-                  "wins": 19,
-                  "losses": 6,
-                  "ties": 7
+                  "p": 0.0123,
+                  "wins": 28,
+                  "losses": 7,
+                  "ties": 15
                 }
               }
             }

@@ -19,6 +19,11 @@ scoring them as a no-code turn, and stops starting new episodes when the run's b
 Output in --out: rows.jsonl (append-only while running), extra.jsonl (the rows sorted, same keys as halo_eval's
 rows), usage.jsonl (per-episode calls: tokens, cost, finish reason, latency), summary.json. Rerunning the same
 command resumes: targets already in rows.jsonl are skipped.
+
+Endpoint failover (--fallback-base-url): when the primary endpoint answers a call with 3 balance/credit errors in a
+row, every later call of the run goes to the fallback endpoint (same model slug and request body). Each call, each
+usage row and each scored row records the endpoint it ran on (`api`: "nous", "openrouter", or "nous+openrouter" for
+an episode whose turns ran on both). If the fallback runs out of credit too, no new episode starts.
 """
 
 from __future__ import annotations
@@ -34,15 +39,33 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ORDER_SEED = 20261209       # one fixed target order for every model, so partial runs cover the same prefix
+BALANCE_WORDS = ("balance", "credit", "insufficient")
 
 
 class InfraError(RuntimeError):
     """The API failed for reasons that say nothing about the model (rate limit, 5xx, timeout)."""
+
+
+def api_label(url: str) -> str:
+    host = urllib.parse.urlparse(url).netloc
+    return "nous" if "nousresearch" in host else "openrouter" if "openrouter" in host else host
+
+
+def env_key(name: str) -> str:
+    """The key in env var `name`, else its line in $IGYM_ENV_FILE (never printed)."""
+    v = os.environ.get(name, "")
+    if not v and os.environ.get("IGYM_ENV_FILE"):
+        for line in open(os.environ["IGYM_ENV_FILE"]):
+            if line.startswith(name + "="):
+                v = line.split("=", 1)[1].strip().strip('"').strip("'")
+                break
+    return v
 
 
 def main():
@@ -61,6 +84,12 @@ def main():
     ap.add_argument("--est-cost", type=float, default=0.05, help="USD per episode assumed before any finished")
     ap.add_argument("--limit", type=int, default=0, help="first N targets of the fixed order")
     ap.add_argument("--extra-body", default="", help="JSON merged into every request body")
+    ap.add_argument("--fallback-base-url", default="",
+                    help="endpoint for the rest of the run once the primary answers one call with 3 balance/credit "
+                         "errors in a row (same model slug unless --fallback-model, same request body)")
+    ap.add_argument("--fallback-model", default="")
+    ap.add_argument("--fallback-key-env", default="OPENROUTER_API_KEY",
+                    help="env var with the fallback endpoint's key (else its line in $IGYM_ENV_FILE)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -114,40 +143,73 @@ def main():
             super().__init__(a.base_url, a.model, key)
             self.spent = 0.0
             self.lock = threading.Lock()
+            self.api = api_label(a.base_url)
+            self.primary_api = self.api
+            self.fallback = None
+            if a.fallback_base_url:
+                fkey = env_key(a.fallback_key_env)
+                if not fkey:
+                    sys.exit(f"--fallback-base-url is set but {a.fallback_key_env} is not")
+                self.fallback = (a.fallback_base_url.rstrip("/") + "/chat/completions", a.fallback_model or a.model,
+                                 fkey, api_label(a.fallback_base_url))
+            self.switched = None        # {"at": UTC time, "episodes_done": n} once the run moved to the fallback
+            self.out_of_credit = False  # every endpoint answered with balance errors: start no new episode
+
+        def switch_to_fallback(self):
+            with self.lock:
+                if self.fallback and self.url != self.fallback[0]:
+                    self.url, self.model, self.key, self.api = self.fallback
+                    self.switched = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                     "episodes_done": n_done[0]}
+                    self._count("switched_to_fallback")
+                    print(f"switching to the fallback endpoint ({self.api}) after balance errors", flush=True)
 
         def chat(self, messages, max_tokens, temperature, seed):
             # Same body as halo_eval.Client.chat (thinking flag included), plus --extra-body if given.
             think = os.environ.get("IGYM_THINKING", "0") == "1"
-            body = {"model": self.model, "messages": messages, "max_tokens": max_tokens,
-                    "temperature": temperature, "seed": seed, "chat_template_kwargs": {"enable_thinking": think},
-                    **extra_body}
-            data = json.dumps(body).encode()
-            headers = {"Content-Type": "application/json", "Authorization": f"Bearer {self.key}"}
-            errors, bad_request = [], 0
+            errors, bad_request, balance = [], 0, collections.Counter()
             for attempt in range(10):
+                with self.lock:   # the endpoint can change between attempts (failover)
+                    url, model, api_key, api = self.url, self.model, self.key, self.api
+                body = {"model": model, "messages": messages, "max_tokens": max_tokens,
+                        "temperature": temperature, "seed": seed, "chat_template_kwargs": {"enable_thinking": think},
+                        **extra_body}
+                data = json.dumps(body).encode()
+                headers = {"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"}
                 t0 = time.time()
                 try:
-                    req = urllib.request.Request(self.url, data=data, headers=headers)
+                    req = urllib.request.Request(url, data=data, headers=headers)
                     with urllib.request.urlopen(req, timeout=self.timeout) as r:
                         resp = json.loads(r.read())
                     ch = resp["choices"][0]
                 except urllib.error.HTTPError as e:
                     txt = e.read().decode(errors="replace")[:500]
-                    errors.append({"http": e.code, "body": txt, "secs": round(time.time() - t0, 1)})
+                    errors.append({"http": e.code, "body": txt, "secs": round(time.time() - t0, 1), "api": api})
                     self._count(f"http_{e.code}")
+                    if any(w in txt.lower() for w in BALANCE_WORDS):
+                        balance[url] += 1
+                        if balance[url] >= 3:
+                            if self.fallback and url != self.fallback[0]:
+                                self.switch_to_fallback()
+                                continue
+                            self.out_of_credit = True
+                            self._count("out_of_credit")
+                            raise InfraError(json.dumps(errors[-3:]))
                     infra_words = ("rate", "credit", "balance", "quota", "insufficient", "overload", "capacity")
                     if e.code in (400, 413, 422) and not any(w in txt.lower() for w in infra_words):
                         bad_request += 1
                         if bad_request >= 3:   # deterministic rejection of this request: a refusal / no answer
                             self._count("rejected_request")
-                            tl.calls.append({"turn": len(tl.calls), "seed": seed, "rejected": True, "errors": errors})
+                            tl.calls.append({"turn": len(tl.calls), "seed": seed, "rejected": True, "errors": errors,
+                                             "api": api})
                             return ""
                         time.sleep(5)
                         continue
                     time.sleep(min(120, 10 * 2 ** attempt))
                     continue
                 except Exception as e:  # noqa: BLE001 - network, timeout, malformed JSON: infrastructure
-                    errors.append({"error": f"{type(e).__name__}: {str(e)[:300]}", "secs": round(time.time() - t0, 1)})
+                    errors.append({"error": f"{type(e).__name__}: {str(e)[:300]}", "secs": round(time.time() - t0, 1),
+                                   "api": api})
                     self._count("request_error")
                     time.sleep(min(120, 10 * 2 ** attempt))
                     continue
@@ -168,7 +230,8 @@ def main():
                        "cost_source": (u.get("cost_details") or {}).get("source"),
                        "content_chars": len(content), "has_code": has_code,
                        "reasoning_chars": len(msg.get("reasoning") or msg.get("reasoning_content") or ""),
-                       "served_model": resp.get("model"), "secs": round(time.time() - t0, 1), "errors": errors}
+                       "served_model": resp.get("model"), "secs": round(time.time() - t0, 1), "errors": errors,
+                       "api": api, "upstream_provider": resp.get("provider")}
                 if not has_code:
                     rec["content_head"] = content[:600]
                     rec["content_tail"] = content[-300:] if len(content) > 600 else ""
@@ -212,8 +275,12 @@ def main():
         except InfraError as e:
             row, status = None, f"infra: {str(e)[:400]}"
         cost = sum(c.get("cost", 0.0) for c in tl.calls)
+        api = "+".join(sorted({c["api"] for c in tl.calls if c.get("api")}, key=lambda s: s != client.primary_api)) \
+            or client.api
         urow = {"target_id": path.stem, "status": status, "cost": round(cost, 6), "calls": tl.calls,
-                "secs": round(time.time() - t0, 1)}
+                "secs": round(time.time() - t0, 1), "api": api}
+        if row is not None:
+            row["api"] = api
         with wlock:
             with usage_path.open("a") as f:
                 f.write(json.dumps(urow) + "\n")
@@ -231,6 +298,9 @@ def main():
     with cf.ThreadPoolExecutor(a.workers) as ex:
         while True:
             while len(pending) < a.workers and stop == "all targets started":
+                if client.out_of_credit:
+                    stop = "out of API credit: balance errors on every endpoint"
+                    break
                 f = next(it, None)
                 if f is None:
                     break
@@ -259,8 +329,14 @@ def main():
     for c in calls:
         for k in ("prompt_tokens", "completion_tokens", "reasoning_tokens", "cached_tokens"):
             tot[k] += c.get(k, 0) or 0
+    cost_by_api = collections.defaultdict(float)
+    for u in usage:
+        cost_by_api[u.get("api", "unrecorded")] += u["cost"]
     summary = {
         "model": a.model, "label": a.label, "base_url": a.base_url, "seed": a.seed, "targets_dir": Path(a.targets).name,
+        "fallback_base_url": a.fallback_base_url or None, "fallback_model": a.fallback_model or None,
+        "switched_to_fallback": client.switched,
+        "episodes_by_api": dict(collections.Counter(r.get("api", "unrecorded") for r in rows)),
         "settings": {"temperature": halo_eval.TEMPERATURE, "max_tokens": halo_eval.MAX_TOKENS,
                      "max_turns": halo_eval.MAX_TURNS, "mutants": halo_eval.MUTANTS, "extra_body": extra_body,
                      "workers": a.workers, "grade_jobs": a.grade_jobs},
@@ -269,6 +345,10 @@ def main():
         "stop": stop, "budget_usd": a.budget,
         "splits": {"extra": halo_eval.summarize(rows)},
         "usage": {"calls": len(calls), **tot, "cost_usd": round(sum(u["cost"] for u in usage), 4),
+                  "cost_usd_by_api": {k: round(v, 4) for k, v in sorted(cost_by_api.items())},
+                  "calls_by_api": dict(collections.Counter(str(c.get("api") or u.get("api", "unrecorded"))
+                                                           for u in usage for c in u["calls"])),
+                  "upstream_providers": dict(collections.Counter(str(c.get("upstream_provider")) for c in calls)),
                   "finish": dict(collections.Counter(str(c.get("finish")) for c in calls)),
                   "no_code_turns": sum(1 for c in calls if not c.get("has_code")),
                   "rejected_requests": sum(1 for c in calls if c.get("rejected")),

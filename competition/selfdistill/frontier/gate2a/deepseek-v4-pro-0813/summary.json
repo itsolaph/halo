@@ -4,6 +4,13 @@
   "base_url": "https://inference-api.nousresearch.com/v1",
   "seed": 0,
   "targets_dir": "fresh",
+  "fallback_base_url": "https://openrouter.ai/api/v1",
+  "fallback_model": null,
+  "switched_to_fallback": null,
+  "episodes_by_api": {
+    "unrecorded": 129,
+    "nous": 65
+  },
   "settings": {
     "temperature": 0.6,
     "max_tokens": 16384,
@@ -18,44 +25,55 @@
     "grade_jobs": 3
   },
   "targets_total": 194,
-  "episodes_scored": 129,
+  "episodes_scored": 194,
   "episodes_infra_failed": [],
-  "stop": "budget: spent $9.086 + 8 x $0.0686 > $9.6",
-  "budget_usd": 9.6,
+  "stop": "all targets started",
+  "budget_usd": 15.4,
   "splits": {
     "extra": {
-      "episodes": 129,
-      "kill_rate": 0.49709302325581395,
-      "valid_suite": 0.5038759689922481,
-      "compile": 0.9069767441860465,
-      "first_turn_valid": 0.13953488372093023,
-      "kill_rate_if_valid": 0.9865384615384616,
-      "mean_turns": 2.5193798449612403
+      "episodes": 194,
+      "kill_rate": 0.5038659793814433,
+      "valid_suite": 0.5103092783505154,
+      "compile": 0.8917525773195877,
+      "first_turn_valid": 0.16494845360824742,
+      "kill_rate_if_valid": 0.9873737373737373,
+      "mean_turns": 2.4896907216494846
     }
   },
   "usage": {
-    "calls": 325,
-    "prompt_tokens": 2195486,
-    "completion_tokens": 1906473,
+    "calls": 483,
+    "prompt_tokens": 3404649,
+    "completion_tokens": 2982310,
     "reasoning_tokens": 0,
-    "cached_tokens": 1330252,
-    "cost_usd": 9.4209,
+    "cached_tokens": 1959552,
+    "cost_usd": 14.777,
+    "cost_usd_by_api": {
+      "nous": 5.3561,
+      "unrecorded": 9.4209
+    },
+    "calls_by_api": {
+      "unrecorded": 325,
+      "nous": 158
+    },
+    "upstream_providers": {
+      "None": 483
+    },
     "finish": {
-      "stop": 306,
-      "length": 17,
+      "stop": 445,
+      "length": 36,
       "error": 2
     },
     "no_code_turns": 0,
     "rejected_requests": 0,
     "served_models": {
-      "deepseek/deepseek-v4-pro-0813": 325
+      "deepseek/deepseek-v4-pro-0813": 483
     }
   },
   "client_stats": {
     "http_404": 1,
-    "finish_stop": 109,
-    "finish_length": 3,
-    "request_error": 2
+    "finish_stop": 139,
+    "finish_length": 19,
+    "request_error": 8
   },
-  "secs": 428
+  "secs": 1972
 }
