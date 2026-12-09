@@ -6,6 +6,8 @@ commands out of competition/submission.yaml and runs them as written, one after 
   --what base    eval_command (base model) for seeds 0, 1, 2, in the public vLLM image (seed 0 verbatim, then the
                  same command with --seed 1|2 and the matching --out)
   --what tuned   run.command (the adapter, seed 0, verbatim) and eval_command switched to --model tuned, seeds 1, 2
+  --what pbase|ptuned  the same eval_command with --model base|tuned and --system-extra prompts/strong_baseline.md
+                 (the prompted arms), one seed per job (--seeds N)
   --what train   finetune.command (scripts/train_e2.sh) in the image the adapter was trained in (hopper-1.3.0), then
                  compares the new adapter with the published one: is the ck12 half identical, how close is the
                  SMPO half (cosine of each module's B @ A)
@@ -30,7 +32,7 @@ PUBLISHED = "olaphlol/invariantgym-gemma4-26b-smpo"
 HERE = Path(__file__).resolve().parent
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--what", required=True, choices=["base", "tuned", "train", "quick"])
+ap.add_argument("--what", required=True, choices=["base", "tuned", "pbase", "ptuned", "train", "quick"])
 ap.add_argument("--train-run", default="", help="bucket run name of the train job (for --what quick)")
 ap.add_argument("--seeds", default="0", help="decoding seeds for --what quick, e.g. '0 1'")
 ap.add_argument("--timeout", default="")
@@ -90,9 +92,9 @@ PY
 """
 
 SEEDS = args.seeds.split()
-if args.what in ("base", "tuned", "quick"):
+if args.what in ("base", "tuned", "pbase", "ptuned", "quick"):
     RUN = f"cleanroom_e2_{args.what}_s{''.join(SEEDS)}_{sha}"
-if args.what in ("base", "tuned"):
+if args.what in ("base", "tuned", "pbase", "ptuned"):
     timeout = args.timeout or f"{20 + 20 * len(SEEDS)}m"
     WORK = r"""
 # the commands, out of the manifest: seed 0 as written, seeds 1 and 2 with only --seed/--out (and --model) changed
@@ -115,7 +117,13 @@ def swap(cmd, model, seed):
         assert cmd.count(old) == 1, (old, cmd)
         cmd = cmd.replace(old, new)
     return cmd
-if what == "base":
+if what in ("pbase", "ptuned"):
+    model = "base" if what == "pbase" else "tuned"
+    rows = []
+    for s in (0, 1, 2):
+        c = swap(eval_cmd, model, s).replace("results/%s_s%d" % (model, s), "results/%s_s%d" % (what, s))
+        rows.append(("%s_s%d" % (what, s), c + " --system-extra prompts/strong_baseline.md"))
+elif what == "base":
     rows = [("base_s0", eval_cmd)] + [("base_s%d" % s, swap(eval_cmd, "base", s)) for s in (1, 2)]
 else:
     if run_cmd != swap(eval_cmd, "tuned", 0):

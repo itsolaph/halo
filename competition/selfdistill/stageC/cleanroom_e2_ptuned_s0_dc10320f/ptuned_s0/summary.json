@@ -1,0 +1,42 @@
+{
+  "model": "tuned",
+  "label": "tuned",
+  "seed": 0,
+  "system_extra": "/tmp/halo/competition/invariantgym/prompts/strong_baseline.md",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24
+  },
+  "splits": {
+    "unseen_families": {
+      "episodes": 111,
+      "kill_rate": 0.4624624624624625,
+      "valid_suite": 0.4954954954954955,
+      "compile": 0.8918918918918919,
+      "first_turn_valid": 0.12612612612612611,
+      "kill_rate_if_valid": 0.9333333333333333,
+      "mean_turns": 2.5315315315315314
+    },
+    "curated": {
+      "episodes": 7,
+      "kill_rate": 0.7738095238095238,
+      "valid_suite": 0.8571428571428571,
+      "compile": 1.0,
+      "first_turn_valid": 0.2857142857142857,
+      "kill_rate_if_valid": 0.9027777777777778,
+      "mean_turns": 2.142857142857143
+    },
+    "real_bugs": {
+      "episodes": 2,
+      "kill_rate": 0.0,
+      "valid_suite": 0.0,
+      "compile": 1.0,
+      "first_turn_valid": 0.0,
+      "kill_rate_if_valid": 0.0,
+      "mean_turns": 3.0
+    }
+  },
+  "secs": 1120
+}

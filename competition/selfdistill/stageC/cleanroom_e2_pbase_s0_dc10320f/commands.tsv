@@ -1,0 +1,1 @@
+pbase_s0	cd competition/invariantgym && bash scripts/eval.sh --model base --seed 0 --out results/pbase_s0 --system-extra prompts/strong_baseline.md

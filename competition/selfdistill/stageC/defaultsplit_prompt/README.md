@@ -1,0 +1,5 @@
+Prompted arms on the judges' default split (unseen_families, 111 contracts, seeds 0-2), one H200 job per arm x seed from an archive of fork commit dc10320f (jobs.txt; launcher `hf_cleanroom_e2.py --what pbase|ptuned`).
+pbase = `eval.sh --model base --system-extra prompts/strong_baseline.md`; ptuned = same with `--model tuned` (the submitted adapter). The base and tuned rows are the earlier clean-room rows (fc0f46b9, `../cleanroom_e2_{base,tuned}_s*`, 32.04 / 55.19).
+Those ran before the chat-template pin, but on Halo 12fac07e whose Gemma 4 template (blob 0323ffdb) is byte-identical to the pinned copy, so all four arms were served the same template and are comparable (no rerun).
+`score_defaultsplit_prompt.py` -> `rows.jsonl` (all 4 arms x 3 seeds x 111) and `summary.json`; CI = bootstrap over the 111 contracts (10,000 draws), each contract averaged over the 3 seeds so pairs are contract+seed.
+`collect_defaultsplit_prompt.py` pulls the job outputs from the bucket and prints minutes and cost (120.4 H200-min, $10.03).

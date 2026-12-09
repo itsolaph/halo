@@ -1,0 +1,2 @@
+ptuned_s2 start 2026-12-09T01:11:29Z: cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 2 --out results/ptuned_s2 --system-extra prompts/strong_baseline.md
+ptuned_s2 rc=0 secs=1579

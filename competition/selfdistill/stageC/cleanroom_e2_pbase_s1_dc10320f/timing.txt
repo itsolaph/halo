@@ -1,0 +1,2 @@
+pbase_s1 start 2026-12-09T01:11:13Z: cd competition/invariantgym && bash scripts/eval.sh --model base --seed 1 --out results/pbase_s1 --system-extra prompts/strong_baseline.md
+pbase_s1 rc=0 secs=858
