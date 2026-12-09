@@ -1,0 +1,55 @@
+{
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "label": "deepseek-v4-pro-0813",
+  "base_url": "https://inference-api.nousresearch.com/v1",
+  "seed": 0,
+  "targets_dir": "fresh",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24,
+    "extra_body": {},
+    "workers": 6,
+    "grade_jobs": 4
+  },
+  "targets_total": 6,
+  "episodes_scored": 6,
+  "episodes_infra_failed": [],
+  "stop": "all targets started",
+  "budget_usd": 1.5,
+  "splits": {
+    "extra": {
+      "episodes": 6,
+      "kill_rate": 0.8125,
+      "valid_suite": 0.8333333333333334,
+      "compile": 1.0,
+      "first_turn_valid": 0.0,
+      "kill_rate_if_valid": 0.975,
+      "mean_turns": 2.1666666666666665
+    }
+  },
+  "usage": {
+    "calls": 13,
+    "prompt_tokens": 49265,
+    "completion_tokens": 156156,
+    "reasoning_tokens": 102989,
+    "cached_tokens": 11520,
+    "cost_usd": 0.7071,
+    "finish": {
+      "stop": 9,
+      "length": 4
+    },
+    "no_code_turns": 1,
+    "rejected_requests": 0,
+    "served_models": {
+      "deepseek/deepseek-v4-pro-0813": 13
+    }
+  },
+  "client_stats": {
+    "finish_stop": 9,
+    "finish_length": 4,
+    "empty_content": 1
+  },
+  "secs": 218
+}

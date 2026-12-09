@@ -1,0 +1,54 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "label": "gemini-4-hydrogen",
+  "base_url": "https://inference-api.nousresearch.com/v1",
+  "seed": 0,
+  "targets_dir": "fresh",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24,
+    "extra_body": {},
+    "workers": 6,
+    "grade_jobs": 4
+  },
+  "targets_total": 6,
+  "episodes_scored": 6,
+  "episodes_infra_failed": [],
+  "stop": "all targets started",
+  "budget_usd": 1.5,
+  "splits": {
+    "extra": {
+      "episodes": 6,
+      "kill_rate": 1.0,
+      "valid_suite": 1.0,
+      "compile": 1.0,
+      "first_turn_valid": 0.5,
+      "kill_rate_if_valid": 1.0,
+      "mean_turns": 1.8333333333333333
+    }
+  },
+  "usage": {
+    "calls": 11,
+    "prompt_tokens": 65786,
+    "completion_tokens": 138470,
+    "reasoning_tokens": 59694,
+    "cached_tokens": 16108,
+    "cost_usd": 1.1142,
+    "finish": {
+      "stop": 9,
+      "length": 2
+    },
+    "no_code_turns": 0,
+    "rejected_requests": 0,
+    "served_models": {
+      "google/gemini-4-hydrogen": 11
+    }
+  },
+  "client_stats": {
+    "finish_stop": 9,
+    "finish_length": 2
+  },
+  "secs": 225
+}

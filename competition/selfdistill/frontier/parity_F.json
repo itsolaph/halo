@@ -1,0 +1,150 @@
+{
+ "n": 12,
+ "matches": 12,
+ "rows": [
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_e2_ep1_s0/extra.jsonl",
+   "target_id": "synth_search_tree",
+   "stored_stage": "graded",
+   "stored_killed": 23,
+   "regrade_stage": "graded",
+   "regrade_killed": 23,
+   "graded": 24,
+   "secs": 54.7,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_e2_ep1_s0/extra.jsonl",
+   "target_id": "real_op_utils_multicall",
+   "stored_stage": "graded",
+   "stored_killed": 5,
+   "regrade_stage": "graded",
+   "regrade_killed": 5,
+   "graded": 11,
+   "secs": 3.4,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_e2_ep1_s0/extra.jsonl",
+   "target_id": "synth_rational",
+   "stored_stage": "graded",
+   "stored_killed": 24,
+   "regrade_stage": "graded",
+   "regrade_killed": 24,
+   "graded": 24,
+   "secs": 5.1,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_e2_ep1_s0/extra.jsonl",
+   "target_id": "real_sy_accounts_liberc7579",
+   "stored_stage": "compile",
+   "stored_killed": 0,
+   "regrade_stage": "compile",
+   "regrade_killed": 0,
+   "graded": 19,
+   "secs": 0.6,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_e2_ep1_s0/extra.jsonl",
+   "target_id": "real_op_token_common_erc2981",
+   "stored_stage": "pass",
+   "stored_killed": 0,
+   "regrade_stage": "pass",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 1.6,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_e2_ep1_s0/extra.jsonl",
+   "target_id": "real_op_utils_nonceskeyed",
+   "stored_stage": "pass",
+   "stored_killed": 0,
+   "regrade_stage": "pass",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 1.4,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_prompted_s0/extra.jsonl",
+   "target_id": "real_op_utils_introspection_erc165checker",
+   "stored_stage": "graded",
+   "stored_killed": 14,
+   "regrade_stage": "graded",
+   "regrade_killed": 14,
+   "graded": 17,
+   "secs": 4.0,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_prompted_s0/extra.jsonl",
+   "target_id": "synth_union_find",
+   "stored_stage": "graded",
+   "stored_killed": 15,
+   "regrade_stage": "graded",
+   "regrade_killed": 15,
+   "graded": 24,
+   "secs": 4.9,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_prompted_s0/extra.jsonl",
+   "target_id": "real_op_access_ownable",
+   "stored_stage": "graded",
+   "stored_killed": 11,
+   "regrade_stage": "graded",
+   "regrade_killed": 11,
+   "graded": 11,
+   "secs": 3.1,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_prompted_s0/extra.jsonl",
+   "target_id": "real_op_utils_nonceskeyed",
+   "stored_stage": "compile",
+   "stored_killed": 0,
+   "regrade_stage": "compile",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 0.7,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_prompted_s0/extra.jsonl",
+   "target_id": "real_sy_utils_merkletreelib",
+   "stored_stage": "pass",
+   "stored_killed": 0,
+   "regrade_stage": "pass",
+   "regrade_killed": 0,
+   "graded": 22,
+   "secs": 1.3,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageF/out/stageF_transfer/transfer_prompted_s0/extra.jsonl",
+   "target_id": "real_sy_utils_libmap",
+   "stored_stage": "compile",
+   "stored_killed": 0,
+   "regrade_stage": "compile",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 0.2,
+   "match": true,
+   "feedback": ""
+  }
+ ]
+}

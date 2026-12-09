@@ -1,0 +1,150 @@
+{
+ "n": 12,
+ "matches": 12,
+ "rows": [
+  {
+   "rows": "../stageE/gate2a/fresh3_e2_ep1_s0/extra.jsonl",
+   "target_id": "gen_fixed_point_9249_001852",
+   "stored_stage": "graded",
+   "stored_killed": 22,
+   "regrade_stage": "graded",
+   "regrade_killed": 22,
+   "graded": 24,
+   "secs": 5.7,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_e2_ep1_s0/extra.jsonl",
+   "target_id": "gen_tally_vote_9244_59e193",
+   "stored_stage": "graded",
+   "stored_killed": 21,
+   "regrade_stage": "graded",
+   "regrade_killed": 21,
+   "graded": 24,
+   "secs": 6.7,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_e2_ep1_s0/extra.jsonl",
+   "target_id": "gen_interval_map_9206_c744a3",
+   "stored_stage": "graded",
+   "stored_killed": 21,
+   "regrade_stage": "graded",
+   "regrade_killed": 21,
+   "graded": 24,
+   "secs": 8.0,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_e2_ep1_s0/extra.jsonl",
+   "target_id": "gen_escrow_fsm_9210_949dac",
+   "stored_stage": "compile",
+   "stored_killed": 0,
+   "regrade_stage": "compile",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 1.0,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_e2_ep1_s0/extra.jsonl",
+   "target_id": "gen_fixed_point_9214_6ab4a9",
+   "stored_stage": "pass",
+   "stored_killed": 0,
+   "regrade_stage": "pass",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 1.3,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_e2_ep1_s0/extra.jsonl",
+   "target_id": "gen_interval_map_9247_d79de2",
+   "stored_stage": "compile",
+   "stored_killed": 0,
+   "regrade_stage": "compile",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 0.9,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_base_s0/extra.jsonl",
+   "target_id": "gen_interval_map_9236_d690d1",
+   "stored_stage": "graded",
+   "stored_killed": 21,
+   "regrade_stage": "graded",
+   "regrade_killed": 21,
+   "graded": 24,
+   "secs": 6.4,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_base_s0/extra.jsonl",
+   "target_id": "gen_interval_map_9244_7ed628",
+   "stored_stage": "graded",
+   "stored_killed": 21,
+   "regrade_stage": "graded",
+   "regrade_killed": 21,
+   "graded": 24,
+   "secs": 7.0,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_base_s0/extra.jsonl",
+   "target_id": "gen_escrow_fsm_9214_9538f7",
+   "stored_stage": "graded",
+   "stored_killed": 19,
+   "regrade_stage": "graded",
+   "regrade_killed": 19,
+   "graded": 24,
+   "secs": 6.4,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_base_s0/extra.jsonl",
+   "target_id": "gen_fixed_point_9203_474f93",
+   "stored_stage": "compile",
+   "stored_killed": 0,
+   "regrade_stage": "compile",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 0.7,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_base_s0/extra.jsonl",
+   "target_id": "gen_interval_map_9204_7ec31f",
+   "stored_stage": "pass",
+   "stored_killed": 0,
+   "regrade_stage": "pass",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 1.1,
+   "match": true,
+   "feedback": ""
+  },
+  {
+   "rows": "../stageE/gate2a/fresh3_base_s0/extra.jsonl",
+   "target_id": "gen_interval_map_9201_9a540a",
+   "stored_stage": "compile",
+   "stored_killed": 0,
+   "regrade_stage": "compile",
+   "regrade_killed": 0,
+   "graded": 24,
+   "secs": 0.7,
+   "match": true,
+   "feedback": ""
+  }
+ ]
+}

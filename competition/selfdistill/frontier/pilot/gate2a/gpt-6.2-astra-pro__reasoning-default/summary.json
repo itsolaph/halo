@@ -1,0 +1,52 @@
+{
+  "model": "openai/gpt-6.2-astra-pro",
+  "label": "gpt-6.2-astra-pro",
+  "base_url": "https://inference-api.nousresearch.com/v1",
+  "seed": 0,
+  "targets_dir": "fresh",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24,
+    "extra_body": {},
+    "workers": 1,
+    "grade_jobs": 4
+  },
+  "targets_total": 1,
+  "episodes_scored": 1,
+  "episodes_infra_failed": [],
+  "stop": "budget: spent $0.588 + 1 x $0.5878 > $1.0",
+  "budget_usd": 1.0,
+  "splits": {
+    "extra": {
+      "episodes": 1,
+      "kill_rate": 1.0,
+      "valid_suite": 1.0,
+      "compile": 1.0,
+      "first_turn_valid": 0.0,
+      "kill_rate_if_valid": 1.0,
+      "mean_turns": 2.0
+    }
+  },
+  "usage": {
+    "calls": 2,
+    "prompt_tokens": 28091,
+    "completion_tokens": 10564,
+    "reasoning_tokens": 544,
+    "cached_tokens": 8450,
+    "cost_usd": 0.5878,
+    "finish": {
+      "stop": 2
+    },
+    "no_code_turns": 0,
+    "rejected_requests": 0,
+    "served_models": {
+      "openai/gpt-6.2-astra-pro": 2
+    }
+  },
+  "client_stats": {
+    "finish_stop": 2
+  },
+  "secs": 90
+}

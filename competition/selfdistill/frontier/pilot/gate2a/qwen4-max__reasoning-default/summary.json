@@ -1,0 +1,55 @@
+{
+  "model": "qwen/qwen4-max",
+  "label": "qwen4-max",
+  "base_url": "https://inference-api.nousresearch.com/v1",
+  "seed": 0,
+  "targets_dir": "fresh",
+  "settings": {
+    "temperature": 0.6,
+    "max_tokens": 16384,
+    "max_turns": 3,
+    "mutants": 24,
+    "extra_body": {},
+    "workers": 6,
+    "grade_jobs": 4
+  },
+  "targets_total": 6,
+  "episodes_scored": 6,
+  "episodes_infra_failed": [],
+  "stop": "budget: spent $0.907 + 4 x $0.1600 > $1.5",
+  "budget_usd": 1.5,
+  "splits": {
+    "extra": {
+      "episodes": 6,
+      "kill_rate": 0.5,
+      "valid_suite": 0.5,
+      "compile": 0.8333333333333334,
+      "first_turn_valid": 0.0,
+      "kill_rate_if_valid": 1.0,
+      "mean_turns": 2.8333333333333335
+    }
+  },
+  "usage": {
+    "calls": 17,
+    "prompt_tokens": 81731,
+    "completion_tokens": 227824,
+    "reasoning_tokens": 130872,
+    "cached_tokens": 25344,
+    "cost_usd": 1.0561,
+    "finish": {
+      "length": 9,
+      "stop": 8
+    },
+    "no_code_turns": 2,
+    "rejected_requests": 0,
+    "served_models": {
+      "qwen/qwen4-max": 17
+    }
+  },
+  "client_stats": {
+    "finish_length": 9,
+    "empty_content": 2,
+    "finish_stop": 8
+  },
+  "secs": 391
+}
