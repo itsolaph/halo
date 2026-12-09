@@ -328,6 +328,93 @@ def main():
         print("   first file passes, % of episodes (first_turn_stage == graded):", json.dumps(first))
         print("   contracts with at least one kill in any seed, and contracts no arm kills anything on:", json.dumps(reach_n))
 
+    # ---- audits (post-hoc, not pre-registered) ----------------------------------------------------------
+    # Each JSON in selfdistill/audit/ is written by the script of the same name from the stored rows (plus a
+    # CPU-only regrade that records which mutants each passing suite kills). Copied here unchanged.
+    AU = os.path.join(ROOT, "selfdistill", "audit")
+    au = {k: json.load(open(os.path.join(AU, f"{k}.json")))
+          for k in ("stageF_audit", "retrain_margin", "gaming_table", "funnel") if os.path.exists(os.path.join(AU, f"{k}.json"))}
+    if au:
+        N["audits"] = au
+        print("\naudits (post-hoc, not pre-registered; scripts and outputs in selfdistill/audit/)")
+        if "stageF_audit" in au and "gaming_table" in au:
+            print("   kill-set regrade (same grader, mutant sample and fuzz seed; kill counts must match the stored rows):",
+                  "stage F reproduced/passing", au["stageF_audit"]["regrade_reproduced"],
+                  "| gate 2A passing suites, all asserted equal:", sum(v["passing_suites"] for v in au["gaming_table"]["arms"].values()))
+
+        def cmp_line(name, c):
+            return (f"      {name:<26} {c['pp']:+6.2f} pp  CI {c['ci95'][0]:+.2f}..{c['ci95'][1]:+.2f}  p={c['p']}"
+                    + (f"  wins/losses/ties {c['wins']}/{c['losses']}/{c['ties']}" if "wins" in c else ""))
+        if "stageF_audit" in au:
+            a = au["stageF_audit"]
+            d, z, h, m, e = a["denominators"], a["zero_kill"], a["harness_errors"], a["mutants"], a["equivalence_check"]
+            print(f"   stage F contracts: {d['contracts']} = {d['third_party']} third-party + {d['others']} others;",
+                  json.dumps(d["by_family"]), "| graded mutants", d["graded_mutants"], json.dumps(d["graded_mutants_by_family"]),
+                  "| candidate mutants in the target files", d["candidate_mutants"], json.dumps(d["candidate_mutants_by_family"]))
+            for f, o in d["others_detail"].items():
+                print(f"      {f}: {o['n']} contracts, {o['graded_mutants']} graded mutants; {o['what']}")
+            print(f"   stage F zero-kill contracts: {z['contracts']} ({z['third_party']} third-party)", json.dumps(z["by_family"]),
+                  "| why:", json.dumps(z["why"]))
+            print("      per arm, best episode of 3 seeds on those contracts:", json.dumps(z["per_arm_best_of_3_seeds"]))
+            print("      contracts (of 84) where the arm never passes on the original:", json.dumps(z["contracts_where_arm_never_passes_of_84"]))
+            print(f"   harness errors (HTTP 400, empty third turn): {h['episodes']}", json.dumps(h["by_arm"]), "by seed",
+                  json.dumps(h["by_seed"]), f"| {h['on_zero_kill_contracts']} on zero-kill contracts | third-turn rescues:",
+                  json.dumps({k: v["pct"] for k, v in h["third_turn_rescue_rate"].items()}), "| expected passes lost", h["expected_lost_passes"])
+            print("   graded mutants:", json.dumps(m))
+            print(f"   equivalence hand check, {e['sampled']} of {e['pool']} never-killed mutants ({e['pool_contracts']} contracts):",
+                  json.dumps(e["verdicts"]), "| equivalent, Wilson 95%:", e["equivalent_wilson95"], "| equivalent or hard:",
+                  e["equivalent_or_hard_wilson95"])
+            print("      zero-kill contracts that did get a passing suite, every mutant read:", json.dumps(e["zero_kill_contracts_with_a_passing_suite"]))
+            for part in ("all", "third_party"):
+                k = a["killable_subset"][part]
+                print(f"   killable subset ({part}: {k['contracts']} contracts, {k['killable_mutants']} mutants), kill %:", json.dumps(k["kill_pct"]))
+                for name, c in k["comparisons"].items():
+                    print(cmp_line(name, c))
+            print("   killable mutants found by the arm in any seed:", json.dumps(a["killable_subset"]["found_in_any_seed"]))
+        if "retrain_margin" in au:
+            a = au["retrain_margin"]
+            ck = a["checks"]
+            print("   gate 2A row files checked:", len(ck), "| all on the 194 hashed contracts:",
+                  all(c["contracts"] == 194 and c["same_194_as_hash_list"] for c in ck.values()),
+                  "| decoding seeds:", json.dumps({k: c["seeds"] for k, c in ck.items()}))
+            for key in ("four_adapters_vs_prompted_3seed", "four_adapters_vs_prompted_seed0"):
+                g = a[key]
+                print(f"   gate 2A, mean of 4 step-2 adapters vs {g['reference']} ({g['reference_kill']}): {g['mean_of_adapters_kill']},"
+                      f" {g['margin_pp']:+.2f} pp, hierarchical CI {g['hier_ci95'][0]:+.2f}..{g['hier_ci95'][1]:+.2f}; lowest: {g['lowest']}")
+                for name, p in g["per_adapter"].items():
+                    c = next(v for kk, v in p.items() if kk != "kill")
+                    print(cmp_line(f"{name} {p['kill']}", c))
+            t = a["e2_ep1_seed0_two_runs"]
+            print("   submitted adapter, seed 0, two serving runs:", t["gate2a"], t["retrain_check"], "|", cmp_line("rerun - gate 2A", t["rerun_minus_gate2a"]).strip())
+        if "gaming_table" in au:
+            a = au["gaming_table"]
+            print("   gate 2A passing suites, median lines/tests/invariants/asserts/expectRevert | pass % | kill % of passing suites:")
+            for arm, v in a["arms"].items():
+                s = v["size_of_passing_suites"]
+                print(f"      {arm:<9}", "/".join(str(s[k]["median"]) for k in ("lines", "tests", "invariants", "asserts", "expect_reverts")),
+                      f"| {v['passes_original_pct']} | {v['kill_pct_of_passing_suites']} | mean lines {s['lines']['mean']}",
+                      "| by size bin", a["size_bins_lines"]["labels"], [b["kill_pct"] for b in v["by_size_bin"]])
+            print("   gate 2A kill % by Gambit operator, all episodes (mutants per operator", json.dumps(a["mutants_by_operator"]) + "):")
+            for arm, v in a["arms"].items():
+                print(f"      {arm:<9}", json.dumps(v["kill_pct_by_operator"]))
+            print("   gate 2A kill % by Gambit operator, passing suites only:")
+            for arm, v in a["arms"].items():
+                print(f"      {arm:<9}", json.dumps(v["kill_pct_by_operator_passing_only"]))
+            print("   gate 2A passing suites per arm:", json.dumps({k: v["passing_suites"] for k, v in a["arms"].items()}),
+                  "| mean invariant_ functions per passing suite:",
+                  json.dumps({k: v["size_of_passing_suites"]["invariants"]["mean"] for k, v in a["arms"].items()}))
+            print("   pattern scan, hits in passing suites: gate 2A", json.dumps({k: v["scan_gate2a"]["hits_passing"] for k, v in a["arms"].items()}),
+                  "stage F", json.dumps({k: v["hits_passing"] for k, v in a["scan_stageF"].items()}))
+            print("      hits in all final suites: gate 2A", json.dumps({k: v["scan_gate2a"]["hits"] for k, v in a["arms"].items()}),
+                  "stage F", json.dumps({k: v["hits"] for k, v in a["scan_stageF"].items()}))
+        if "funnel" in au:
+            a = au["funnel"]
+            for part in ("gate2a", "stageF_all84", "stageF_third_party75"):
+                print(f"   funnel {part}, % of episodes: compiles -> passes on the original -> kills >= 1 | kill % | kill % of passing suites")
+                for arm, f in a[part].items():
+                    print(f"      {arm:<9} {f['compiled_pct']} -> {f['passes_original_pct']} -> {f['kills_ge1_pct']} | {f['kill_pct']}"
+                          f" | {f['kill_pct_when_passing']}  final stages {json.dumps(f['final_stage_counts'])}")
+
     json.dump(N, open(os.path.join(ROOT, "writeup", "numbers.json"), "w"), indent=1)
     print("\nwrote writeup/numbers.json")
 

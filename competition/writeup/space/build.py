@@ -135,7 +135,7 @@ page = f"""<!doctype html>
 {body_html}
   </main>
 </div>
-<footer class="foot">Every number on this page comes from stored eval rows. <code>writeup/numbers.py</code> in the code repo rebuilds step 1's and reads step 2's from the result files that the <code>selfdistill/stageE/</code> scorers rebuild.</footer>
+<footer class="foot">Every number on this page comes from stored eval rows. <code>writeup/numbers.py</code> in the code repo rebuilds step 1's and reads step 2's from the result files that the <code>selfdistill/stageE/</code> and <code>selfdistill/stageF/</code> scorers rebuild, and the audits from <code>selfdistill/audit/</code>.</footer>
 </body>
 </html>
 """

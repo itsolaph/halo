@@ -1,0 +1,261 @@
+{
+ "note": "post-hoc; not pre-registered. Retrains ran decoding seed 0 only.",
+ "checks": {
+  "gate2a/prompted_s0": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    0
+   ],
+   "same_194_as_hash_list": true
+  },
+  "gate2a/prompted_s1": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    1
+   ],
+   "same_194_as_hash_list": true
+  },
+  "gate2a/prompted_s2": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    2
+   ],
+   "same_194_as_hash_list": true
+  },
+  "gate2a/e2_ep1_s0": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    0
+   ],
+   "same_194_as_hash_list": true
+  },
+  "gate2a/e2_ep1_s1": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    1
+   ],
+   "same_194_as_hash_list": true
+  },
+  "gate2a/e2_ep1_s2": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    2
+   ],
+   "same_194_as_hash_list": true
+  },
+  "retrain/e2_ep1": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    0
+   ],
+   "same_194_as_hash_list": true
+  },
+  "retrain/e2_s101": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    0
+   ],
+   "same_194_as_hash_list": true
+  },
+  "retrain/e2_s202": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    0
+   ],
+   "same_194_as_hash_list": true
+  },
+  "retrain/e2_s303": {
+   "rows": 194,
+   "contracts": 194,
+   "seeds": [
+    0
+   ],
+   "same_194_as_hash_list": true
+  }
+ },
+ "four_adapters_vs_prompted_3seed": {
+  "adapters": [
+   "e2_ep1 (gate 2A, 3 seeds)",
+   "e2_s101 (seed 0)",
+   "e2_s202 (seed 0)",
+   "e2_s303 (seed 0)"
+  ],
+  "reference": "prompted_3seed",
+  "reference_kill": 42.04,
+  "mean_of_adapters_kill": 51.09,
+  "margin_pp": 9.05,
+  "hier_ci95": [
+   3.11,
+   15.02
+  ],
+  "per_adapter": {
+   "e2_ep1 (gate 2A, 3 seeds)": {
+    "kill": 47.61,
+    "minus_prompted_3seed": {
+     "pp": 5.57,
+     "ci95": [
+      0.28,
+      10.78
+     ],
+     "p": 0.0432,
+     "wins": 90,
+     "losses": 81,
+     "ties": 23,
+     "n": 194
+    }
+   },
+   "e2_s101 (seed 0)": {
+    "kill": 55.78,
+    "minus_prompted_3seed": {
+     "pp": 13.74,
+     "ci95": [
+      7.06,
+      20.24
+     ],
+     "p": 0.0002,
+     "wins": 109,
+     "losses": 54,
+     "ties": 31,
+     "n": 194
+    }
+   },
+   "e2_s202 (seed 0)": {
+    "kill": 50.56,
+    "minus_prompted_3seed": {
+     "pp": 8.52,
+     "ci95": [
+      1.16,
+      15.69
+     ],
+     "p": 0.0251,
+     "wins": 98,
+     "losses": 73,
+     "ties": 23,
+     "n": 194
+    }
+   },
+   "e2_s303 (seed 0)": {
+    "kill": 50.43,
+    "minus_prompted_3seed": {
+     "pp": 8.39,
+     "ci95": [
+      1.61,
+      15.31
+     ],
+     "p": 0.0173,
+     "wins": 93,
+     "losses": 69,
+     "ties": 32,
+     "n": 194
+    }
+   }
+  },
+  "lowest": "e2_ep1 (gate 2A, 3 seeds)",
+  "highest": "e2_s101 (seed 0)"
+ },
+ "four_adapters_vs_prompted_seed0": {
+  "adapters": [
+   "e2_ep1 (rerun in the retrain check, seed 0)",
+   "e2_s101 (seed 0)",
+   "e2_s202 (seed 0)",
+   "e2_s303 (seed 0)"
+  ],
+  "reference": "prompted_seed0",
+  "reference_kill": 44.42,
+  "mean_of_adapters_kill": 51.01,
+  "margin_pp": 6.59,
+  "hier_ci95": [
+   -1.21,
+   14.29
+  ],
+  "per_adapter": {
+   "e2_ep1 (rerun in the retrain check, seed 0)": {
+    "kill": 47.27,
+    "minus_prompted_seed0": {
+     "pp": 2.86,
+     "ci95": [
+      -5.78,
+      11.28
+     ],
+     "p": 0.5091,
+     "wins": 63,
+     "losses": 61,
+     "ties": 70,
+     "n": 194
+    }
+   },
+   "e2_s101 (seed 0)": {
+    "kill": 55.78,
+    "minus_prompted_seed0": {
+     "pp": 11.36,
+     "ci95": [
+      3.59,
+      19.01
+     ],
+     "p": 0.0051,
+     "wins": 65,
+     "losses": 51,
+     "ties": 78,
+     "n": 194
+    }
+   },
+   "e2_s202 (seed 0)": {
+    "kill": 50.56,
+    "minus_prompted_seed0": {
+     "pp": 6.14,
+     "ci95": [
+      -2.58,
+      14.8
+     ],
+     "p": 0.1677,
+     "wins": 67,
+     "losses": 64,
+     "ties": 63,
+     "n": 194
+    }
+   },
+   "e2_s303 (seed 0)": {
+    "kill": 50.43,
+    "minus_prompted_seed0": {
+     "pp": 6.01,
+     "ci95": [
+      -2.45,
+      14.43
+     ],
+     "p": 0.1631,
+     "wins": 61,
+     "losses": 65,
+     "ties": 68,
+     "n": 194
+    }
+   }
+  },
+  "lowest": "e2_ep1 (rerun in the retrain check, seed 0)",
+  "highest": "e2_s101 (seed 0)"
+ },
+ "e2_ep1_seed0_two_runs": {
+  "gate2a": 46.39,
+  "retrain_check": 47.27,
+  "rerun_minus_gate2a": {
+   "pp": 0.88,
+   "ci95": [
+    -7.2,
+    9.0
+   ],
+   "p": 0.8377,
+   "wins": 70,
+   "losses": 53,
+   "ties": 71,
+   "n": 194
+  }
+ }
+}

@@ -1,0 +1,512 @@
+{
+ "pool_mutants": 152,
+ "pool_contracts": 28,
+ "contracts_with_a_passing_suite": 42,
+ "sample": [
+  {
+   "key": "real_op_access_accesscontrol/AccessControl.16",
+   "op": "IfStatementMutation",
+   "line": 371,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -368,7 +368,8 @@\n      * May emit a {RoleRevoked} event.\n      */\n     function _revokeRole(bytes32 role, address account) internal virtual returns (bool) {\n-        if (hasRole(role, account)) {\n+        /// IfStatementMutation(`hasRole(role, account)` |==> `true`) of: `if (hasRole(role, account)) {`\n+        if (true) {\n             _roles[role].hasRole[account] = false;\n             emit RoleRevoked(role, account, _msgSender());\n             return true;\n"
+  },
+  {
+   "key": "real_op_token_erc1155_erc1155/ERC1155.50",
+   "op": "IfStatementMutation",
+   "line": 3648,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -3645,7 +3645,8 @@\n      * acceptance magic value.\n      */\n     function _mintBatch(address to, uint256[] memory ids, uint256[] memory values, bytes memory data) internal {\n-        if (to == address(0)) {\n+        /// IfStatementMutation(`to == address(0)` |==> `false`) of: `if (to == address(0)) {`\n+        if (false) {\n             revert ERC1155InvalidReceiver(address(0));\n         }\n         _updateWithAcceptanceCheck(address(0), to, ids, values, data);\n"
+  },
+  {
+   "key": "real_op_token_erc1155_erc1155/ERC1155.53",
+   "op": "IfStatementMutation",
+   "line": 3665,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -3662,7 +3662,8 @@\n      * - `from` must have at least `value` amount of tokens of type `id`.\n      */\n     function _burn(address from, uint256 id, uint256 value) internal {\n-        if (from == address(0)) {\n+        /// IfStatementMutation(`from == address(0)` |==> `false`) of: `if (from == address(0)) {`\n+        if (false) {\n             revert ERC1155InvalidSender(address(0));\n         }\n         (uint256[] memory ids, uint256[] memory values) = _asSingletonArrays(id, value);\n"
+  },
+  {
+   "key": "real_op_token_erc20_erc20/ERC20.1",
+   "op": "DeleteExpressionMutation",
+   "line": 335,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -332,7 +332,8 @@\n      * Both values are immutable: they can only be set once during construction.\n      */\n     constructor(string memory name_, string memory symbol_) {\n-        _name = name_;\n+        /// DeleteExpressionMutation(`_name = name_` |==> `assert(true)`) of: `_name = name_;`\n+        assert(true);\n         _symbol = symbol_;\n     }\n \n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.1",
+   "op": "DeleteExpressionMutation",
+   "line": 441,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -438,7 +438,8 @@\n \n     /// @dev Override the `_update` function to update the total supply of each token id as necessary.\n     function _update(address from, address to, uint256 id, uint256 amount) internal virtual override {\n-        super._update(from, to, id, amount);\n+        /// DeleteExpressionMutation(`super._update(from, to, id, amount)` |==> `assert(true)`) of: `super._update(from, to, id, amount);`\n+        assert(true);\n \n         if (from == address(0)) {\n             _totalSupplies[id] += amount;\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.10",
+   "op": "AssignmentMutation",
+   "line": 449,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -446,7 +446,8 @@\n         if (to == address(0)) {\n             unchecked {\n                 // amount <= _balances[from][id] <= _totalSupplies[id]\n-                _totalSupplies[id] -= amount;\n+                /// AssignmentMutation(`amount` |==> `0`) of: `_totalSupplies[id] -= amount;`\n+                _totalSupplies[id] -= 0;\n             }\n         }\n     }\n"
+  },
+  {
+   "key": "real_op_utils_blockhash/Blockhash.2",
+   "op": "AssignmentMutation",
+   "line": 36,
+   "passing_suites_on_contract": 8,
+   "diff": "--- original\n+++ mutant\n@@ -33,7 +33,8 @@\n \n         unchecked {\n             // Can only wrap around to `current + 1` given `block.number - (2**256 - 1) = block.number + 1`\n-            distance = current - blockNumber;\n+            /// AssignmentMutation(`current - blockNumber` |==> `0`) of: `distance = current - blockNumber;`\n+            distance = 0;\n         }\n \n         return distance < 257 ? blockhash(blockNumber) : _historyStorageCall(blockNumber);\n"
+  },
+  {
+   "key": "real_op_utils_blockhash/Blockhash.10",
+   "op": "SwapArgumentsOperatorMutation",
+   "line": 39,
+   "passing_suites_on_contract": 8,
+   "diff": "--- original\n+++ mutant\n@@ -36,7 +36,8 @@\n             distance = current - blockNumber;\n         }\n \n-        return distance < 257 ? blockhash(blockNumber) : _historyStorageCall(blockNumber);\n+        /// SwapArgumentsOperatorMutation(`distance < 257` |==> `257 < distance`) of: `return distance < 257 ? blockhash(blockNumber) : _historyStorageCall(blockNumber);`\n+        return 257 < distance ? blockhash(blockNumber) : _historyStorageCall(blockNumber);\n     }\n \n     /// @dev Internal function to query the EIP-2935 history storage contract.\n"
+  },
+  {
+   "key": "real_op_utils_cryptography_draft_erc7739utils/ERC7739Utils.50",
+   "op": "IfStatementMutation",
+   "line": 220,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -217,7 +217,8 @@\n                 if (current == bytes1(\")\")) {\n                     // we found the end of the contentsName\n                     return (string(buffer[i:]), string(buffer[:i]));\n-                } else if (_isForbiddenChar(current)) {\n+                /// IfStatementMutation(`_isForbiddenChar(current)` |==> `false`) of: `} else if (_isForbiddenChar(current)) {`\n+                } else if (false) {\n                     // we found an invalid character (forbidden) - passthrough (fail)\n                     break;\n                 }\n"
+  },
+  {
+   "key": "real_op_utils_cryptography_eip712/EIP712.7",
+   "op": "DeleteExpressionMutation",
+   "line": 2977,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -2974,7 +2974,8 @@\n         _hashedName = keccak256(bytes(name));\n         _hashedVersion = keccak256(bytes(version));\n \n-        _cachedChainId = block.chainid;\n+        /// DeleteExpressionMutation(`_cachedChainId = block.chainid` |==> `assert(true)`) of: `_cachedChainId = block.chainid;`\n+        assert(true);\n         _cachedDomainSeparator = _buildDomainSeparator();\n         _cachedThis = address(this);\n     }\n"
+  },
+  {
+   "key": "real_op_utils_cryptography_rsa/RSA.26",
+   "op": "BinaryOpMutation",
+   "line": 2072,
+   "passing_suites_on_contract": 6,
+   "diff": "--- original\n+++ mutant\n@@ -2069,7 +2069,8 @@\n             // it should be at 32 (digest) + 2 bytes from the end. To those 34 bytes, we add the\n             // OID (9 bytes) and its length (2 bytes) to get the position of the DigestInfo sequence,\n             // which is expected to have a length of 0x31 when the NULL param is present or 0x2f if not.\n-            if (bytes1(_unsafeReadBytes32(buffer, length - 0x32)) == 0x31) {\n+            /// BinaryOpMutation(`-` |==> `**`) of: `if (bytes1(_unsafeReadBytes32(buffer, length - 0x32)) == 0x31) {`\n+            if (bytes1(_unsafeReadBytes32(buffer, length**0x32)) == 0x31) {\n                 offset = 0x34;\n                 // 00 (1 byte) | SEQUENCE length (0x31) = 3031 (2 bytes) | SEQUENCE length (0x0d) = 300d (2 bytes) | OBJECT_IDENTIFIER length (0x09) = 0609 (2 bytes)\n                 // SHA256 OID = 608648016503040201 (9 bytes) | NULL = 0500 (2 bytes) (explicit) | OCTET_STRING length (0x20) = 0420 (2 bytes)\n"
+  },
+  {
+   "key": "real_op_utils_cryptography_rsa/RSA.27",
+   "op": "SwapArgumentsOperatorMutation",
+   "line": 2072,
+   "passing_suites_on_contract": 6,
+   "diff": "--- original\n+++ mutant\n@@ -2069,7 +2069,8 @@\n             // it should be at 32 (digest) + 2 bytes from the end. To those 34 bytes, we add the\n             // OID (9 bytes) and its length (2 bytes) to get the position of the DigestInfo sequence,\n             // which is expected to have a length of 0x31 when the NULL param is present or 0x2f if not.\n-            if (bytes1(_unsafeReadBytes32(buffer, length - 0x32)) == 0x31) {\n+            /// SwapArgumentsOperatorMutation(`length - 0x32` |==> `0x32 - length`) of: `if (bytes1(_unsafeReadBytes32(buffer, length - 0x32)) == 0x31) {`\n+            if (bytes1(_unsafeReadBytes32(buffer, 0x32 - length)) == 0x31) {\n                 offset = 0x34;\n                 // 00 (1 byte) | SEQUENCE length (0x31) = 3031 (2 bytes) | SEQUENCE length (0x0d) = 300d (2 bytes) | OBJECT_IDENTIFIER length (0x09) = 0609 (2 bytes)\n                 // SHA256 OID = 608648016503040201 (9 bytes) | NULL = 0500 (2 bytes) (explicit) | OCTET_STRING length (0x20) = 0420 (2 bytes)\n"
+  },
+  {
+   "key": "real_op_utils_cryptography_signers_multisignererc7913/MultiSignerERC7913.34",
+   "op": "IfStatementMutation",
+   "line": 4311,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -4308,7 +4308,8 @@\n         bytes32 hash,\n         bytes calldata signature\n     ) internal view virtual override returns (bool) {\n-        if (signature.length == 0) return false; // For ERC-7739 compatibility\n+        /// IfStatementMutation(`signature.length == 0` |==> `false`) of: `if (signature.length == 0) return false; // For ERC-7739 compatibility`\n+        if (false) return false; // For ERC-7739 compatibility\n         (bytes[] memory signers, bytes[] memory signatures) = abi.decode(signature, (bytes[], bytes[]));\n         return _validateThreshold(signers) && _validateSignatures(hash, signers, signatures);\n     }\n"
+  },
+  {
+   "key": "real_op_utils_cryptography_signers_multisignererc7913/MultiSignerERC7913.41",
+   "op": "SwapArgumentsOperatorMutation",
+   "line": 4345,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -4342,6 +4342,7 @@\n      * Assumes the signers were already validated. See {_validateSignatures} for more details.\n      */\n     function _validateThreshold(bytes[] memory validatingSigners) internal view virtual returns (bool) {\n-        return validatingSigners.length >= threshold();\n+        /// SwapArgumentsOperatorMutation(`validatingSigners.length >= threshold()` |==> `threshold() >= validatingSigners.length`) of: `return validatingSigners.length >= threshold();`\n+        return threshold() >= validatingSigners.length;\n     }\n }\n"
+  },
+  {
+   "key": "real_op_utils_multicall/Multicall.1",
+   "op": "BinaryOpMutation",
+   "line": 237,
+   "passing_suites_on_contract": 8,
+   "diff": "--- original\n+++ mutant\n@@ -234,7 +234,8 @@\n     function multicall(bytes[] calldata data) external virtual returns (bytes[] memory results) {\n         bytes memory context = msg.sender == _msgSender()\n             ? new bytes(0)\n-            : msg.data[msg.data.length - _contextSuffixLength():];\n+            /// BinaryOpMutation(`-` |==> `+`) of: `: msg.data[msg.data.length - _contextSuffixLength():];`\n+            : msg.data[msg.data.length+_contextSuffixLength():];\n \n         results = new bytes[](data.length);\n         for (uint256 i = 0; i < data.length; i++) {\n"
+  },
+  {
+   "key": "real_op_utils_multicall/Multicall.4",
+   "op": "BinaryOpMutation",
+   "line": 237,
+   "passing_suites_on_contract": 8,
+   "diff": "--- original\n+++ mutant\n@@ -234,7 +234,8 @@\n     function multicall(bytes[] calldata data) external virtual returns (bytes[] memory results) {\n         bytes memory context = msg.sender == _msgSender()\n             ? new bytes(0)\n-            : msg.data[msg.data.length - _contextSuffixLength():];\n+            /// BinaryOpMutation(`-` |==> `%`) of: `: msg.data[msg.data.length - _contextSuffixLength():];`\n+            : msg.data[msg.data.length%_contextSuffixLength():];\n \n         results = new bytes[](data.length);\n         for (uint256 i = 0; i < data.length; i++) {\n"
+  },
+  {
+   "key": "real_op_utils_multicall/Multicall.6",
+   "op": "SwapArgumentsOperatorMutation",
+   "line": 237,
+   "passing_suites_on_contract": 8,
+   "diff": "--- original\n+++ mutant\n@@ -234,7 +234,8 @@\n     function multicall(bytes[] calldata data) external virtual returns (bytes[] memory results) {\n         bytes memory context = msg.sender == _msgSender()\n             ? new bytes(0)\n-            : msg.data[msg.data.length - _contextSuffixLength():];\n+            /// SwapArgumentsOperatorMutation(`msg.data.length - _contextSuffixLength()` |==> `_contextSuffixLength() - msg.data.length`) of: `: msg.data[msg.data.length - _contextSuffixLength():];`\n+            : msg.data[_contextSuffixLength() - msg.data.length:];\n \n         results = new bytes[](data.length);\n         for (uint256 i = 0; i < data.length; i++) {\n"
+  },
+  {
+   "key": "real_op_utils_nonceskeyed/NoncesKeyed.3",
+   "op": "IfStatementMutation",
+   "line": 96,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -93,7 +93,8 @@\n      */\n     function _useCheckedNonce(address owner, uint256 keyNonce) internal virtual override {\n         (uint192 key, ) = _unpack(keyNonce);\n-        if (key == 0) {\n+        /// IfStatementMutation(`key == 0` |==> `false`) of: `if (key == 0) {`\n+        if (false) {\n             super._useCheckedNonce(owner, keyNonce);\n         } else {\n             uint256 current = _useNonce(owner, key);\n"
+  },
+  {
+   "key": "real_share_vault/rounding_convert_shares_ceil",
+   "op": "WrongRoundingDirection",
+   "line": 39,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -32,7 +32,7 @@\n     }\n \n     function convertToShares(uint256 assets) public view returns (uint256) {\n-        return _mulDivFloor(assets, totalShares + VIRTUAL_SHARES, totalAssets + VIRTUAL_ASSETS);\n+        return _mulDivCeil(assets, totalShares + VIRTUAL_SHARES, totalAssets + VIRTUAL_ASSETS);\n     }\n \n     function convertToAssets(uint256 shares) public view returns (uint256) {\n"
+  },
+  {
+   "key": "real_share_vault/rounding_convert_assets_ceil",
+   "op": "WrongRoundingDirection",
+   "line": 43,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -36,7 +36,7 @@\n     }\n \n     function convertToAssets(uint256 shares) public view returns (uint256) {\n-        return _mulDivFloor(shares, totalAssets + VIRTUAL_ASSETS, totalShares + VIRTUAL_SHARES);\n+        return _mulDivCeil(shares, totalAssets + VIRTUAL_ASSETS, totalShares + VIRTUAL_SHARES);\n     }\n \n     function previewDeposit(uint256 assets) public view returns (uint256) {\n"
+  },
+  {
+   "key": "real_share_vault/rounding_mint_floor",
+   "op": "WrongRoundingDirection",
+   "line": 51,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -44,7 +44,7 @@\n     }\n \n     function previewMint(uint256 shares) public view returns (uint256) {\n-        return _mulDivCeil(shares, totalAssets + VIRTUAL_ASSETS, totalShares + VIRTUAL_SHARES);\n+        return _mulDivFloor(shares, totalAssets + VIRTUAL_ASSETS, totalShares + VIRTUAL_SHARES);\n     }\n \n     function previewWithdraw(uint256 assets) public view returns (uint256) {\n"
+  },
+  {
+   "key": "real_so_auth_authorities_multirolesauthority/MultiRolesAuthority.44",
+   "op": "AssignmentMutation",
+   "line": 182,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -179,7 +179,8 @@\n         if (enabled) {\n             getRolesWithCapability[functionSig] |= bytes32(1 << role);\n         } else {\n-            getRolesWithCapability[functionSig] &= ~bytes32(1 << role);\n+            /// AssignmentMutation(`~bytes32(1 << role)` |==> `0`) of: `getRolesWithCapability[functionSig] &= ~bytes32(1 << role);`\n+            getRolesWithCapability[functionSig] &= 0;\n         }\n \n         emit RoleCapabilityUpdated(role, functionSig, enabled);\n"
+  },
+  {
+   "key": "real_so_auth_authorities_rolesauthority/RolesAuthority.16",
+   "op": "BinaryOpMutation",
+   "line": 109,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -106,7 +106,8 @@\n         address target,\n         bytes4 functionSig\n     ) public view virtual returns (bool) {\n-        return (uint256(getRolesWithCapability[target][functionSig]) >> role) & 1 != 0;\n+        /// BinaryOpMutation(`&` |==> `*`) of: `return (uint256(getRolesWithCapability[target][functionSig]) >> role) & 1 != 0;`\n+        return (uint256(getRolesWithCapability[target][functionSig]) >> role)*1 != 0;\n     }\n \n     /*//////////////////////////////////////////////////////////////\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.4",
+   "op": "AssignmentMutation",
+   "line": 31,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -28,7 +28,8 @@\n     function safeCastTo224(uint256 x) internal pure returns (uint224 y) {\n         require(x < 1 << 224);\n \n-        y = uint224(x);\n+        /// AssignmentMutation(`uint224(x)` |==> `1`) of: `y = uint224(x);`\n+        y = 1;\n     }\n \n     function safeCastTo216(uint256 x) internal pure returns (uint216 y) {\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.5",
+   "op": "RequireMutation",
+   "line": 35,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -32,7 +32,8 @@\n     }\n \n     function safeCastTo216(uint256 x) internal pure returns (uint216 y) {\n-        require(x < 1 << 216);\n+        /// RequireMutation(`x < 1 << 216` |==> `true`) of: `require(x < 1 << 216);`\n+        require(true);\n \n         y = uint216(x);\n     }\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.14",
+   "op": "DeleteExpressionMutation",
+   "line": 55,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -52,7 +52,8 @@\n     function safeCastTo192(uint256 x) internal pure returns (uint192 y) {\n         require(x < 1 << 192);\n \n-        y = uint192(x);\n+        /// DeleteExpressionMutation(`y = uint192(x)` |==> `assert(true)`) of: `y = uint192(x);`\n+        assert(true);\n     }\n \n     function safeCastTo184(uint256 x) internal pure returns (uint184 y) {\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.21",
+   "op": "BinaryOpMutation",
+   "line": 89,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -86,7 +86,8 @@\n     }\n \n     function safeCastTo144(uint256 x) internal pure returns (uint144 y) {\n-        require(x < 1 << 144);\n+        /// BinaryOpMutation(`<<` |==> `*`) of: `require(x < 1 << 144);`\n+        require(x < 1*144);\n \n         y = uint144(x);\n     }\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.23",
+   "op": "SwapArgumentsOperatorMutation",
+   "line": 95,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -92,7 +92,8 @@\n     }\n \n     function safeCastTo136(uint256 x) internal pure returns (uint136 y) {\n-        require(x < 1 << 136);\n+        /// SwapArgumentsOperatorMutation(`x < 1 << 136` |==> `1 << 136 < x`) of: `require(x < 1 << 136);`\n+        require(1 << 136 < x);\n \n         y = uint136(x);\n     }\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.33",
+   "op": "BinaryOpMutation",
+   "line": 119,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -116,7 +116,8 @@\n     }\n \n     function safeCastTo104(uint256 x) internal pure returns (uint104 y) {\n-        require(x < 1 << 104);\n+        /// BinaryOpMutation(`<<` |==> `%`) of: `require(x < 1 << 104);`\n+        require(x < 1%104);\n \n         y = uint104(x);\n     }\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.36",
+   "op": "RequireMutation",
+   "line": 131,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -128,7 +128,8 @@\n     }\n \n     function safeCastTo88(uint256 x) internal pure returns (uint88 y) {\n-        require(x < 1 << 88);\n+        /// RequireMutation(`x < 1 << 88` |==> `true`) of: `require(x < 1 << 88);`\n+        require(true);\n \n         y = uint88(x);\n     }\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.37",
+   "op": "RequireMutation",
+   "line": 131,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -128,7 +128,8 @@\n     }\n \n     function safeCastTo88(uint256 x) internal pure returns (uint88 y) {\n-        require(x < 1 << 88);\n+        /// RequireMutation(`x < 1 << 88` |==> `false`) of: `require(x < 1 << 88);`\n+        require(false);\n \n         y = uint88(x);\n     }\n"
+  },
+  {
+   "key": "real_so_utils_safecastlib/SafeCastLib.46",
+   "op": "BinaryOpMutation",
+   "line": 155,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -152,7 +152,8 @@\n     }\n \n     function safeCastTo56(uint256 x) internal pure returns (uint56 y) {\n-        require(x < 1 << 56);\n+        /// BinaryOpMutation(`<<` |==> `+`) of: `require(x < 1 << 56);`\n+        require(x < 1+56);\n \n         y = uint56(x);\n     }\n"
+  },
+  {
+   "key": "real_sy_accounts_eip7702proxy/EIP7702Proxy.1",
+   "op": "DeleteExpressionMutation",
+   "line": 66,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -63,7 +63,8 @@\n             defaultImplementation :=\n                 mul(lt(initialAdmin, iszero(iszero(initialImplementation))), initialImplementation)\n         }\n-        _defaultImplementation = defaultImplementation;\n+        /// DeleteExpressionMutation(`_defaultImplementation = defaultImplementation` |==> `assert(true)`) of: `_defaultImplementation = defaultImplementation;`\n+        assert(true);\n     }\n \n     /*\u00b4:\u00b0\u2022.\u00b0+.*\u2022\u00b4.*:\u02da.\u00b0*.\u02da\u2022\u00b4.\u00b0:\u00b0\u2022.\u00b0\u2022.*\u2022\u00b4.*:\u02da.\u00b0*.\u02da\u2022\u00b4.\u00b0:\u00b0\u2022.\u00b0+.*\u2022\u00b4.*:*/\n"
+  },
+  {
+   "key": "real_sy_accounts_eip7702proxy/EIP7702Proxy.3",
+   "op": "AssignmentMutation",
+   "line": 66,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -63,7 +63,8 @@\n             defaultImplementation :=\n                 mul(lt(initialAdmin, iszero(iszero(initialImplementation))), initialImplementation)\n         }\n-        _defaultImplementation = defaultImplementation;\n+        /// AssignmentMutation(`defaultImplementation` |==> `1`) of: `_defaultImplementation = defaultImplementation;`\n+        _defaultImplementation = 1;\n     }\n \n     /*\u00b4:\u00b0\u2022.\u00b0+.*\u2022\u00b4.*:\u02da.\u00b0*.\u02da\u2022\u00b4.\u00b0:\u00b0\u2022.\u00b0\u2022.*\u2022\u00b4.*:\u02da.\u00b0*.\u02da\u2022\u00b4.\u00b0:\u00b0\u2022.\u00b0+.*\u2022\u00b4.*:*/\n"
+  },
+  {
+   "key": "real_sy_auth_ownable/Ownable.4",
+   "op": "IfStatementMutation",
+   "line": 127,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -124,7 +124,8 @@\n \n     /// @dev Sets the owner directly without authorization guard.\n     function _setOwner(address newOwner) internal virtual {\n-        if (_guardInitializeOwner()) {\n+        /// IfStatementMutation(`_guardInitializeOwner()` |==> `false`) of: `if (_guardInitializeOwner()) {`\n+        if (false) {\n             /// @solidity memory-safe-assembly\n             assembly {\n                 let ownerSlot := _OWNER_SLOT\n"
+  },
+  {
+   "key": "real_sy_utils_callcontextchecker/CallContextChecker.12",
+   "op": "DeleteExpressionMutation",
+   "line": 87,
+   "passing_suites_on_contract": 1,
+   "diff": "--- original\n+++ mutant\n@@ -84,7 +84,8 @@\n     /// @dev Requires that the current call context is NOT performed via a proxy.\n     /// This is the opposite of `onlyProxy`.\n     modifier notDelegated() virtual {\n-        _checkNotDelegated();\n+        /// DeleteExpressionMutation(`_checkNotDelegated()` |==> `assert(true)`) of: `_checkNotDelegated();`\n+        assert(true);\n         _;\n     }\n \n"
+  },
+  {
+   "key": "real_sy_utils_libbitmap/LibBitmap.53",
+   "op": "AssignmentMutation",
+   "line": 515,
+   "passing_suites_on_contract": 4,
+   "diff": "--- original\n+++ mutant\n@@ -512,7 +512,8 @@\n         view\n         returns (uint256 unsetBitIndex)\n     {\n-        unsetBitIndex = NOT_FOUND;\n+        /// AssignmentMutation(`NOT_FOUND` |==> `1`) of: `unsetBitIndex = NOT_FOUND;`\n+        unsetBitIndex = 1;\n         uint256 bucket = begin >> 8;\n         uint256 negBits;\n         /// @solidity memory-safe-assembly\n"
+  },
+  {
+   "key": "synth_union_find/UnionFind.28",
+   "op": "AssignmentMutation",
+   "line": 26,
+   "passing_suites_on_contract": 9,
+   "diff": "--- original\n+++ mutant\n@@ -23,7 +23,8 @@\n         require(a < n, \"range\");\n         r = a;\n         while (_parent[r] != r) r = _parent[r];\n-        while (_parent[a] != r) { uint256 next = _parent[a]; _parent[a] = r; a = next; }\n+        /// AssignmentMutation(`r` |==> `0`) of: `while (_parent[a] != r) { uint256 next = _parent[a]; _parent[a] = r; a = next; }`\n+        while (_parent[a] != r) { uint256 next = _parent[a]; _parent[a] = 0; a = next; }\n     }\n \n     function unite(uint256 a, uint256 b) external returns (bool) {\n"
+  },
+  {
+   "key": "synth_union_find/UnionFind.32",
+   "op": "AssignmentMutation",
+   "line": 26,
+   "passing_suites_on_contract": 9,
+   "diff": "--- original\n+++ mutant\n@@ -23,7 +23,8 @@\n         require(a < n, \"range\");\n         r = a;\n         while (_parent[r] != r) r = _parent[r];\n-        while (_parent[a] != r) { uint256 next = _parent[a]; _parent[a] = r; a = next; }\n+        /// AssignmentMutation(`next` |==> `1`) of: `while (_parent[a] != r) { uint256 next = _parent[a]; _parent[a] = r; a = next; }`\n+        while (_parent[a] != r) { uint256 next = _parent[a]; _parent[a] = r; a = 1; }\n     }\n \n     function unite(uint256 a, uint256 b) external returns (bool) {\n"
+  },
+  {
+   "key": "synth_union_find/UnionFind.38",
+   "op": "DeleteExpressionMutation",
+   "line": 33,
+   "passing_suites_on_contract": 9,
+   "diff": "--- original\n+++ mutant\n@@ -30,7 +30,8 @@\n         uint256 ra = find(a);\n         uint256 rb = find(b);\n         if (ra == rb) return false;\n-        if (_size[ra] < _size[rb]) (ra, rb) = (rb, ra);\n+        /// DeleteExpressionMutation(`(ra, rb) = (rb, ra)` |==> `assert(true)`) of: `if (_size[ra] < _size[rb]) (ra, rb) = (rb, ra);`\n+        if (_size[ra] < _size[rb]) assert(true);\n         _parent[rb] = ra;\n         _size[ra] += _size[rb];\n         components -= 1;\n"
+  }
+ ],
+ "zero_kill_contracts_with_a_passing_suite": [
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply",
+  "real_sy_utils_blockhashlib"
+ ],
+ "all_mutants_of_those": [
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.1",
+   "op": "DeleteExpressionMutation",
+   "line": 441,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -438,7 +438,8 @@\n \n     /// @dev Override the `_update` function to update the total supply of each token id as necessary.\n     function _update(address from, address to, uint256 id, uint256 amount) internal virtual override {\n-        super._update(from, to, id, amount);\n+        /// DeleteExpressionMutation(`super._update(from, to, id, amount)` |==> `assert(true)`) of: `super._update(from, to, id, amount);`\n+        assert(true);\n \n         if (from == address(0)) {\n             _totalSupplies[id] += amount;\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.2",
+   "op": "IfStatementMutation",
+   "line": 443,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -440,7 +440,8 @@\n     function _update(address from, address to, uint256 id, uint256 amount) internal virtual override {\n         super._update(from, to, id, amount);\n \n-        if (from == address(0)) {\n+        /// IfStatementMutation(`from == address(0)` |==> `true`) of: `if (from == address(0)) {`\n+        if (true) {\n             _totalSupplies[id] += amount;\n         }\n         if (to == address(0)) {\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.3",
+   "op": "IfStatementMutation",
+   "line": 443,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -440,7 +440,8 @@\n     function _update(address from, address to, uint256 id, uint256 amount) internal virtual override {\n         super._update(from, to, id, amount);\n \n-        if (from == address(0)) {\n+        /// IfStatementMutation(`from == address(0)` |==> `false`) of: `if (from == address(0)) {`\n+        if (false) {\n             _totalSupplies[id] += amount;\n         }\n         if (to == address(0)) {\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.4",
+   "op": "DeleteExpressionMutation",
+   "line": 444,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -441,7 +441,8 @@\n         super._update(from, to, id, amount);\n \n         if (from == address(0)) {\n-            _totalSupplies[id] += amount;\n+            /// DeleteExpressionMutation(`_totalSupplies[id] += amount` |==> `assert(true)`) of: `_totalSupplies[id] += amount;`\n+            assert(true);\n         }\n         if (to == address(0)) {\n             unchecked {\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.5",
+   "op": "AssignmentMutation",
+   "line": 444,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -441,7 +441,8 @@\n         super._update(from, to, id, amount);\n \n         if (from == address(0)) {\n-            _totalSupplies[id] += amount;\n+            /// AssignmentMutation(`amount` |==> `0`) of: `_totalSupplies[id] += amount;`\n+            _totalSupplies[id] += 0;\n         }\n         if (to == address(0)) {\n             unchecked {\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.6",
+   "op": "AssignmentMutation",
+   "line": 444,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -441,7 +441,8 @@\n         super._update(from, to, id, amount);\n \n         if (from == address(0)) {\n-            _totalSupplies[id] += amount;\n+            /// AssignmentMutation(`amount` |==> `1`) of: `_totalSupplies[id] += amount;`\n+            _totalSupplies[id] += 1;\n         }\n         if (to == address(0)) {\n             unchecked {\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.7",
+   "op": "IfStatementMutation",
+   "line": 446,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -443,7 +443,8 @@\n         if (from == address(0)) {\n             _totalSupplies[id] += amount;\n         }\n-        if (to == address(0)) {\n+        /// IfStatementMutation(`to == address(0)` |==> `true`) of: `if (to == address(0)) {`\n+        if (true) {\n             unchecked {\n                 // amount <= _balances[from][id] <= _totalSupplies[id]\n                 _totalSupplies[id] -= amount;\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.8",
+   "op": "IfStatementMutation",
+   "line": 446,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -443,7 +443,8 @@\n         if (from == address(0)) {\n             _totalSupplies[id] += amount;\n         }\n-        if (to == address(0)) {\n+        /// IfStatementMutation(`to == address(0)` |==> `false`) of: `if (to == address(0)) {`\n+        if (false) {\n             unchecked {\n                 // amount <= _balances[from][id] <= _totalSupplies[id]\n                 _totalSupplies[id] -= amount;\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.10",
+   "op": "AssignmentMutation",
+   "line": 449,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -446,7 +446,8 @@\n         if (to == address(0)) {\n             unchecked {\n                 // amount <= _balances[from][id] <= _totalSupplies[id]\n-                _totalSupplies[id] -= amount;\n+                /// AssignmentMutation(`amount` |==> `0`) of: `_totalSupplies[id] -= amount;`\n+                _totalSupplies[id] -= 0;\n             }\n         }\n     }\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.11",
+   "op": "AssignmentMutation",
+   "line": 449,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -446,7 +446,8 @@\n         if (to == address(0)) {\n             unchecked {\n                 // amount <= _balances[from][id] <= _totalSupplies[id]\n-                _totalSupplies[id] -= amount;\n+                /// AssignmentMutation(`amount` |==> `1`) of: `_totalSupplies[id] -= amount;`\n+                _totalSupplies[id] -= 1;\n             }\n         }\n     }\n"
+  },
+  {
+   "key": "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.9",
+   "op": "DeleteExpressionMutation",
+   "line": 449,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -446,7 +446,8 @@\n         if (to == address(0)) {\n             unchecked {\n                 // amount <= _balances[from][id] <= _totalSupplies[id]\n-                _totalSupplies[id] -= amount;\n+                /// DeleteExpressionMutation(`_totalSupplies[id] -= amount` |==> `assert(true)`) of: `_totalSupplies[id] -= amount;`\n+                assert(true);\n             }\n         }\n     }\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.1",
+   "op": "IfStatementMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// IfStatementMutation(`block.number <= blockNumber + 256` |==> `true`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (true) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.2",
+   "op": "IfStatementMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// IfStatementMutation(`block.number <= blockNumber + 256` |==> `false`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (false) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.3",
+   "op": "SwapArgumentsOperatorMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// SwapArgumentsOperatorMutation(`block.number <= blockNumber + 256` |==> `blockNumber + 256 <= block.number`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (blockNumber + 256 <= block.number) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.4",
+   "op": "BinaryOpMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// BinaryOpMutation(`+` |==> `-`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (block.number <= blockNumber-256) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.5",
+   "op": "BinaryOpMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// BinaryOpMutation(`+` |==> `*`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (block.number <= blockNumber*256) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.6",
+   "op": "BinaryOpMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// BinaryOpMutation(`+` |==> `/`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (block.number <= blockNumber/256) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.7",
+   "op": "BinaryOpMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// BinaryOpMutation(`+` |==> `%`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (block.number <= blockNumber%256) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  },
+  {
+   "key": "real_sy_utils_blockhashlib/BlockHashLib.8",
+   "op": "BinaryOpMutation",
+   "line": 30,
+   "passing_suites_on_contract": 2,
+   "diff": "--- original\n+++ mutant\n@@ -27,7 +27,8 @@\n             // If `blockNumber + 256` overflows:\n             // - Typical chain height (`block.number > 255`) -> `staticcall` -> 0.\n             // - Very early chain (`block.number <= 255`) -> `blockhash` -> 0.\n-            if (block.number <= blockNumber + 256) return blockhash(blockNumber);\n+            /// BinaryOpMutation(`+` |==> `**`) of: `if (block.number <= blockNumber + 256) return blockhash(blockNumber);`\n+            if (block.number <= blockNumber**256) return blockhash(blockNumber);\n         }\n         /// @solidity memory-safe-assembly\n         assembly {\n"
+  }
+ ],
+ "candidate_mutants_per_target": {
+  "real_access_registry": 8,
+  "real_op_access_accesscontrol": 19,
+  "real_op_access_extensions_accesscontroldefaultadminrules": 60,
+  "real_op_access_manager_accessmanaged": 18,
+  "real_op_access_ownable": 11,
+  "real_op_finance_vestingwallet": 60,
+  "real_op_finance_vestingwalletcliff": 12,
+  "real_op_token_common_erc2981": 31,
+  "real_op_token_erc1155_erc1155": 60,
+  "real_op_token_erc1155_extensions_erc1155supply": 32,
+  "real_op_token_erc1155_utils_erc1155utils": 14,
+  "real_op_token_erc20_erc20": 60,
+  "real_op_token_erc20_extensions_draft_erc20temporaryapproval": 25,
+  "real_op_token_erc20_extensions_erc1363": 9,
+  "real_op_token_erc20_extensions_erc20capped": 11,
+  "real_op_token_erc20_extensions_erc20flashmint": 32,
+  "real_op_token_erc20_extensions_erc20wrapper": 20,
+  "real_op_token_erc20_extensions_erc4626": 60,
+  "real_op_token_erc20_utils_erc1363utils": 12,
+  "real_op_token_erc20_utils_safeerc20": 40,
+  "real_op_token_erc6909_draft_erc6909": 60,
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply": 11,
+  "real_op_token_erc721_extensions_erc721consecutive": 37,
+  "real_op_token_erc721_extensions_erc721enumerable": 60,
+  "real_op_token_erc721_extensions_erc721wrapper": 19,
+  "real_op_utils_address": 21,
+  "real_op_utils_base64": 34,
+  "real_op_utils_blockhash": 10,
+  "real_op_utils_bytes": 36,
+  "real_op_utils_cryptography_draft_erc7739utils": 60,
+  "real_op_utils_cryptography_ecdsa": 30,
+  "real_op_utils_cryptography_eip712": 14,
+  "real_op_utils_cryptography_rsa": 60,
+  "real_op_utils_cryptography_signaturechecker": 28,
+  "real_op_utils_cryptography_signers_multisignererc7913": 41,
+  "real_op_utils_cryptography_signers_multisignererc7913weighted": 60,
+  "real_op_utils_cryptography_signers_signerp256": 10,
+  "real_op_utils_introspection_erc165checker": 17,
+  "real_op_utils_math_signedmath": 60,
+  "real_op_utils_multicall": 11,
+  "real_op_utils_nonceskeyed": 27,
+  "real_op_utils_pausable": 10,
+  "real_op_utils_reentrancyguard": 13,
+  "real_op_utils_shortstrings": 26,
+  "real_op_utils_structs_merkletree": 60,
+  "real_op_utils_types_time": 60,
+  "real_share_vault": 8,
+  "real_so_auth_auth": 10,
+  "real_so_auth_authorities_multirolesauthority": 48,
+  "real_so_auth_authorities_rolesauthority": 45,
+  "real_so_tokens_erc1155": 60,
+  "real_so_tokens_erc20": 59,
+  "real_so_tokens_erc4626": 55,
+  "real_so_tokens_erc6909": 37,
+  "real_so_tokens_erc721": 49,
+  "real_so_utils_reentrancyguard": 8,
+  "real_so_utils_safecastlib": 60,
+  "real_so_utils_safetransferlib": 12,
+  "real_so_utils_sstore2": 34,
+  "real_sy_accounts_eip7702proxy": 10,
+  "real_sy_accounts_erc1271": 33,
+  "real_sy_accounts_erc7821": 30,
+  "real_sy_accounts_liberc7579": 19,
+  "real_sy_auth_enumerableroles": 23,
+  "real_sy_auth_ownable": 15,
+  "real_sy_auth_timedroles": 23,
+  "real_sy_utils_blockhashlib": 8,
+  "real_sy_utils_callcontextchecker": 12,
+  "real_sy_utils_eip712": 57,
+  "real_sy_utils_libbit": 60,
+  "real_sy_utils_libbitmap": 60,
+  "real_sy_utils_libmap": 60,
+  "real_sy_utils_librlp": 25,
+  "real_sy_utils_lifebuoy": 45,
+  "real_sy_utils_merkletreelib": 22,
+  "real_sy_utils_reentrancyguardtransient": 12,
+  "real_sy_utils_upgradeablebeacon": 8,
+  "synth_civil_date": 98,
+  "synth_fenwick_tree": 75,
+  "synth_histogram": 76,
+  "synth_linked_queue": 84,
+  "synth_rational": 80,
+  "synth_search_tree": 105,
+  "synth_union_find": 29
+ }
+}

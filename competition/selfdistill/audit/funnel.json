@@ -1,0 +1,276 @@
+{
+ "note": "post-hoc audit, not pre-registered",
+ "stages": [
+  "no_code",
+  "guard",
+  "compile",
+  "pass",
+  "graded"
+ ],
+ "gate2a": {
+  "base": {
+   "episodes": 582,
+   "compiled_pct": 72.0,
+   "passes_original_pct": 39.2,
+   "kills_ge1_pct": 39.2,
+   "kill_pct": 33.74,
+   "kill_pct_when_passing": 86.1,
+   "passing_suites_that_kill_nothing": 0,
+   "first_file_passes_pct": 5.0,
+   "final_stage_counts": {
+    "no_code": 0,
+    "guard": 4,
+    "compile": 159,
+    "pass": 191,
+    "graded": 228
+   },
+   "graded_split": {
+    "killed_0": 0,
+    "killed_ge1": 228
+   }
+  },
+  "prompted": {
+   "episodes": 582,
+   "compiled_pct": 82.0,
+   "passes_original_pct": 46.2,
+   "kills_ge1_pct": 46.2,
+   "kill_pct": 42.04,
+   "kill_pct_when_passing": 91.0,
+   "passing_suites_that_kill_nothing": 0,
+   "first_file_passes_pct": 8.6,
+   "final_stage_counts": {
+    "no_code": 1,
+    "guard": 0,
+    "compile": 104,
+    "pass": 208,
+    "graded": 269
+   },
+   "graded_split": {
+    "killed_0": 0,
+    "killed_ge1": 269
+   }
+  },
+  "ck12": {
+   "episodes": 582,
+   "compiled_pct": 78.4,
+   "passes_original_pct": 45.4,
+   "kills_ge1_pct": 45.4,
+   "kill_pct": 39.81,
+   "kill_pct_when_passing": 87.8,
+   "passing_suites_that_kill_nothing": 0,
+   "first_file_passes_pct": 9.3,
+   "final_stage_counts": {
+    "no_code": 0,
+    "guard": 1,
+    "compile": 125,
+    "pass": 192,
+    "graded": 264
+   },
+   "graded_split": {
+    "killed_0": 0,
+    "killed_ge1": 264
+   }
+  },
+  "e2_ep1": {
+   "episodes": 582,
+   "compiled_pct": 82.8,
+   "passes_original_pct": 53.8,
+   "kills_ge1_pct": 53.6,
+   "kill_pct": 47.61,
+   "kill_pct_when_passing": 88.5,
+   "passing_suites_that_kill_nothing": 1,
+   "first_file_passes_pct": 10.5,
+   "final_stage_counts": {
+    "no_code": 2,
+    "guard": 2,
+    "compile": 96,
+    "pass": 169,
+    "graded": 313
+   },
+   "graded_split": {
+    "killed_0": 1,
+    "killed_ge1": 312
+   }
+  }
+ },
+ "stageF_all84": {
+  "base": {
+   "episodes": 252,
+   "compiled_pct": 37.3,
+   "passes_original_pct": 9.1,
+   "kills_ge1_pct": 7.9,
+   "kill_pct": 6.13,
+   "kill_pct_when_passing": 67.1,
+   "passing_suites_that_kill_nothing": 3,
+   "first_file_passes_pct": 0.8,
+   "final_stage_counts": {
+    "no_code": 3,
+    "guard": 5,
+    "compile": 150,
+    "pass": 71,
+    "graded": 23
+   },
+   "graded_split": {
+    "killed_0": 3,
+    "killed_ge1": 20
+   },
+   "first_file_compiled_but_failed_pct": 7.5
+  },
+  "prompted": {
+   "episodes": 252,
+   "compiled_pct": 38.5,
+   "passes_original_pct": 13.5,
+   "kills_ge1_pct": 12.7,
+   "kill_pct": 10.48,
+   "kill_pct_when_passing": 77.7,
+   "passing_suites_that_kill_nothing": 2,
+   "first_file_passes_pct": 3.6,
+   "final_stage_counts": {
+    "no_code": 0,
+    "guard": 11,
+    "compile": 144,
+    "pass": 63,
+    "graded": 34
+   },
+   "graded_split": {
+    "killed_0": 2,
+    "killed_ge1": 32
+   },
+   "first_file_compiled_but_failed_pct": 4.4
+  },
+  "ck12": {
+   "episodes": 252,
+   "compiled_pct": 37.3,
+   "passes_original_pct": 9.5,
+   "kills_ge1_pct": 8.7,
+   "kill_pct": 6.45,
+   "kill_pct_when_passing": 67.7,
+   "passing_suites_that_kill_nothing": 2,
+   "first_file_passes_pct": 2.8,
+   "final_stage_counts": {
+    "no_code": 1,
+    "guard": 6,
+    "compile": 151,
+    "pass": 70,
+    "graded": 24
+   },
+   "graded_split": {
+    "killed_0": 2,
+    "killed_ge1": 22
+   },
+   "first_file_compiled_but_failed_pct": 10.7
+  },
+  "e2_ep1": {
+   "episodes": 252,
+   "compiled_pct": 48.4,
+   "passes_original_pct": 18.7,
+   "kills_ge1_pct": 18.3,
+   "kill_pct": 14.65,
+   "kill_pct_when_passing": 78.6,
+   "passing_suites_that_kill_nothing": 1,
+   "first_file_passes_pct": 4.8,
+   "final_stage_counts": {
+    "no_code": 4,
+    "guard": 5,
+    "compile": 121,
+    "pass": 75,
+    "graded": 47
+   },
+   "graded_split": {
+    "killed_0": 1,
+    "killed_ge1": 46
+   },
+   "first_file_compiled_but_failed_pct": 11.5
+  }
+ },
+ "stageF_third_party75": {
+  "base": {
+   "episodes": 225,
+   "compiled_pct": 33.3,
+   "passes_original_pct": 8.0,
+   "kills_ge1_pct": 6.7,
+   "kill_pct": 4.88,
+   "kill_pct_when_passing": 61.0,
+   "passing_suites_that_kill_nothing": 3,
+   "first_file_passes_pct": 0.0,
+   "final_stage_counts": {
+    "no_code": 3,
+    "guard": 5,
+    "compile": 142,
+    "pass": 57,
+    "graded": 18
+   },
+   "graded_split": {
+    "killed_0": 3,
+    "killed_ge1": 15
+   },
+   "first_file_compiled_but_failed_pct": 6.7
+  },
+  "prompted": {
+   "episodes": 225,
+   "compiled_pct": 32.4,
+   "passes_original_pct": 9.8,
+   "kills_ge1_pct": 8.9,
+   "kill_pct": 7.28,
+   "kill_pct_when_passing": 74.4,
+   "passing_suites_that_kill_nothing": 2,
+   "first_file_passes_pct": 0.9,
+   "final_stage_counts": {
+    "no_code": 0,
+    "guard": 11,
+    "compile": 141,
+    "pass": 51,
+    "graded": 22
+   },
+   "graded_split": {
+    "killed_0": 2,
+    "killed_ge1": 20
+   },
+   "first_file_compiled_but_failed_pct": 4.4
+  },
+  "ck12": {
+   "episodes": 225,
+   "compiled_pct": 32.9,
+   "passes_original_pct": 7.1,
+   "kills_ge1_pct": 6.2,
+   "kill_pct": 4.35,
+   "kill_pct_when_passing": 61.2,
+   "passing_suites_that_kill_nothing": 2,
+   "first_file_passes_pct": 2.2,
+   "final_stage_counts": {
+    "no_code": 1,
+    "guard": 6,
+    "compile": 144,
+    "pass": 58,
+    "graded": 16
+   },
+   "graded_split": {
+    "killed_0": 2,
+    "killed_ge1": 14
+   },
+   "first_file_compiled_but_failed_pct": 8.4
+  },
+  "e2_ep1": {
+   "episodes": 225,
+   "compiled_pct": 43.6,
+   "passes_original_pct": 15.1,
+   "kills_ge1_pct": 14.7,
+   "kill_pct": 11.26,
+   "kill_pct_when_passing": 74.5,
+   "passing_suites_that_kill_nothing": 1,
+   "first_file_passes_pct": 3.1,
+   "final_stage_counts": {
+    "no_code": 4,
+    "guard": 5,
+    "compile": 118,
+    "pass": 64,
+    "graded": 34
+   },
+   "graded_split": {
+    "killed_0": 1,
+    "killed_ge1": 33
+   },
+   "first_file_compiled_but_failed_pct": 9.8
+  }
+ }
+}

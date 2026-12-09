@@ -1,5 +1,7 @@
 # Teaching Gemma 4 to write Foundry tests that catch bugs
 
+On 194 contracts from four families it never trained on, the adapter's Foundry test suites catch 47.6% of injected bugs, up from 33.7% for the base model. Scores come from an executable verifier. Foundry runs each suite on the original contract and on mutated copies of it, and a bug counts as caught only when the suite passes on the original and fails on the copy. No language model grades anything. A strong prompt still competes. The base model with a 1,757-token system prompt gets 42.0% on the same contracts and beats the adapter on fixed-point math (68.2% against 58.1%). On 75 real library files the adapter is 4.0 points ahead of it, but the 95% interval runs from -0.4 to +8.4, so that lead could be zero.
+
 Track: ft-gemma. Base model: `google/gemma-4-26B-A4B-it`. Trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo competition.
 
 Team lead: @itsolaph
@@ -13,7 +15,8 @@ Team lead: @itsolaph
 | Against a good prompt | The base model with a 1,757-token system prompt gets 42.0% on the same contracts. The adapter is 5.6 points ahead (CI +0.3 to +10.8, p = 0.043). That is the first time in this project the fine-tune separates from the prompt, and only just |
 | Against step 1 | +7.8 over the self-distilled adapter that was the submission before step 2 existed (39.8% here, CI +3.1 to +12.4) |
 | Does it replicate | Step 2 retrained from scratch three times: 55.8%, 50.6% and 50.4% on the same 194 contracts (one decoding seed), each ahead of step 1 with an interval above zero. The three land 5.4 points apart, and the submitted run scored 47.3% in the same check, below all of them |
-| On real contracts | Pre-registered, 75 OpenZeppelin, Solady and solmate files, 3 seeds: 11.3% for step 2 against 4.9% for base (+6.4, CI +2.7 to +10.4) and 4.4% for step 1 (+6.9, CI +3.0 to +11.1). The prompted base gets 7.3%, and step 2's +4.0 over it has an interval from -0.4 to +8.4, so here it does not separate from the prompt. On 43 of the 75 files no arm killed a single mutant |
+| On real contracts | Pre-registered, 84 contracts, 3 seeds: 75 OpenZeppelin, Solady and solmate files plus 9 small contracts written for this project (7 hand-written, 2 with historical audit bugs). On the 75: 11.3% for step 2 against 4.9% for base (+6.4, CI +2.7 to +10.4) and 4.4% for step 1 (+6.9, CI +3.0 to +11.1). The prompted base gets 7.3%, and step 2's +4.0 over it has an interval from -0.4 to +8.4, so here it does not separate from the prompt. No arm killed a single mutant on 43 of the 75 (44 of the 84) |
+| Audits, after the fact | Not pre-registered, run on the stored rows ([Audits](#audits)). Averaged over the submitted run and its three retrains, step 2 is 9.1 points above the prompt (CI +3.1 to +15.0); on decoding seed 0 alone that interval crosses zero. The submitted run is the lowest of the four. Step 2's passing suites are no longer than the other arms'. On all but 2 of the 44 real contracts with no kill, no suite ever passed on the original contract |
 | General ability | Thinking off, within 0.8 points of base on IFEval, GSM8K, MMLU and BFCL; full MMLU 82.19% (base: 82.30% in an earlier run on other hardware) |
 | Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`) and `--max-lora-rank 128`. With thinking on and a 32k budget it scores 67% on 100 IFEval and 100 GSM8K items against 89% and 88% for base. Step 1 failed the same way (see [General ability, more of it](#general-ability-more-of-it)) |
 | Read with care | Step 2 was chosen from three candidates on a 191-contract screen where its lead (+4.9) was not significant; only the fresh 194 count. The fresh runs used pip vLLM 0.32.0 with Halo's patches on a Colab GPU, not the Halo image. Step 1 showed no gain on 57 real OpenZeppelin and solmate files. Step 2's real-contract test was planned for that Colab setup too, but Colab had no GPU for seven and a half hours, so it ran on HF H200s in the Halo image; the switch was written into the plan before the run |
@@ -62,7 +65,7 @@ Step 1 was the submission until this result came in, and its own story is all st
 
 Step 2 cleared every gate I wrote down for it, but a judge should weigh a few things. I chose it from three candidates on a 191-contract screen where its lead over step 1 (+4.9, CI -3.0 to +13.0) meant nothing on its own; only the fresh 194 count, and they were drawn after that choice. Three retrains landed at 55.8%, 50.6% and 50.4%, 5.4 points apart, and the submitted run came in under all of them at 47.3% in the same check. The fresh runs used pip vLLM 0.32.0 with Halo's patches on a Colab GPU, not the Halo image. With thinking on it gets stuck the same way step 1 did, so serve it with thinking off. And on real library code, in a test I wrote down before running it, it beats base and step 1 by 6 to 7 points but not the prompted base (+4.0, CI -0.4 to +8.4), while most of that code stays out of reach for every arm. The details are in [Step 2: preference training on its own mistakes](#step-2-preference-training-on-its-own-mistakes) and [Step 2 on real contracts](#step-2-on-real-contracts-pre-registered).
 
-So what I am really submitting is the environment and the recipe: a grader you cannot fool with empty tests, contracts you can regenerate without end, and a two-step loop that adds about 14 points over the plain base model on generated contracts (6.4 on real library code) and, on one fresh set, about 6 over a good prompt. That last margin is the number I would most like to see someone else rerun.
+So what I am really submitting is the environment and the recipe: a grader you cannot fool with empty tests, contracts you can regenerate without end, and a two-step loop that adds about 14 points over the plain base model on generated contracts (6.4 on real library code) and, on one fresh set, about 6 over a good prompt. That last margin is the number I would most like to see someone else rerun. Averaged over the submitted run and its three retrains it is about 9 points, but the retrains have one decoding seed each, and on seed 0 alone the interval crosses zero ([Audits](#audits)).
 
 Four other things I tried did not work, and they are in here too: distilling from a stronger teacher model, GRPO on its own, a second round of self-distillation with three times the data, and preference training straight from the base model without step 1.
 
@@ -277,6 +280,8 @@ The prompt buys seven of the adapter's ten points. The adapter is still ahead, b
 The fourth row was a follow-up: if the prompt and the fine-tune fix different things, stacking them should beat both. It does not. The stacked model compiles most often of all four, and then more of its compiling suites fail on the original contract. My reading is that the two fix the same thing, getting the code to build, and stacking only moves where it fails. That is a guess; I did not test it further.
 
 None of this undoes the recipe. Nobody wrote the prompt into the adapter; it got there from its own graded rollouts, with no human in the loop. But I can no longer claim the fine-tune beats a good prompt, and I am not.
+
+<!-- DEFAULTSPLIT_PROMPT -->
 
 ### Does it carry over to real contracts?
 
@@ -515,7 +520,7 @@ All three retrains beat step 1 with intervals clear of zero, so the step-2 gain 
 
 Step 1 showed no gain on real library code ([57 files, above](#does-it-carry-over-to-real-contracts)). Step 2 compiles more often on generated contracts, which made the question worth asking again. I wrote the test down on 8 December, before step 2 had run on any real contract and before any model saw the new Solady files (`selfdistill/PREREG_stageF.md`, sha256 `99bf41247aebb3c1e5db83a6e29982c30b91a56eabd11e1706b93a6c37c6720c` as committed that day, together with the hash of its target list, `9d9f9c7f...`). A note on the hardware change and the result are appended to that file, so its hash has changed since; the commit keeps the original.
 
-- 84 contracts with 3,023 mutants, none from the generator: the same 45 OpenZeppelin 5.4.0 and 12 solmate files as before, 18 new Solady files picked by the same rules, 7 hand-written contracts that were never in any training set, and the 2 real-bug targets, which carry 16 bugs of kinds real audits have found.
+- 84 contracts, none from the generator. 75 are third-party library files: the same 45 OpenZeppelin 5.4.0 and 12 solmate files as before, plus 18 new Solady files picked by the same rules. The other 9 were written for this project: 7 hand-written contracts that were never in any training set, and the 2 real-bug targets, which carry 16 bugs of kinds real audits have found. The target files hold 3,023 candidate mutants. Each contract is graded on a fixed sample of up to 24 of them, the same for every arm and seed, 1,660 in all.
 - Four arms (base, base + prompt, step 1, step 2), three decoding seeds each, 1,008 episodes, fixed grader, planned for the same Colab setup as Gate 2A.
 - Reported: step 2 against base, step 1 and the prompted base, on the 75 third-party contracts, on all 84, and split by codebase and by contract kind.
 
@@ -523,7 +528,7 @@ The Colab part never happened. The runner asked for a GPU for about seven and a 
 
 **Result:** step 2 carries over against base and step 1, but not against the prompt.
 
-The 75 third-party contracts (the seed columns are these 75), with the mean over all 84 at the end:
+Kill rate on the 75 third-party contracts by seed, with the mean over all 84 (the 75 plus the 9 written for this project) in the last column:
 
 | arm | seed 0 | seed 1 | seed 2 | mean kill rate | all 84 |
 |---|---|---|---|---|---|
@@ -575,13 +580,109 @@ The groups are small, so most of those intervals are wide. The p-values and the 
 
 The gain comes mostly from getting a file to compile and pass at all. On the 75, 43.6% of step 2's episodes end with a file that compiles against 33.3% for base, and 15.1% end with a passing suite against 8.0%. The prompted base compiles no more often than base does.
 
-Most of this code is still out of reach for every arm, though. On 43 of the 75 third-party files no arm killed a single mutant in any seed. Step 2 killed at least one on 23 of them, base on 12, the prompted base on 13 and step 1 on 12. Two thirds of base episodes and over half of step 2's still end without a file that compiles.
+Most of this code is still out of reach for every arm, though. On 43 of the 75 third-party files no arm killed a single mutant in any seed; counting all 84, it is 44 (the same 43 plus one hand-written contract). Step 2 killed at least one mutant on 23 of the 75, base on 12, the prompted base on 13 and step 1 on 12. Two thirds of base episodes and over half of step 2's still end without a file that compiles. The [audits below](#audits) look at why the 44 come out empty.
 
 Solady is new to this test, and only step 2 gets anywhere on it: 8.2% against 1.2 to 1.6% for the other three. On OpenZeppelin the prompt comes within two points of step 2. On solmate nothing separates. The seven hand-written contracts show the biggest gaps: 55.2% for step 2 against 21.2% for base and 44.2% for the prompt.
 
 The two real-bug targets go against step 2. In six episodes it never wrote a suite that passed on either contract, so it caught none of the 16 bugs, and neither did base. The prompted base got one passing suite, which caught 6 of the 8 bugs in AccessRegistry, and step 1 one, which caught 2 of the 8 in ShareVault. Two contracts can't settle anything, but that is how it came out.
 
 Two things to keep in mind. These files have no reference suite, so every compiling mutant counts, equivalent ones included, and the absolute numbers are low for everyone; compare arms, not levels. And 8 of the 1,008 episodes lost their third turn because the server rejected the request (HTTP 400): 4 for step 2, 3 for base, 1 for step 1. All eight were third turns after two failed ones, and they were the eight slowest three-turn episodes of the run (11 to 12 minutes, against a median of 2.4), so the earlier replies were very long. Most likely the third prompt plus the 16,384 new tokens the eval asks for no longer fit in the 32k window. The eval code scores such a turn as no answer, the same rule as every earlier run.
+
+<!-- FRONTIER -->
+
+## Audits
+
+I ran these four checks after all the results above were in. None of them was in the pre-registered plans, so they are post-hoc, and I treat them as context for the results above. They use only the stored rows (no GPU, no model calls) and change nothing about the submitted adapter or any pre-registered number. The scripts and their outputs are in `selfdistill/audit/`, and `writeup/numbers.py` prints every number below.
+
+The rows store how many mutants each suite killed but not which ones. So I first regraded every passing suite with the same grader, mutant sample and fuzz seed, and checked the counts against the rows. They matched on all 128 passing Stage F suites and all 1,074 passing Gate 2A suites.
+
+### Step 2 against the prompt, over four training runs
+
+The Gate 2A comparison with the prompt rests on one training run. Step 2 was trained four times in all, the submitted run plus the three retrains, and every run was scored on the same 194 hashed contracts. Here are the four and their mean. The interval for a single run resamples contracts; the one for the mean also resamples the runs, so it carries the spread between training runs:
+
+| step 2 run | decoding seeds | kill rate | vs base + prompt (42.0%) | 95% CI |
+|---|---|---|---|---|
+| submitted | 0, 1, 2 | 47.6% | +5.6 | +0.3 to +10.8 |
+| retrain, seed 101 | 0 | 55.8% | +13.7 | +7.1 to +20.2 |
+| retrain, seed 202 | 0 | 50.6% | +8.5 | +1.2 to +15.7 |
+| retrain, seed 303 | 0 | 50.4% | +8.4 | +1.6 to +15.3 |
+| mean of the four | | 51.1% | +9.1 | +3.1 to +15.0 |
+
+The submitted adapter is the lowest of the four, so the +5.6 quoted at the top sits at the low end of what this recipe did against the prompt. The retrains, though, were scored on one decoding seed and the prompted base on three. Compared on decoding seed 0 only, where the prompted base got 44.4% and the submitted adapter 47.3% in its rerun next to the retrains, the mean of the four is 6.6 points above it, with an interval from -1.2 to +14.3 that includes zero. The submitted adapter's own lead on that seed is +2.9 (CI -5.8 to +11.3), and only the seed-101 retrain clears the prompt by itself.
+
+### Is the gain just bigger suites?
+
+A model can push its kill rate up by writing longer suites with more asserts in them. Step 2's gain on Gate 2A does not come from that. Its passing suites are no bigger than the other arms', and once a suite passes, the prompted base's suites catch a slightly larger share of the mutants:
+
+| arm | episodes with a passing suite | median lines | median tests | median asserts | kill rate of passing suites |
+|---|---|---|---|---|---|
+| base | 39.2% | 133.5 | 11 | 20 | 86.1% |
+| base + prompt | 46.2% | 140 | 12 | 24 | 91.0% |
+| step 1 | 45.4% | 127 | 12 | 22 | 87.8% |
+| step 2 | 53.8% | 127 | 12 | 22 | 88.5% |
+
+Lines are non-blank code lines with comments stripped, over passing suites only. On average step 2's passing suites run 134.9 lines, against 149.4 for the prompted base and 137.8 for base. Step 2's lead is in the first column: more of its suites pass on the original contract. Few suites use Foundry's invariant tests at all. Per passing suite, base writes 1.3 `invariant_` functions on average, step 2 0.9, step 1 0.8 and the prompted base 0.1. Splitting the passing suites into thirds by length, pooled over the arms, gives the same picture in each third. The prompted base catches the most per suite, and for every arm the longest third catches the least.
+
+By Gambit mutation operator, over all episodes, step 2 is ahead of both base and the prompted base on all seven. Its smallest lead over the prompt is on replaced binary operators, 54.3% against 53.6%. On passing suites alone it is behind the prompted base on six of the seven. Among passing suites, changed assignments are the hardest kind for every arm (66.3% to 80.1% caught, against 94.5% to 97.3% of mutated `require` conditions).
+
+I also scanned every final suite, on Gate 2A and on the real contracts, for ways to pass without testing anything: the grader's banned patterns (inline assembly, raw storage writes, `assert(true)` and the rest) plus a few it does not ban, such as Vm aliases, deploying from build artifacts, gas-limited calls and long hex blobs. No passing suite matches any of them. Suites that try a banned trick never get graded. The grader's static guard rejects them, along with suites missing the required structure, and on Gate 2A it ended 4 base episodes, 1 of step 1's, 2 of step 2's and none of the prompted base's.
+
+### Where episodes drop out
+
+Share of all episodes that reach each step, per arm:
+
+| contracts | arm | compiles | passes on the original | kills at least one | kill rate |
+|---|---|---|---|---|---|
+| Gate 2A, 194 | base | 72.0% | 39.2% | 39.2% | 33.7% |
+| | base + prompt | 82.0% | 46.2% | 46.2% | 42.0% |
+| | step 1 | 78.4% | 45.4% | 45.4% | 39.8% |
+| | step 2 | 82.8% | 53.8% | 53.6% | 47.6% |
+| Stage F, 75 third-party | base | 33.3% | 8.0% | 6.7% | 4.9% |
+| | base + prompt | 32.4% | 9.8% | 8.9% | 7.3% |
+| | step 1 | 32.9% | 7.1% | 6.2% | 4.4% |
+| | step 2 | 43.6% | 15.1% | 14.7% | 11.3% |
+
+The same table for all 84 Stage F contracts is in `writeup/numbers.txt`. On the generated contracts the prompt brings compiling up to step 2's level (82.0% against 82.8%), and for every arm the biggest drop comes after that, between a suite that compiles and one that passes on the original contract. That step is where step 2 pulls ahead. A passing suite there nearly always kills something, because Gate 2A only samples mutants the reference suite kills. On the third-party files about two thirds of episodes end without a file that compiles, 56% for step 2, the only arm there that compiles more often than base.
+
+### The 44 real contracts with no kill
+
+On 44 of the 84 Stage F contracts no arm killed a mutant in any seed. That is 43 of the 75 third-party files (24 OpenZeppelin, 12 Solady, 7 solmate) and one of the hand-written contracts. Taking each contract's best episode over all arms and seeds, 9 never got a suite that compiled, 33 got suites that compiled but none that passed on the original contract, and 2 got a passing suite that then killed nothing. So on all but 2 of them no mutant was ever run against a working suite. Per arm, on the same 44 contracts, best of its three seeds:
+
+| arm | never compiled | compiled, never passed | passed, killed nothing |
+|---|---|---|---|
+| base | 22 | 21 | 1 |
+| base + prompt | 24 | 20 | 0 |
+| step 1 | 19 | 24 | 1 |
+| step 2 | 17 | 26 | 1 |
+
+Out of all 84 contracts, base never passes on the original on 67, the prompted base on 65, step 1 on 66 and step 2 on 54.
+
+Seven of the eight third turns lost to HTTP 400 errors (see above) were on these contracts, but that changes little. A third turn turned a failing suite into a passing one only 4.2% to 7.8% of the time, depending on the arm, so the eight lost turns cost about half a passing suite in expectation.
+
+Next, the mutants that did face a working suite. Of the 1,660 graded mutants, 830 sit on contracts where at least one suite passed. 678 of those were killed by some suite, and the other 152, on 28 contracts, survived every passing suite. I drew 40 of the 152 at random and read each diff against the source:
+
+- 30 look killable with a plain test of what the code is documented to do.
+- 9 look killable only with an unusual setup: a valid RSA signature, a fake ERC-2771 forwarder, an EIP-7702 delegated call, chain id 0, or a subclass that switches on an internal hook.
+- 1 looks equivalent. In OpenZeppelin's keyed nonces, the mutated branch for key 0 routes back to the same counter, the same check and the same error.
+
+That puts equivalent mutants at 1 in 40 (95% interval 0.4% to 12.9%), and equivalent or hard at 10 in 40 (14.2% to 40.2%). Most of the survivors look like bugs the suites missed. These verdicts are my reading of the diffs, not executed tests. The one fact I checked by running code is for the block-hash mutants in OpenZeppelin's Blockhash and Solady's BlockHashLib: whether they can be caught depends on the grader's EVM having the EIP-2935 history contract, and a small forge test (`selfdistill/audit/probe_history.t.sol`) shows that it does. I also read every mutant of the two zero-kill contracts that did get a passing suite. All 11 graded mutants of ERC6909TokenSupply look killable, and of BlockHashLib's 8, 5 look killable and 3 equivalent.
+
+The Stage F kill rates count every graded mutant, the equivalent and unreachable ones too. As a rough correction I scored only the 678 mutants that at least one suite killed, in any arm and seed (40 contracts). This subset is picked after seeing the results and from the same runs it scores, so it favours whichever arm kills the most, and the p-values below don't mean what they normally would.
+
+| arm | kill rate, 40 contracts | 32 third-party contracts | mutants killed in at least one seed (of 678) |
+|---|---|---|---|
+| base | 15.5% | 14.5% | 258 |
+| base + prompt | 25.6% | 20.3% | 307 |
+| step 1 | 17.1% | 13.2% | 266 |
+| step 2 | 36.7% | 32.9% | 507 |
+
+| comparison | 40 contracts (95% CI) | p | 32 third-party (95% CI) | p |
+|---|---|---|---|---|
+| step 2 vs base | +21.2 (+12.9 to +29.3) | 0.0001 | +18.4 (+8.8 to +27.9) | 0.0014 |
+| step 2 vs step 1 | +19.6 (+11.3 to +27.8) | 0.0001 | +19.6 (+10.3 to +28.7) | 0.0005 |
+| step 2 vs base + prompt | +11.1 (+0.9 to +21.2) | 0.039 | +12.6 (+0.9 to +23.5) | 0.038 |
+
+Against the prompt this interval clears zero where the pre-registered one did not. Given how the subset was chosen, I don't count that as a result. Most of the gap is again about passing at all: per passing suite, step 2 and the prompted base catch about the same share of graded mutants on the 75 third-party files (74.5% and 74.4%).
 
 ## What did not work
 
@@ -597,7 +698,7 @@ It lost by 3.3 points (CI -9.2 to +2.4). It still beat the base model by 6.5, so
 
 ## Where it still fails
 
-About half of step 1's episodes still end without a passing suite, and 46% of step 2's on the newest set. This breakdown is for step 1 and I have not redone it for step 2. I regraded the final file of all 187 failed step-1 episodes and sorted them by the first error.
+About half of step 1's episodes still end without a passing suite, and 46% of step 2's on the newest set. This breakdown is for step 1 and I have not redone it for step 2; the funnel in [Audits](#audits) gives the coarser split by stage for every arm. I regraded the final file of all 187 failed step-1 episodes and sorted them by the first error.
 
 74 never compile:
 
@@ -685,12 +786,13 @@ A mutation score is only worth something if every kill is a test failing because
 ## Limits
 
 - Step 2 was picked from three candidates on a 191-contract screen where its lead over step 1 did not clear zero. Only the 194 fresh contracts count as evidence, and they were drawn after the pick.
-- Step 2's lead over the prompted base comes from one set of 194 contracts, and its interval starts at +0.3. On fixed-point math the prompt is still ten points ahead. Step 1 never cleared the prompt: it was 2.9 and 3.7 points ahead on the two earlier sets and 2.2 behind on the newest, all inside the noise.
+- Step 2's lead over the prompted base comes from one set of 194 contracts, and its interval starts at +0.3. Averaged over the submitted run and its three retrains it is 9.1 points (CI +3.1 to +15.0), but compared on decoding seed 0 alone that interval runs from -1.2 to +14.3. On fixed-point math the prompt is still ten points ahead. Step 1 never cleared the prompt: it was 2.9 and 3.7 points ahead on the two earlier sets and 2.2 behind on the newest, all inside the noise.
 - Step 2's fresh-contract numbers, its general check and its retrains all come from a Colab GPU running pip vLLM 0.32.0 with Halo's patches and template, not from the Halo images. Its training, the Gate 1 screen and the real-contract test did run in the Halo images.
 - Results move between training runs. Step 2's three retrains, which differ only in seed, land 5.4 points apart, and the submitted run scored under all of them. Training is not bit-reproducible either: step 1's original seed gave +9.9 once and +7.2 the second time.
 - Step 1's 380-contract result used one decoding seed per contract, so its interval comes from contracts, not from repeated runs of the same contract. Step 2's 194 used three. vLLM with a LoRA adapter does not reproduce sampled outputs across runs even with a fixed seed, so a rerun gives a slightly different number: the same step-2 adapter scored 46.4% and 47.3% on the same decoding seed in two sessions.
-- The training and fresh contracts are generated: small, single-file, from 14 templates. On 57 real library files no model separates from the others, and all of them compile only about a third of the time. That was step 1. Step 2 does better on 84 real contracts, but over half of its episodes on the 75 third-party ones (56%) still end without a file that compiles, and on 43 of those 75 no arm caught a single mutant.
-- About half of episodes still fail, 46% for step 2 on the newest set. Step 1 raised the floor and left most of the hard cases where they were, and I have not redone that breakdown for step 2.
+- The training and fresh contracts are generated: small, single-file, from 14 templates. On 57 real library files no model separates from the others, and all of them compile only about a third of the time. That was step 1. Step 2 does better on 84 real contracts, but over half of its episodes on the 75 third-party ones (56%) still end without a file that compiles, and on 43 of those 75 (44 of all 84) no arm caught a single mutant.
+- The audits were not planned before the runs. The equivalent-mutant estimate rests on my reading of 40 diffs, with only the block-hash ones checked by running a test, and the killable subset is picked from the same runs it scores.
+- About half of episodes still fail, 46% for step 2 on the newest set. Step 1 raised the floor and left most of the hard cases where they were. I have not redone that per-contract breakdown for step 2, but the funnel in [Audits](#audits) shows where its episodes fail: 17% of them on the newest set end without a file that compiles, and 29% compile but fail on the original contract.
 - One fresh-2 contract has the same source as a contract in the selection set (different mutant sample). It was never trained on. Without it the round-2 comparison is -3.35 instead of -3.34.
 - The generator drops 5 to 25% of draws, depending on family, when its own reference suite fails on the contract. Fixed-point math has 80 fresh contracts instead of 100 for that reason, and 44 instead of 50 in the newest set.
 - With thinking on, both adapters often fail to finish reasoning. Step 1 scores 10 to 14 points lower than base on IFEval and GSM8K, and a 32k budget does not fix it (D2). Step 2 scores 67% on both with a 32k budget, against 89% and 88% for base. All headline numbers are thinking off, and that is how it should be served.
@@ -731,7 +833,7 @@ bash competition/invariantgym/scripts/train_e2.sh   # step 2 on top of step 1: m
 Recompute every number in this writeup from the stored eval rows, on a CPU, offline:
 
 ```bash
-python3 writeup/numbers.py         # tables, intervals, permutation tests; step 2's gate and real-contract results are read from selfdistill/stageE/ and selfdistill/stageF/
+python3 writeup/numbers.py         # tables, intervals, permutation tests; step 2's gate and real-contract results are read from selfdistill/stageE/ and selfdistill/stageF/, the audits from selfdistill/audit/
 python3 writeup/failure_modes.py   # regrades failed episodes, buckets by first error
 python3 writeup/layout_check.py          # the grader check above, on the grader as it was when the evals were scored
 python3 writeup/layout_check_train.py    # the same check on the training rows
@@ -746,6 +848,11 @@ python3 selfdistill/stageE/score_stageE.py   # step 2, Gate 1 screen
 python3 selfdistill/stageE/score_gate2a.py   # step 2, 194 fresh contracts x 3 seeds
 python3 selfdistill/stageE/score_gate2b.py   # step 2, general check, thinking on, retrains
 python3 selfdistill/stageF/score_stageF.py   # step 2 on 84 real contracts x 3 seeds
+python3 selfdistill/audit/retrain_margin.py  # audits: step 2 and its retrains against the prompted base
+python3 selfdistill/audit/gaming_table.py    # audits: suite sizes, kill rate by operator, pattern scan
+python3 selfdistill/audit/funnel.py          # audits: where episodes drop out
+python3 selfdistill/audit/stageF_audit.py    # audits: the real contracts with no kill, hand-checked mutants
+# selfdistill/audit/regrade_kills.py rebuilds the kill sets the audits read; it needs forge and the full target files (selfdistill/audit/README.md)
 python3 selfdistill/grader_audit.py      # reruns the grader audit (needs forge on PATH)
 ```
 

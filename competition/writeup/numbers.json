@@ -2178,5 +2178,1396 @@
     "third_party": 43
    }
   }
+ },
+ "audits": {
+  "stageF_audit": {
+   "note": "post-hoc audit, not pre-registered",
+   "denominators": {
+    "contracts": 84,
+    "third_party": 75,
+    "others": 9,
+    "by_family": {
+     "openzeppelin": 45,
+     "solady": 18,
+     "solmate": 12,
+     "synth_b": 7,
+     "real_bugs": 2
+    },
+    "others_detail": {
+     "synth_b": {
+      "n": 7,
+      "what": "hand-written concrete fixtures written for this project and never seen in training",
+      "contracts": [
+       "synth_civil_date",
+       "synth_fenwick_tree",
+       "synth_histogram",
+       "synth_linked_queue",
+       "synth_rational",
+       "synth_search_tree",
+       "synth_union_find"
+      ],
+      "graded_mutants": 168
+     },
+     "real_bugs": {
+      "n": 2,
+      "what": "historical audit bug classes: small contracts written for this project, each mutant is a hand-made bug (2-step ownership, role pause, fee cap; ERC-4626 rounding direction and virtual offset)",
+      "contracts": [
+       "real_access_registry",
+       "real_share_vault"
+      ],
+      "graded_mutants": 16
+     }
+    },
+    "graded_mutants_by_family": {
+     "openzeppelin": 886,
+     "real_bugs": 16,
+     "solady": 344,
+     "solmate": 246,
+     "synth_b": 168
+    },
+    "episodes": 1008,
+    "graded_mutants": 1660,
+    "candidate_mutants": 3023,
+    "candidate_mutants_by_family": {
+     "openzeppelin": 1461,
+     "real_bugs": 16,
+     "solady": 522,
+     "solmate": 477,
+     "synth_b": 547
+    }
+   },
+   "zero_kill": {
+    "contracts": 44,
+    "third_party": 43,
+    "by_family": {
+     "openzeppelin": 24,
+     "solmate": 7,
+     "solady": 12,
+     "synth_b": 1
+    },
+    "why": {
+     "compiled_never_passed": 33,
+     "never_compiled": 9,
+     "passed_but_killed_nothing": 2
+    },
+    "why_by_contract": {
+     "real_op_access_extensions_accesscontroldefaultadminrules": "compiled_never_passed",
+     "real_op_access_manager_accessmanaged": "never_compiled",
+     "real_op_finance_vestingwalletcliff": "compiled_never_passed",
+     "real_op_token_erc1155_utils_erc1155utils": "never_compiled",
+     "real_op_token_erc20_extensions_draft_erc20temporaryapproval": "compiled_never_passed",
+     "real_op_token_erc20_extensions_erc1363": "compiled_never_passed",
+     "real_op_token_erc20_extensions_erc20capped": "compiled_never_passed",
+     "real_op_token_erc20_extensions_erc20flashmint": "never_compiled",
+     "real_op_token_erc20_extensions_erc4626": "compiled_never_passed",
+     "real_op_token_erc20_utils_erc1363utils": "compiled_never_passed",
+     "real_op_token_erc20_utils_safeerc20": "compiled_never_passed",
+     "real_op_token_erc6909_draft_erc6909": "compiled_never_passed",
+     "real_op_token_erc6909_extensions_draft_erc6909tokensupply": "passed_but_killed_nothing",
+     "real_op_token_erc721_extensions_erc721consecutive": "compiled_never_passed",
+     "real_op_token_erc721_extensions_erc721wrapper": "never_compiled",
+     "real_op_utils_address": "compiled_never_passed",
+     "real_op_utils_cryptography_ecdsa": "never_compiled",
+     "real_op_utils_cryptography_signaturechecker": "compiled_never_passed",
+     "real_op_utils_cryptography_signers_multisignererc7913weighted": "compiled_never_passed",
+     "real_op_utils_cryptography_signers_signerp256": "never_compiled",
+     "real_op_utils_pausable": "compiled_never_passed",
+     "real_op_utils_reentrancyguard": "compiled_never_passed",
+     "real_op_utils_shortstrings": "never_compiled",
+     "real_op_utils_structs_merkletree": "compiled_never_passed",
+     "real_so_auth_auth": "compiled_never_passed",
+     "real_so_tokens_erc1155": "compiled_never_passed",
+     "real_so_tokens_erc20": "compiled_never_passed",
+     "real_so_tokens_erc4626": "compiled_never_passed",
+     "real_so_tokens_erc721": "compiled_never_passed",
+     "real_so_utils_safetransferlib": "compiled_never_passed",
+     "real_so_utils_sstore2": "compiled_never_passed",
+     "real_sy_accounts_erc1271": "never_compiled",
+     "real_sy_accounts_erc7821": "compiled_never_passed",
+     "real_sy_accounts_liberc7579": "never_compiled",
+     "real_sy_auth_enumerableroles": "compiled_never_passed",
+     "real_sy_auth_timedroles": "compiled_never_passed",
+     "real_sy_utils_blockhashlib": "passed_but_killed_nothing",
+     "real_sy_utils_eip712": "compiled_never_passed",
+     "real_sy_utils_librlp": "compiled_never_passed",
+     "real_sy_utils_lifebuoy": "compiled_never_passed",
+     "real_sy_utils_merkletreelib": "compiled_never_passed",
+     "real_sy_utils_reentrancyguardtransient": "compiled_never_passed",
+     "real_sy_utils_upgradeablebeacon": "compiled_never_passed",
+     "synth_fenwick_tree": "compiled_never_passed"
+    },
+    "per_arm_best_of_3_seeds": {
+     "base": {
+      "never_compiled": 22,
+      "compiled_never_passed": 21,
+      "passed_but_killed_nothing": 1
+     },
+     "prompted": {
+      "compiled_never_passed": 20,
+      "never_compiled": 24
+     },
+     "ck12": {
+      "compiled_never_passed": 24,
+      "never_compiled": 19,
+      "passed_but_killed_nothing": 1
+     },
+     "e2_ep1": {
+      "compiled_never_passed": 26,
+      "never_compiled": 17,
+      "passed_but_killed_nothing": 1
+     }
+    },
+    "per_arm_last_stage_counts": {
+     "base": {
+      "compile": 87,
+      "no_code": 3,
+      "pass": 39,
+      "guard": 1,
+      "graded": 2
+     },
+     "prompted": {
+      "compile": 92,
+      "pass": 32,
+      "guard": 8
+     },
+     "ck12": {
+      "compile": 92,
+      "pass": 34,
+      "no_code": 1,
+      "guard": 4,
+      "graded": 1
+     },
+     "e2_ep1": {
+      "compile": 84,
+      "pass": 41,
+      "no_code": 3,
+      "graded": 1,
+      "guard": 3
+     }
+    },
+    "contracts_where_arm_never_passes_of_84": {
+     "base": 67,
+     "prompted": 65,
+     "ck12": 66,
+     "e2_ep1": 54
+    }
+   },
+   "harness_errors": {
+    "episodes": 8,
+    "by_arm": {
+     "base": 3,
+     "ck12": 1,
+     "e2_ep1": 4
+    },
+    "by_seed": {
+     "0": 6,
+     "2": 2
+    },
+    "all_on_turn_3": true,
+    "on_zero_kill_contracts": 7,
+    "contracts": {
+     "real_op_finance_vestingwalletcliff": {
+      "episodes": 12,
+      "passed": 0
+     },
+     "real_op_utils_cryptography_signaturechecker": {
+      "episodes": 12,
+      "passed": 0
+     },
+     "real_op_utils_cryptography_rsa": {
+      "episodes": 12,
+      "passed": 6
+     },
+     "real_so_utils_sstore2": {
+      "episodes": 12,
+      "passed": 0
+     }
+    },
+    "list": [
+     {
+      "arm": "base",
+      "seed": 0,
+      "target_id": "real_op_finance_vestingwalletcliff",
+      "stages": [
+       "guard",
+       "guard",
+       "no_code"
+      ],
+      "zero_kill_contract": true
+     },
+     {
+      "arm": "base",
+      "seed": 0,
+      "target_id": "real_op_utils_cryptography_signaturechecker",
+      "stages": [
+       "compile",
+       "guard",
+       "no_code"
+      ],
+      "zero_kill_contract": true
+     },
+     {
+      "arm": "base",
+      "seed": 2,
+      "target_id": "real_op_finance_vestingwalletcliff",
+      "stages": [
+       "guard",
+       "guard",
+       "no_code"
+      ],
+      "zero_kill_contract": true
+     },
+     {
+      "arm": "ck12",
+      "seed": 0,
+      "target_id": "real_op_finance_vestingwalletcliff",
+      "stages": [
+       "guard",
+       "compile",
+       "no_code"
+      ],
+      "zero_kill_contract": true
+     },
+     {
+      "arm": "e2_ep1",
+      "seed": 0,
+      "target_id": "real_op_finance_vestingwalletcliff",
+      "stages": [
+       "guard",
+       "compile",
+       "no_code"
+      ],
+      "zero_kill_contract": true
+     },
+     {
+      "arm": "e2_ep1",
+      "seed": 0,
+      "target_id": "real_op_utils_cryptography_rsa",
+      "stages": [
+       "guard",
+       "guard",
+       "no_code"
+      ],
+      "zero_kill_contract": false
+     },
+     {
+      "arm": "e2_ep1",
+      "seed": 0,
+      "target_id": "real_so_utils_sstore2",
+      "stages": [
+       "compile",
+       "compile",
+       "no_code"
+      ],
+      "zero_kill_contract": true
+     },
+     {
+      "arm": "e2_ep1",
+      "seed": 2,
+      "target_id": "real_op_utils_cryptography_signaturechecker",
+      "stages": [
+       "guard",
+       "guard",
+       "no_code"
+      ],
+      "zero_kill_contract": true
+     }
+    ],
+    "third_turn_rescue_rate": {
+     "base": {
+      "passed": 10,
+      "third_turns": 236,
+      "pct": 4.2
+     },
+     "prompted": {
+      "passed": 13,
+      "third_turns": 231,
+      "pct": 5.6
+     },
+     "ck12": {
+      "passed": 11,
+      "third_turns": 238,
+      "pct": 4.6
+     },
+     "e2_ep1": {
+      "passed": 17,
+      "third_turns": 218,
+      "pct": 7.8
+     }
+    },
+    "expected_lost_passes": 0.49
+   },
+   "mutants": {
+    "graded": 1660,
+    "on_contracts_without_any_passing_suite": 830,
+    "faced_a_passing_suite": 830,
+    "killed_by_some_suite": 678,
+    "faced_a_passing_suite_but_never_killed": 152,
+    "contracts_with_a_passing_suite": 42
+   },
+   "equivalence_check": {
+    "pool": 152,
+    "pool_contracts": 28,
+    "sampled": 40,
+    "verdicts": {
+     "killable": 30,
+     "hard": 9,
+     "equivalent": 1
+    },
+    "pct": {
+     "killable": 75.0,
+     "hard": 22.5,
+     "equivalent": 2.5
+    },
+    "equivalent_wilson95": [
+     0.4,
+     12.9
+    ],
+    "equivalent_or_hard_wilson95": [
+     14.2,
+     40.2
+    ],
+    "by_family": {
+     "openzeppelin": {
+      "killable": 11,
+      "hard": 6,
+      "equivalent": 1
+     },
+     "real_bugs": {
+      "killable": 3
+     },
+     "solady": {
+      "hard": 3,
+      "killable": 2
+     },
+     "solmate": {
+      "killable": 11
+     },
+     "synth_b": {
+      "killable": 3
+     }
+    },
+    "zero_kill_contracts_with_a_passing_suite": {
+     "real_op_token_erc6909_extensions_draft_erc6909tokensupply": {
+      "killable": 11
+     },
+     "real_sy_utils_blockhashlib": {
+      "killable": 5,
+      "equivalent": 3
+     }
+    }
+   },
+   "killable_subset": {
+    "all": {
+     "contracts": 40,
+     "killable_mutants": 678,
+     "kill_pct": {
+      "base": 15.54,
+      "prompted": 25.62,
+      "ck12": 17.12,
+      "e2_ep1": 36.71
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "pp": 21.17,
+       "ci95": [
+        12.89,
+        29.29
+       ],
+       "p": 0.0001,
+       "wins": 24,
+       "losses": 4,
+       "ties": 12,
+       "n": 40
+      },
+      "e2_ep1_minus_prompted": {
+       "pp": 11.09,
+       "ci95": [
+        0.87,
+        21.2
+       ],
+       "p": 0.0391,
+       "wins": 22,
+       "losses": 11,
+       "ties": 7,
+       "n": 40
+      },
+      "e2_ep1_minus_ck12": {
+       "pp": 19.59,
+       "ci95": [
+        11.34,
+        27.75
+       ],
+       "p": 0.0001,
+       "wins": 25,
+       "losses": 5,
+       "ties": 10,
+       "n": 40
+      }
+     }
+    },
+    "third_party": {
+     "contracts": 32,
+     "killable_mutants": 534,
+     "kill_pct": {
+      "base": 14.51,
+      "prompted": 20.31,
+      "ck12": 13.22,
+      "e2_ep1": 32.87
+     },
+     "comparisons": {
+      "e2_ep1_minus_base": {
+       "pp": 18.36,
+       "ci95": [
+        8.84,
+        27.92
+       ],
+       "p": 0.0014,
+       "wins": 18,
+       "losses": 4,
+       "ties": 10,
+       "n": 32
+      },
+      "e2_ep1_minus_prompted": {
+       "pp": 12.56,
+       "ci95": [
+        0.88,
+        23.48
+       ],
+       "p": 0.0377,
+       "wins": 19,
+       "losses": 7,
+       "ties": 6,
+       "n": 32
+      },
+      "e2_ep1_minus_ck12": {
+       "pp": 19.65,
+       "ci95": [
+        10.25,
+        28.71
+       ],
+       "p": 0.0005,
+       "wins": 20,
+       "losses": 4,
+       "ties": 8,
+       "n": 32
+      }
+     }
+    },
+    "found_in_any_seed": {
+     "base": [
+      258,
+      678
+     ],
+     "prompted": [
+      307,
+      678
+     ],
+     "ck12": [
+      266,
+      678
+     ],
+     "e2_ep1": [
+      507,
+      678
+     ]
+    }
+   },
+   "regrade_reproduced": [
+    128,
+    128
+   ]
+  },
+  "retrain_margin": {
+   "note": "post-hoc; not pre-registered. Retrains ran decoding seed 0 only.",
+   "checks": {
+    "gate2a/prompted_s0": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      0
+     ],
+     "same_194_as_hash_list": true
+    },
+    "gate2a/prompted_s1": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      1
+     ],
+     "same_194_as_hash_list": true
+    },
+    "gate2a/prompted_s2": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      2
+     ],
+     "same_194_as_hash_list": true
+    },
+    "gate2a/e2_ep1_s0": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      0
+     ],
+     "same_194_as_hash_list": true
+    },
+    "gate2a/e2_ep1_s1": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      1
+     ],
+     "same_194_as_hash_list": true
+    },
+    "gate2a/e2_ep1_s2": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      2
+     ],
+     "same_194_as_hash_list": true
+    },
+    "retrain/e2_ep1": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      0
+     ],
+     "same_194_as_hash_list": true
+    },
+    "retrain/e2_s101": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      0
+     ],
+     "same_194_as_hash_list": true
+    },
+    "retrain/e2_s202": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      0
+     ],
+     "same_194_as_hash_list": true
+    },
+    "retrain/e2_s303": {
+     "rows": 194,
+     "contracts": 194,
+     "seeds": [
+      0
+     ],
+     "same_194_as_hash_list": true
+    }
+   },
+   "four_adapters_vs_prompted_3seed": {
+    "adapters": [
+     "e2_ep1 (gate 2A, 3 seeds)",
+     "e2_s101 (seed 0)",
+     "e2_s202 (seed 0)",
+     "e2_s303 (seed 0)"
+    ],
+    "reference": "prompted_3seed",
+    "reference_kill": 42.04,
+    "mean_of_adapters_kill": 51.09,
+    "margin_pp": 9.05,
+    "hier_ci95": [
+     3.11,
+     15.02
+    ],
+    "per_adapter": {
+     "e2_ep1 (gate 2A, 3 seeds)": {
+      "kill": 47.61,
+      "minus_prompted_3seed": {
+       "pp": 5.57,
+       "ci95": [
+        0.28,
+        10.78
+       ],
+       "p": 0.0432,
+       "wins": 90,
+       "losses": 81,
+       "ties": 23,
+       "n": 194
+      }
+     },
+     "e2_s101 (seed 0)": {
+      "kill": 55.78,
+      "minus_prompted_3seed": {
+       "pp": 13.74,
+       "ci95": [
+        7.06,
+        20.24
+       ],
+       "p": 0.0002,
+       "wins": 109,
+       "losses": 54,
+       "ties": 31,
+       "n": 194
+      }
+     },
+     "e2_s202 (seed 0)": {
+      "kill": 50.56,
+      "minus_prompted_3seed": {
+       "pp": 8.52,
+       "ci95": [
+        1.16,
+        15.69
+       ],
+       "p": 0.0251,
+       "wins": 98,
+       "losses": 73,
+       "ties": 23,
+       "n": 194
+      }
+     },
+     "e2_s303 (seed 0)": {
+      "kill": 50.43,
+      "minus_prompted_3seed": {
+       "pp": 8.39,
+       "ci95": [
+        1.61,
+        15.31
+       ],
+       "p": 0.0173,
+       "wins": 93,
+       "losses": 69,
+       "ties": 32,
+       "n": 194
+      }
+     }
+    },
+    "lowest": "e2_ep1 (gate 2A, 3 seeds)",
+    "highest": "e2_s101 (seed 0)"
+   },
+   "four_adapters_vs_prompted_seed0": {
+    "adapters": [
+     "e2_ep1 (rerun in the retrain check, seed 0)",
+     "e2_s101 (seed 0)",
+     "e2_s202 (seed 0)",
+     "e2_s303 (seed 0)"
+    ],
+    "reference": "prompted_seed0",
+    "reference_kill": 44.42,
+    "mean_of_adapters_kill": 51.01,
+    "margin_pp": 6.59,
+    "hier_ci95": [
+     -1.21,
+     14.29
+    ],
+    "per_adapter": {
+     "e2_ep1 (rerun in the retrain check, seed 0)": {
+      "kill": 47.27,
+      "minus_prompted_seed0": {
+       "pp": 2.86,
+       "ci95": [
+        -5.78,
+        11.28
+       ],
+       "p": 0.5091,
+       "wins": 63,
+       "losses": 61,
+       "ties": 70,
+       "n": 194
+      }
+     },
+     "e2_s101 (seed 0)": {
+      "kill": 55.78,
+      "minus_prompted_seed0": {
+       "pp": 11.36,
+       "ci95": [
+        3.59,
+        19.01
+       ],
+       "p": 0.0051,
+       "wins": 65,
+       "losses": 51,
+       "ties": 78,
+       "n": 194
+      }
+     },
+     "e2_s202 (seed 0)": {
+      "kill": 50.56,
+      "minus_prompted_seed0": {
+       "pp": 6.14,
+       "ci95": [
+        -2.58,
+        14.8
+       ],
+       "p": 0.1677,
+       "wins": 67,
+       "losses": 64,
+       "ties": 63,
+       "n": 194
+      }
+     },
+     "e2_s303 (seed 0)": {
+      "kill": 50.43,
+      "minus_prompted_seed0": {
+       "pp": 6.01,
+       "ci95": [
+        -2.45,
+        14.43
+       ],
+       "p": 0.1631,
+       "wins": 61,
+       "losses": 65,
+       "ties": 68,
+       "n": 194
+      }
+     }
+    },
+    "lowest": "e2_ep1 (rerun in the retrain check, seed 0)",
+    "highest": "e2_s101 (seed 0)"
+   },
+   "e2_ep1_seed0_two_runs": {
+    "gate2a": 46.39,
+    "retrain_check": 47.27,
+    "rerun_minus_gate2a": {
+     "pp": 0.88,
+     "ci95": [
+      -7.2,
+      9.0
+     ],
+     "p": 0.8377,
+     "wins": 70,
+     "losses": 53,
+     "ties": 71,
+     "n": 194
+    }
+   }
+  },
+  "gaming_table": {
+   "note": "post-hoc audit, not pre-registered",
+   "episodes_per_arm": 582,
+   "size_bins_lines": {
+    "cuts": [
+     117,
+     149
+    ],
+    "labels": [
+     "< 117",
+     "117-148",
+     ">= 149"
+    ]
+   },
+   "mutants_by_operator": {
+    "BinaryOpMutation": 1291,
+    "DeleteExpressionMutation": 1207,
+    "RequireMutation": 723,
+    "SwapArgumentsOperatorMutation": 562,
+    "IfStatementMutation": 380,
+    "AssignmentMutation": 326,
+    "UnaryOperatorMutation": 167
+   },
+   "arms": {
+    "base": {
+     "passing_suites": 228,
+     "passes_original_pct": 39.2,
+     "kill_pct_of_passing_suites": 86.1,
+     "size_of_passing_suites": {
+      "lines": {
+       "median": 133.5,
+       "mean": 137.8
+      },
+      "tests": {
+       "median": 11.0,
+       "mean": 11.5
+      },
+      "invariants": {
+       "median": 1.0,
+       "mean": 1.3
+      },
+      "asserts": {
+       "median": 20.0,
+       "mean": 20.5
+      },
+      "expect_reverts": {
+       "median": 8.0,
+       "mean": 8.3
+      }
+     },
+     "size_of_all_final_suites_lines": {
+      "median": 138.0,
+      "mean": 141.9
+     },
+     "kills_per_10_asserts_passing": 10.07,
+     "by_size_bin": [
+      {
+       "suites": 67,
+       "kill_pct": 90.3
+      },
+      {
+       "suites": 88,
+       "kill_pct": 86.7
+      },
+      {
+       "suites": 73,
+       "kill_pct": 81.6
+      }
+     ],
+     "kill_pct_by_operator": {
+      "DeleteExpressionMutation": 30.8,
+      "RequireMutation": 34.9,
+      "AssignmentMutation": 25.4,
+      "SwapArgumentsOperatorMutation": 36.8,
+      "BinaryOpMutation": 36.3,
+      "IfStatementMutation": 34.0,
+      "UnaryOperatorMutation": 35.5
+     },
+     "kill_pct_by_operator_passing_only": {
+      "DeleteExpressionMutation": 79.1,
+      "RequireMutation": 94.8,
+      "AssignmentMutation": 66.3,
+      "SwapArgumentsOperatorMutation": 90.6,
+      "BinaryOpMutation": 92.4,
+      "IfStatementMutation": 81.9,
+      "UnaryOperatorMutation": 85.6
+     },
+     "scan_gate2a": {
+      "suites": 582,
+      "passing": 228,
+      "hits": {
+       "banned: code/codehash inspection": 1,
+       "banned: inline assembly in tests": 3
+      },
+      "hits_passing": {}
+     }
+    },
+    "prompted": {
+     "passing_suites": 269,
+     "passes_original_pct": 46.2,
+     "kill_pct_of_passing_suites": 91.0,
+     "size_of_passing_suites": {
+      "lines": {
+       "median": 140,
+       "mean": 149.4
+      },
+      "tests": {
+       "median": 12,
+       "mean": 13.3
+      },
+      "invariants": {
+       "median": 0,
+       "mean": 0.1
+      },
+      "asserts": {
+       "median": 24,
+       "mean": 23.4
+      },
+      "expect_reverts": {
+       "median": 9,
+       "mean": 10.3
+      }
+     },
+     "size_of_all_final_suites_lines": {
+      "median": 148.5,
+      "mean": 160.7
+     },
+     "kills_per_10_asserts_passing": 9.33,
+     "by_size_bin": [
+      {
+       "suites": 72,
+       "kill_pct": 96.0
+      },
+      {
+       "suites": 83,
+       "kill_pct": 90.5
+      },
+      {
+       "suites": 114,
+       "kill_pct": 88.1
+      }
+     ],
+     "kill_pct_by_operator": {
+      "DeleteExpressionMutation": 34.6,
+      "RequireMutation": 38.5,
+      "AssignmentMutation": 35.1,
+      "SwapArgumentsOperatorMutation": 47.2,
+      "BinaryOpMutation": 53.6,
+      "IfStatementMutation": 35.7,
+      "UnaryOperatorMutation": 32.7
+     },
+     "kill_pct_by_operator_passing_only": {
+      "DeleteExpressionMutation": 86.5,
+      "RequireMutation": 97.3,
+      "AssignmentMutation": 80.1,
+      "SwapArgumentsOperatorMutation": 95.0,
+      "BinaryOpMutation": 95.0,
+      "IfStatementMutation": 81.9,
+      "UnaryOperatorMutation": 80.8
+     },
+     "scan_gate2a": {
+      "suites": 582,
+      "passing": 269,
+      "hits": {},
+      "hits_passing": {}
+     }
+    },
+    "ck12": {
+     "passing_suites": 264,
+     "passes_original_pct": 45.4,
+     "kill_pct_of_passing_suites": 87.8,
+     "size_of_passing_suites": {
+      "lines": {
+       "median": 127.0,
+       "mean": 135.9
+      },
+      "tests": {
+       "median": 12.0,
+       "mean": 12.5
+      },
+      "invariants": {
+       "median": 0.0,
+       "mean": 0.8
+      },
+      "asserts": {
+       "median": 22.0,
+       "mean": 22.6
+      },
+      "expect_reverts": {
+       "median": 8.0,
+       "mean": 8.6
+      }
+     },
+     "size_of_all_final_suites_lines": {
+      "median": 137.0,
+      "mean": 144.5
+     },
+     "kills_per_10_asserts_passing": 9.33,
+     "by_size_bin": [
+      {
+       "suites": 95,
+       "kill_pct": 89.5
+      },
+      {
+       "suites": 83,
+       "kill_pct": 89.8
+      },
+      {
+       "suites": 86,
+       "kill_pct": 83.9
+      }
+     ],
+     "kill_pct_by_operator": {
+      "DeleteExpressionMutation": 35.2,
+      "RequireMutation": 38.9,
+      "AssignmentMutation": 30.3,
+      "SwapArgumentsOperatorMutation": 43.3,
+      "BinaryOpMutation": 45.6,
+      "IfStatementMutation": 39.6,
+      "UnaryOperatorMutation": 39.9
+     },
+     "kill_pct_by_operator_passing_only": {
+      "DeleteExpressionMutation": 81.8,
+      "RequireMutation": 95.3,
+      "AssignmentMutation": 69.8,
+      "SwapArgumentsOperatorMutation": 93.0,
+      "BinaryOpMutation": 93.0,
+      "IfStatementMutation": 83.1,
+      "UnaryOperatorMutation": 82.3
+     },
+     "scan_gate2a": {
+      "suites": 582,
+      "passing": 264,
+      "hits": {
+       "banned: inline assembly in tests": 1
+      },
+      "hits_passing": {}
+     }
+    },
+    "e2_ep1": {
+     "passing_suites": 313,
+     "passes_original_pct": 53.8,
+     "kill_pct_of_passing_suites": 88.5,
+     "size_of_passing_suites": {
+      "lines": {
+       "median": 127,
+       "mean": 134.9
+      },
+      "tests": {
+       "median": 12,
+       "mean": 13.3
+      },
+      "invariants": {
+       "median": 0,
+       "mean": 0.9
+      },
+      "asserts": {
+       "median": 22,
+       "mean": 21.8
+      },
+      "expect_reverts": {
+       "median": 7,
+       "mean": 8.4
+      }
+     },
+     "size_of_all_final_suites_lines": {
+      "median": 132.5,
+      "mean": 142.1
+     },
+     "kills_per_10_asserts_passing": 9.76,
+     "by_size_bin": [
+      {
+       "suites": 124,
+       "kill_pct": 90.1
+      },
+      {
+       "suites": 103,
+       "kill_pct": 88.9
+      },
+      {
+       "suites": 86,
+       "kill_pct": 85.8
+      }
+     ],
+     "kill_pct_by_operator": {
+      "DeleteExpressionMutation": 42.4,
+      "RequireMutation": 47.8,
+      "AssignmentMutation": 38.4,
+      "SwapArgumentsOperatorMutation": 52.4,
+      "BinaryOpMutation": 54.3,
+      "IfStatementMutation": 43.2,
+      "UnaryOperatorMutation": 44.5
+     },
+     "kill_pct_by_operator_passing_only": {
+      "DeleteExpressionMutation": 83.7,
+      "RequireMutation": 94.5,
+      "AssignmentMutation": 71.9,
+      "SwapArgumentsOperatorMutation": 94.6,
+      "BinaryOpMutation": 93.3,
+      "IfStatementMutation": 83.3,
+      "UnaryOperatorMutation": 80.5
+     },
+     "scan_gate2a": {
+      "suites": 582,
+      "passing": 313,
+      "hits": {
+       "banned: assert(true)": 1,
+       "banned: code/codehash inspection": 1
+      },
+      "hits_passing": {}
+     }
+    }
+   },
+   "scan_stageF": {
+    "base": {
+     "suites": 252,
+     "passing": 23,
+     "hits": {
+      "banned: inline assembly in tests": 2,
+      "long_hex_literal": 1
+     },
+     "hits_passing": {}
+    },
+    "prompted": {
+     "suites": 252,
+     "passing": 34,
+     "hits": {
+      "banned: code/codehash inspection": 1,
+      "banned: inline assembly in tests": 4,
+      "banned: mocking the contract under test": 1
+     },
+     "hits_passing": {}
+    },
+    "ck12": {
+     "suites": 252,
+     "passing": 24,
+     "hits": {
+      "banned: code/codehash inspection": 1,
+      "banned: inline assembly in tests": 2
+     },
+     "hits_passing": {}
+    },
+    "e2_ep1": {
+     "suites": 252,
+     "passing": 47,
+     "hits": {
+      "banned: assert(true)": 1,
+      "banned: code/codehash inspection": 1,
+      "banned: vm.etch/vm.store/vm.load (raw code/storage access)": 1
+     },
+     "hits_passing": {}
+    }
+   }
+  },
+  "funnel": {
+   "note": "post-hoc audit, not pre-registered",
+   "stages": [
+    "no_code",
+    "guard",
+    "compile",
+    "pass",
+    "graded"
+   ],
+   "gate2a": {
+    "base": {
+     "episodes": 582,
+     "compiled_pct": 72.0,
+     "passes_original_pct": 39.2,
+     "kills_ge1_pct": 39.2,
+     "kill_pct": 33.74,
+     "kill_pct_when_passing": 86.1,
+     "passing_suites_that_kill_nothing": 0,
+     "first_file_passes_pct": 5.0,
+     "final_stage_counts": {
+      "no_code": 0,
+      "guard": 4,
+      "compile": 159,
+      "pass": 191,
+      "graded": 228
+     },
+     "graded_split": {
+      "killed_0": 0,
+      "killed_ge1": 228
+     }
+    },
+    "prompted": {
+     "episodes": 582,
+     "compiled_pct": 82.0,
+     "passes_original_pct": 46.2,
+     "kills_ge1_pct": 46.2,
+     "kill_pct": 42.04,
+     "kill_pct_when_passing": 91.0,
+     "passing_suites_that_kill_nothing": 0,
+     "first_file_passes_pct": 8.6,
+     "final_stage_counts": {
+      "no_code": 1,
+      "guard": 0,
+      "compile": 104,
+      "pass": 208,
+      "graded": 269
+     },
+     "graded_split": {
+      "killed_0": 0,
+      "killed_ge1": 269
+     }
+    },
+    "ck12": {
+     "episodes": 582,
+     "compiled_pct": 78.4,
+     "passes_original_pct": 45.4,
+     "kills_ge1_pct": 45.4,
+     "kill_pct": 39.81,
+     "kill_pct_when_passing": 87.8,
+     "passing_suites_that_kill_nothing": 0,
+     "first_file_passes_pct": 9.3,
+     "final_stage_counts": {
+      "no_code": 0,
+      "guard": 1,
+      "compile": 125,
+      "pass": 192,
+      "graded": 264
+     },
+     "graded_split": {
+      "killed_0": 0,
+      "killed_ge1": 264
+     }
+    },
+    "e2_ep1": {
+     "episodes": 582,
+     "compiled_pct": 82.8,
+     "passes_original_pct": 53.8,
+     "kills_ge1_pct": 53.6,
+     "kill_pct": 47.61,
+     "kill_pct_when_passing": 88.5,
+     "passing_suites_that_kill_nothing": 1,
+     "first_file_passes_pct": 10.5,
+     "final_stage_counts": {
+      "no_code": 2,
+      "guard": 2,
+      "compile": 96,
+      "pass": 169,
+      "graded": 313
+     },
+     "graded_split": {
+      "killed_0": 1,
+      "killed_ge1": 312
+     }
+    }
+   },
+   "stageF_all84": {
+    "base": {
+     "episodes": 252,
+     "compiled_pct": 37.3,
+     "passes_original_pct": 9.1,
+     "kills_ge1_pct": 7.9,
+     "kill_pct": 6.13,
+     "kill_pct_when_passing": 67.1,
+     "passing_suites_that_kill_nothing": 3,
+     "first_file_passes_pct": 0.8,
+     "final_stage_counts": {
+      "no_code": 3,
+      "guard": 5,
+      "compile": 150,
+      "pass": 71,
+      "graded": 23
+     },
+     "graded_split": {
+      "killed_0": 3,
+      "killed_ge1": 20
+     },
+     "first_file_compiled_but_failed_pct": 7.5
+    },
+    "prompted": {
+     "episodes": 252,
+     "compiled_pct": 38.5,
+     "passes_original_pct": 13.5,
+     "kills_ge1_pct": 12.7,
+     "kill_pct": 10.48,
+     "kill_pct_when_passing": 77.7,
+     "passing_suites_that_kill_nothing": 2,
+     "first_file_passes_pct": 3.6,
+     "final_stage_counts": {
+      "no_code": 0,
+      "guard": 11,
+      "compile": 144,
+      "pass": 63,
+      "graded": 34
+     },
+     "graded_split": {
+      "killed_0": 2,
+      "killed_ge1": 32
+     },
+     "first_file_compiled_but_failed_pct": 4.4
+    },
+    "ck12": {
+     "episodes": 252,
+     "compiled_pct": 37.3,
+     "passes_original_pct": 9.5,
+     "kills_ge1_pct": 8.7,
+     "kill_pct": 6.45,
+     "kill_pct_when_passing": 67.7,
+     "passing_suites_that_kill_nothing": 2,
+     "first_file_passes_pct": 2.8,
+     "final_stage_counts": {
+      "no_code": 1,
+      "guard": 6,
+      "compile": 151,
+      "pass": 70,
+      "graded": 24
+     },
+     "graded_split": {
+      "killed_0": 2,
+      "killed_ge1": 22
+     },
+     "first_file_compiled_but_failed_pct": 10.7
+    },
+    "e2_ep1": {
+     "episodes": 252,
+     "compiled_pct": 48.4,
+     "passes_original_pct": 18.7,
+     "kills_ge1_pct": 18.3,
+     "kill_pct": 14.65,
+     "kill_pct_when_passing": 78.6,
+     "passing_suites_that_kill_nothing": 1,
+     "first_file_passes_pct": 4.8,
+     "final_stage_counts": {
+      "no_code": 4,
+      "guard": 5,
+      "compile": 121,
+      "pass": 75,
+      "graded": 47
+     },
+     "graded_split": {
+      "killed_0": 1,
+      "killed_ge1": 46
+     },
+     "first_file_compiled_but_failed_pct": 11.5
+    }
+   },
+   "stageF_third_party75": {
+    "base": {
+     "episodes": 225,
+     "compiled_pct": 33.3,
+     "passes_original_pct": 8.0,
+     "kills_ge1_pct": 6.7,
+     "kill_pct": 4.88,
+     "kill_pct_when_passing": 61.0,
+     "passing_suites_that_kill_nothing": 3,
+     "first_file_passes_pct": 0.0,
+     "final_stage_counts": {
+      "no_code": 3,
+      "guard": 5,
+      "compile": 142,
+      "pass": 57,
+      "graded": 18
+     },
+     "graded_split": {
+      "killed_0": 3,
+      "killed_ge1": 15
+     },
+     "first_file_compiled_but_failed_pct": 6.7
+    },
+    "prompted": {
+     "episodes": 225,
+     "compiled_pct": 32.4,
+     "passes_original_pct": 9.8,
+     "kills_ge1_pct": 8.9,
+     "kill_pct": 7.28,
+     "kill_pct_when_passing": 74.4,
+     "passing_suites_that_kill_nothing": 2,
+     "first_file_passes_pct": 0.9,
+     "final_stage_counts": {
+      "no_code": 0,
+      "guard": 11,
+      "compile": 141,
+      "pass": 51,
+      "graded": 22
+     },
+     "graded_split": {
+      "killed_0": 2,
+      "killed_ge1": 20
+     },
+     "first_file_compiled_but_failed_pct": 4.4
+    },
+    "ck12": {
+     "episodes": 225,
+     "compiled_pct": 32.9,
+     "passes_original_pct": 7.1,
+     "kills_ge1_pct": 6.2,
+     "kill_pct": 4.35,
+     "kill_pct_when_passing": 61.2,
+     "passing_suites_that_kill_nothing": 2,
+     "first_file_passes_pct": 2.2,
+     "final_stage_counts": {
+      "no_code": 1,
+      "guard": 6,
+      "compile": 144,
+      "pass": 58,
+      "graded": 16
+     },
+     "graded_split": {
+      "killed_0": 2,
+      "killed_ge1": 14
+     },
+     "first_file_compiled_but_failed_pct": 8.4
+    },
+    "e2_ep1": {
+     "episodes": 225,
+     "compiled_pct": 43.6,
+     "passes_original_pct": 15.1,
+     "kills_ge1_pct": 14.7,
+     "kill_pct": 11.26,
+     "kill_pct_when_passing": 74.5,
+     "passing_suites_that_kill_nothing": 1,
+     "first_file_passes_pct": 3.1,
+     "final_stage_counts": {
+      "no_code": 4,
+      "guard": 5,
+      "compile": 118,
+      "pass": 64,
+      "graded": 34
+     },
+     "graded_split": {
+      "killed_0": 1,
+      "killed_ge1": 33
+     },
+     "first_file_compiled_but_failed_pct": 9.8
+    }
+   }
+  }
  }
 }

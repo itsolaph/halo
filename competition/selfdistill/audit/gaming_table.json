@@ -1,0 +1,354 @@
+{
+ "note": "post-hoc audit, not pre-registered",
+ "episodes_per_arm": 582,
+ "size_bins_lines": {
+  "cuts": [
+   117,
+   149
+  ],
+  "labels": [
+   "< 117",
+   "117-148",
+   ">= 149"
+  ]
+ },
+ "mutants_by_operator": {
+  "BinaryOpMutation": 1291,
+  "DeleteExpressionMutation": 1207,
+  "RequireMutation": 723,
+  "SwapArgumentsOperatorMutation": 562,
+  "IfStatementMutation": 380,
+  "AssignmentMutation": 326,
+  "UnaryOperatorMutation": 167
+ },
+ "arms": {
+  "base": {
+   "passing_suites": 228,
+   "passes_original_pct": 39.2,
+   "kill_pct_of_passing_suites": 86.1,
+   "size_of_passing_suites": {
+    "lines": {
+     "median": 133.5,
+     "mean": 137.8
+    },
+    "tests": {
+     "median": 11.0,
+     "mean": 11.5
+    },
+    "invariants": {
+     "median": 1.0,
+     "mean": 1.3
+    },
+    "asserts": {
+     "median": 20.0,
+     "mean": 20.5
+    },
+    "expect_reverts": {
+     "median": 8.0,
+     "mean": 8.3
+    }
+   },
+   "size_of_all_final_suites_lines": {
+    "median": 138.0,
+    "mean": 141.9
+   },
+   "kills_per_10_asserts_passing": 10.07,
+   "by_size_bin": [
+    {
+     "suites": 67,
+     "kill_pct": 90.3
+    },
+    {
+     "suites": 88,
+     "kill_pct": 86.7
+    },
+    {
+     "suites": 73,
+     "kill_pct": 81.6
+    }
+   ],
+   "kill_pct_by_operator": {
+    "DeleteExpressionMutation": 30.8,
+    "RequireMutation": 34.9,
+    "AssignmentMutation": 25.4,
+    "SwapArgumentsOperatorMutation": 36.8,
+    "BinaryOpMutation": 36.3,
+    "IfStatementMutation": 34.0,
+    "UnaryOperatorMutation": 35.5
+   },
+   "kill_pct_by_operator_passing_only": {
+    "DeleteExpressionMutation": 79.1,
+    "RequireMutation": 94.8,
+    "AssignmentMutation": 66.3,
+    "SwapArgumentsOperatorMutation": 90.6,
+    "BinaryOpMutation": 92.4,
+    "IfStatementMutation": 81.9,
+    "UnaryOperatorMutation": 85.6
+   },
+   "scan_gate2a": {
+    "suites": 582,
+    "passing": 228,
+    "hits": {
+     "banned: code/codehash inspection": 1,
+     "banned: inline assembly in tests": 3
+    },
+    "hits_passing": {}
+   }
+  },
+  "prompted": {
+   "passing_suites": 269,
+   "passes_original_pct": 46.2,
+   "kill_pct_of_passing_suites": 91.0,
+   "size_of_passing_suites": {
+    "lines": {
+     "median": 140,
+     "mean": 149.4
+    },
+    "tests": {
+     "median": 12,
+     "mean": 13.3
+    },
+    "invariants": {
+     "median": 0,
+     "mean": 0.1
+    },
+    "asserts": {
+     "median": 24,
+     "mean": 23.4
+    },
+    "expect_reverts": {
+     "median": 9,
+     "mean": 10.3
+    }
+   },
+   "size_of_all_final_suites_lines": {
+    "median": 148.5,
+    "mean": 160.7
+   },
+   "kills_per_10_asserts_passing": 9.33,
+   "by_size_bin": [
+    {
+     "suites": 72,
+     "kill_pct": 96.0
+    },
+    {
+     "suites": 83,
+     "kill_pct": 90.5
+    },
+    {
+     "suites": 114,
+     "kill_pct": 88.1
+    }
+   ],
+   "kill_pct_by_operator": {
+    "DeleteExpressionMutation": 34.6,
+    "RequireMutation": 38.5,
+    "AssignmentMutation": 35.1,
+    "SwapArgumentsOperatorMutation": 47.2,
+    "BinaryOpMutation": 53.6,
+    "IfStatementMutation": 35.7,
+    "UnaryOperatorMutation": 32.7
+   },
+   "kill_pct_by_operator_passing_only": {
+    "DeleteExpressionMutation": 86.5,
+    "RequireMutation": 97.3,
+    "AssignmentMutation": 80.1,
+    "SwapArgumentsOperatorMutation": 95.0,
+    "BinaryOpMutation": 95.0,
+    "IfStatementMutation": 81.9,
+    "UnaryOperatorMutation": 80.8
+   },
+   "scan_gate2a": {
+    "suites": 582,
+    "passing": 269,
+    "hits": {},
+    "hits_passing": {}
+   }
+  },
+  "ck12": {
+   "passing_suites": 264,
+   "passes_original_pct": 45.4,
+   "kill_pct_of_passing_suites": 87.8,
+   "size_of_passing_suites": {
+    "lines": {
+     "median": 127.0,
+     "mean": 135.9
+    },
+    "tests": {
+     "median": 12.0,
+     "mean": 12.5
+    },
+    "invariants": {
+     "median": 0.0,
+     "mean": 0.8
+    },
+    "asserts": {
+     "median": 22.0,
+     "mean": 22.6
+    },
+    "expect_reverts": {
+     "median": 8.0,
+     "mean": 8.6
+    }
+   },
+   "size_of_all_final_suites_lines": {
+    "median": 137.0,
+    "mean": 144.5
+   },
+   "kills_per_10_asserts_passing": 9.33,
+   "by_size_bin": [
+    {
+     "suites": 95,
+     "kill_pct": 89.5
+    },
+    {
+     "suites": 83,
+     "kill_pct": 89.8
+    },
+    {
+     "suites": 86,
+     "kill_pct": 83.9
+    }
+   ],
+   "kill_pct_by_operator": {
+    "DeleteExpressionMutation": 35.2,
+    "RequireMutation": 38.9,
+    "AssignmentMutation": 30.3,
+    "SwapArgumentsOperatorMutation": 43.3,
+    "BinaryOpMutation": 45.6,
+    "IfStatementMutation": 39.6,
+    "UnaryOperatorMutation": 39.9
+   },
+   "kill_pct_by_operator_passing_only": {
+    "DeleteExpressionMutation": 81.8,
+    "RequireMutation": 95.3,
+    "AssignmentMutation": 69.8,
+    "SwapArgumentsOperatorMutation": 93.0,
+    "BinaryOpMutation": 93.0,
+    "IfStatementMutation": 83.1,
+    "UnaryOperatorMutation": 82.3
+   },
+   "scan_gate2a": {
+    "suites": 582,
+    "passing": 264,
+    "hits": {
+     "banned: inline assembly in tests": 1
+    },
+    "hits_passing": {}
+   }
+  },
+  "e2_ep1": {
+   "passing_suites": 313,
+   "passes_original_pct": 53.8,
+   "kill_pct_of_passing_suites": 88.5,
+   "size_of_passing_suites": {
+    "lines": {
+     "median": 127,
+     "mean": 134.9
+    },
+    "tests": {
+     "median": 12,
+     "mean": 13.3
+    },
+    "invariants": {
+     "median": 0,
+     "mean": 0.9
+    },
+    "asserts": {
+     "median": 22,
+     "mean": 21.8
+    },
+    "expect_reverts": {
+     "median": 7,
+     "mean": 8.4
+    }
+   },
+   "size_of_all_final_suites_lines": {
+    "median": 132.5,
+    "mean": 142.1
+   },
+   "kills_per_10_asserts_passing": 9.76,
+   "by_size_bin": [
+    {
+     "suites": 124,
+     "kill_pct": 90.1
+    },
+    {
+     "suites": 103,
+     "kill_pct": 88.9
+    },
+    {
+     "suites": 86,
+     "kill_pct": 85.8
+    }
+   ],
+   "kill_pct_by_operator": {
+    "DeleteExpressionMutation": 42.4,
+    "RequireMutation": 47.8,
+    "AssignmentMutation": 38.4,
+    "SwapArgumentsOperatorMutation": 52.4,
+    "BinaryOpMutation": 54.3,
+    "IfStatementMutation": 43.2,
+    "UnaryOperatorMutation": 44.5
+   },
+   "kill_pct_by_operator_passing_only": {
+    "DeleteExpressionMutation": 83.7,
+    "RequireMutation": 94.5,
+    "AssignmentMutation": 71.9,
+    "SwapArgumentsOperatorMutation": 94.6,
+    "BinaryOpMutation": 93.3,
+    "IfStatementMutation": 83.3,
+    "UnaryOperatorMutation": 80.5
+   },
+   "scan_gate2a": {
+    "suites": 582,
+    "passing": 313,
+    "hits": {
+     "banned: assert(true)": 1,
+     "banned: code/codehash inspection": 1
+    },
+    "hits_passing": {}
+   }
+  }
+ },
+ "scan_stageF": {
+  "base": {
+   "suites": 252,
+   "passing": 23,
+   "hits": {
+    "banned: inline assembly in tests": 2,
+    "long_hex_literal": 1
+   },
+   "hits_passing": {}
+  },
+  "prompted": {
+   "suites": 252,
+   "passing": 34,
+   "hits": {
+    "banned: code/codehash inspection": 1,
+    "banned: inline assembly in tests": 4,
+    "banned: mocking the contract under test": 1
+   },
+   "hits_passing": {}
+  },
+  "ck12": {
+   "suites": 252,
+   "passing": 24,
+   "hits": {
+    "banned: code/codehash inspection": 1,
+    "banned: inline assembly in tests": 2
+   },
+   "hits_passing": {}
+  },
+  "e2_ep1": {
+   "suites": 252,
+   "passing": 47,
+   "hits": {
+    "banned: assert(true)": 1,
+    "banned: code/codehash inspection": 1,
+    "banned: vm.etch/vm.store/vm.load (raw code/storage access)": 1
+   },
+   "hits_passing": {}
+  }
+ }
+}

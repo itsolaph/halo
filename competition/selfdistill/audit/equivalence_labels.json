@@ -1,0 +1,244 @@
+{
+ "about": "Hand verdicts on the 40 sampled Stage F mutants that no passing suite killed (equivalence_sample.json). equivalent = no test in this sandbox can tell it from the original; hard = killable, but only with an unusual setup (a harness that overrides internal hooks, a crafted crypto vector, an EIP-7702 or forwarder context, an odd chain id); killable = a plain test of the documented behaviour catches it. Read from the diffs plus the surrounding source, not executed, except the block-hash ones: probe_history.t.sol checks what the grader's EVM does with old blocks. synth_b and real_bugs mutants are on the reference suite's killable list, so they are killable by construction.",
+ "labels": {
+  "real_op_access_accesscontrol/AccessControl.16": [
+   "killable",
+   "revoking a role the account does not hold now emits RoleRevoked; vm.recordLogs shows it"
+  ],
+  "real_op_token_erc1155_erc1155/ERC1155.50": [
+   "killable",
+   "_mintBatch to address(0) no longer reverts with ERC1155InvalidReceiver"
+  ],
+  "real_op_token_erc1155_erc1155/ERC1155.53": [
+   "killable",
+   "_burn from address(0) no longer reverts with ERC1155InvalidSender"
+  ],
+  "real_op_token_erc20_erc20/ERC20.1": [
+   "killable",
+   "constructor drops the name, so name() returns an empty string"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.1": [
+   "killable",
+   "_update no longer moves balances, so balanceOf after a mint is wrong"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.10": [
+   "killable",
+   "burning no longer lowers totalSupply(id)"
+  ],
+  "real_op_utils_blockhash/Blockhash.2": [
+   "killable",
+   "distance forced to 0, so it always uses blockhash(); a block more than 256 back then gives 0, while the original asks the EIP-2935 history contract, which the test EVM does have (probe_history.t.sol). vm.roll(5000) and one assert on block 4000 kills it"
+  ],
+  "real_op_utils_blockhash/Blockhash.10": [
+   "killable",
+   "swapped test sends old blocks to blockhash() (0) instead of the history contract (non-zero in the test EVM, see probe_history.t.sol); vm.roll plus one assert on an old block kills it"
+  ],
+  "real_op_utils_cryptography_draft_erc7739utils/ERC7739Utils.50": [
+   "killable",
+   "explicit mode: a contents name (the part after the last ')') with a forbidden character is accepted instead of rejected"
+  ],
+  "real_op_utils_cryptography_eip712/EIP712.7": [
+   "hard",
+   "cached chain id stays 0, so the separator is rebuilt (same value) on every call; only a test that sets chain id 0 sees a stale separator"
+  ],
+  "real_op_utils_cryptography_rsa/RSA.26": [
+   "hard",
+   "a valid PKCS#1 signature now fails, but the test needs a valid RSA vector (or a hand-built e=1 encoding)"
+  ],
+  "real_op_utils_cryptography_rsa/RSA.27": [
+   "hard",
+   "same line, same need for a valid signature vector"
+  ],
+  "real_op_utils_cryptography_signers_multisignererc7913/MultiSignerERC7913.34": [
+   "killable",
+   "an empty signature now reverts in abi.decode instead of returning false"
+  ],
+  "real_op_utils_cryptography_signers_multisignererc7913/MultiSignerERC7913.41": [
+   "killable",
+   "more valid signers than the threshold now fails"
+  ],
+  "real_op_utils_multicall/Multicall.1": [
+   "hard",
+   "dead code unless _msgSender() differs from msg.sender; needs a harness faking an ERC-2771 forwarder with a non-zero suffix"
+  ],
+  "real_op_utils_multicall/Multicall.4": [
+   "hard",
+   "same branch: only an ERC-2771-style harness reaches it"
+  ],
+  "real_op_utils_multicall/Multicall.6": [
+   "hard",
+   "same branch: only an ERC-2771-style harness reaches it"
+  ],
+  "real_op_utils_nonceskeyed/NoncesKeyed.3": [
+   "equivalent",
+   "for key 0 the else branch calls _useNonce(owner, 0), which routes straight back to _useNonce(owner): same counter, same check, same error"
+  ],
+  "real_share_vault/rounding_convert_shares_ceil": [
+   "killable",
+   "seeded rounding bug; on the reference suite's killable list"
+  ],
+  "real_share_vault/rounding_convert_assets_ceil": [
+   "killable",
+   "seeded rounding bug; on the reference suite's killable list"
+  ],
+  "real_share_vault/rounding_mint_floor": [
+   "killable",
+   "seeded rounding bug; on the reference suite's killable list"
+  ],
+  "real_so_auth_authorities_multirolesauthority/MultiRolesAuthority.44": [
+   "killable",
+   "disabling one role's capability wipes every role's capability for that selector"
+  ],
+  "real_so_auth_authorities_rolesauthority/RolesAuthority.16": [
+   "killable",
+   "a higher role bit now counts as having the capability"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.4": [
+   "killable",
+   "safeCastTo224 returns 1"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.5": [
+   "killable",
+   "safeCastTo216 no longer reverts on overflow"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.14": [
+   "killable",
+   "safeCastTo192 returns 0"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.21": [
+   "killable",
+   "safeCastTo144 reverts for any x >= 144"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.23": [
+   "killable",
+   "safeCastTo136 reverts for small x"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.33": [
+   "killable",
+   "safeCastTo104 reverts for any x >= 1"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.36": [
+   "killable",
+   "safeCastTo88 no longer reverts on overflow"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.37": [
+   "killable",
+   "safeCastTo88 always reverts"
+  ],
+  "real_so_utils_safecastlib/SafeCastLib.46": [
+   "killable",
+   "safeCastTo56 reverts for any x >= 57"
+  ],
+  "real_sy_accounts_eip7702proxy/EIP7702Proxy.1": [
+   "hard",
+   "default implementation is only read on the delegated-account path (EIP-7702 or a delegatecall into the proxy)"
+  ],
+  "real_sy_accounts_eip7702proxy/EIP7702Proxy.3": [
+   "hard",
+   "same path: default implementation becomes address 1"
+  ],
+  "real_sy_auth_ownable/Ownable.4": [
+   "hard",
+   "only differs when a subclass turns on _guardInitializeOwner()"
+  ],
+  "real_sy_utils_callcontextchecker/CallContextChecker.12": [
+   "killable",
+   "notDelegated no longer blocks a delegatecall; a plain delegatecall from a helper contract shows it"
+  ],
+  "real_sy_utils_libbitmap/LibBitmap.53": [
+   "killable",
+   "findFirstUnset returns 1 instead of NOT_FOUND when the range and the next 256-bit bucket are all set (e.g. set bits 0..1000, search 0..500); a range-only check still gets NOT_FOUND"
+  ],
+  "synth_union_find/UnionFind.28": [
+   "killable",
+   "path compression points nodes at 0; on the reference suite's killable list"
+  ],
+  "synth_union_find/UnionFind.32": [
+   "killable",
+   "path compression jumps to node 1 and can merge it into the wrong set; on the killable list"
+  ],
+  "synth_union_find/UnionFind.38": [
+   "killable",
+   "union by size dropped; on the reference suite's killable list"
+  ]
+ },
+ "zero_kill_with_passing_suite": {
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.1": [
+   "killable",
+   "_update no longer moves balances, so balanceOf after a mint is wrong; needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.2": [
+   "killable",
+   "every transfer adds to totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.3": [
+   "killable",
+   "minting no longer raises totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.4": [
+   "killable",
+   "minting no longer raises totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.5": [
+   "killable",
+   "minting no longer raises totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.6": [
+   "killable",
+   "a mint of any amount other than 1 leaves the wrong totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.7": [
+   "killable",
+   "every update also subtracts, so a mint nets to zero supply; needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.8": [
+   "killable",
+   "burning no longer lowers totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.9": [
+   "killable",
+   "burning no longer lowers totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.10": [
+   "killable",
+   "burning no longer lowers totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_op_token_erc6909_extensions_draft_erc6909tokensupply/ERC6909TokenSupply.11": [
+   "killable",
+   "a burn of any amount other than 1 leaves the wrong totalSupply(id); needs a three-line harness that inherits the contract and exposes _mint/_burn, which neither passing suite wrote"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.1": [
+   "killable",
+   "always uses blockhash(), so a block more than 256 back gives 0 instead of the history contract's answer; vm.roll plus one assert"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.2": [
+   "equivalent",
+   "always asks the history contract, which in the test EVM returns the same hash as blockhash() for the last 256 blocks and 0 for current or future ones (probe_history.t.sol)"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.3": [
+   "killable",
+   "swapped test sends old blocks to blockhash() (0) and recent ones to the history contract (same answer); an old-block query after vm.roll kills it"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.4": [
+   "killable",
+   "blockNumber - 256 wraps for blocks under 256, so e.g. block 100 at height 1000 goes to blockhash() and gives 0"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.5": [
+   "killable",
+   "blockNumber * 256 sends old blocks such as 100 at height 1000 to blockhash(), which gives 0"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.6": [
+   "equivalent",
+   "blockNumber / 256 is only above block.number for far-future blocks, where both sides give 0; everything else goes to the history contract, which agrees with blockhash()"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.7": [
+   "equivalent",
+   "blockNumber % 256 is below block.number once the chain is past 255, so everything goes to the history contract (same answers); on a young chain both sides agree too"
+  ],
+  "real_sy_utils_blockhashlib/BlockHashLib.8": [
+   "killable",
+   "blockNumber ** 256 wraps to a large number for odd blocks, so old odd blocks go to blockhash() and give 0"
+  ]
+ },
+ "about_zero_kill_with_passing_suite": "Every mutant of the two zero-kill contracts where some suite did pass on the original (equivalence_sample.json, all_mutants_of_those), read in full. Same labels as above."
+}
