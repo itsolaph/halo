@@ -6,9 +6,10 @@
 - Model: google/gemma-4-26B-A4B-it
 - Category (optimization tracks): n/a
 - Reference row (optimization tracks): n/a
-- Best-use tracks: white-circle, openrouter, nebius
+- Best-use tracks: white-circle, openrouter, nebius, lovable
 - Team lead: @itsolaph
 - Branch of the public fork that holds the final code: work
+- Interactive companion workbench (Lovable): https://invariantgym-lab.lovable.app (278 Stage E + Stage F contracts, 8 worked Solidity suite diffs, 37.4 Lovable Pro credits)
 
 ## What changed and why
 
