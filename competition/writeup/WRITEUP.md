@@ -1,6 +1,6 @@
 # Teaching Gemma 4 to write Foundry tests that catch bugs
 
-- **Claim:** a LoRA on Gemma 4 26B-A4B, trained only on its own graded attempts, writes Foundry test suites that catch more injected bugs than the base model. Foundry is the grader: a bug counts as caught when the suite passes on the original contract and fails on the mutated copy. No language model scores anything.
+- **Claim:** a LoRA on Gemma 4 26B-A4B, trained on its own graded attempts (plus 26 short general-chat rows in step 1), writes Foundry test suites that catch more injected bugs than the base model. Foundry alone grades all reported evaluations: a bug counts as caught when the suite passes on the original contract and fails on the mutated copy, with no LLM judge (White Circle's policy checklist was used only during training and data filtering).
 - **Numbers:** on 194 fresh templated contracts (pre-registered, three decoding seeds) the adapter's suites catch 47.6% of bugs, against 33.7% for base (+13.9 points, 95% CI +9.1 to +18.6) and 42.0% for base with a long hand-written prompt (+5.6, CI +0.3 to +10.8), which still wins on fixed-point math (68.2% against 58.1%). On 75 real library files it is 11.3% against 4.9% (+6.4, CI +2.7 to +10.4) and 7.3% (+4.0, CI -0.4 to +8.4).
 - **Repro:** `cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0` on one H200. `--model base` gives the baseline ([more](#how-to-reproduce)).
 - **Weakness:** real code. On the 75 real files only 15.1% of the adapter's episodes end with a suite that passes on the original file, and on 43 of them no Gemma arm kills anything. Against DeepSeek V4 Pro there is no clear difference on templated contracts (CI -5.4 to +11.2); DeepSeek wins on real files (20.5% against 11.3%, CI +1.3 to +17.9).
@@ -111,7 +111,15 @@ On 44 of the 84 Stage F contracts no arm killed a mutant in any seed. That is 43
 | step 1 | 19 | 24 | 1 |
 | step 2 | 17 | 26 | 1 |
 
-Out of all 84 contracts, base never passes on the original on 67, the prompted base on 65, step 1 on 66 and step 2 on 54.
+Out of all 84 contracts, base never passes on the original on 67, the prompted base on 65, step 1 on 66 and step 2 on 54. DeepSeek V4 Pro killed mutants on 7 of the 43 third-party files where every Gemma arm scored zero, using the same grader, so a universal harness block does not explain those 7.
+
+Concrete per-seed kill counts (seeds 0 / 1 / 2) on three real OpenZeppelin files show both sides of the aggregate result:
+
+| real file (graded mutants) | base | base + prompt | step 2 (submitted) | what it shows |
+|---|---|---|---|---|
+| `Ownable` (11) | 0 / 11 / 0 | 11 / 0 / 0 | **11 / 11 / 11** | Clearest repeatable win: every arm can clear all 11, step 2 does it on all three seeds |
+| `ERC165Checker` (17) | 0 / 0 / 0 | 14 / 15 / 0 | **17 / 16 / 0** | Deeper coverage on passing suites (catches `.10`, above); still fails to compile on seed 2 |
+| `draft/ERC7739Utils` (24) | 0 / 0 / 0 | **22 / 22 / 0** | 0 / 0 / 0 | Prompt wins cleanly while step 2 never compiles; why the overall prompted gap stays unresolved |
 
 The eight lost third turns, the 152 mutants that survived every passing suite and a rescoring on killed mutants only are in [Audits](#audits).
 
@@ -147,7 +155,8 @@ The commands in `submission.yaml`, and what they should give you:
 |---|---|
 | `bash scripts/eval.sh --model base --seed 0` | about 27 to 37% (seed noise) on the unseen-families selection set; 32.0% over three seeds |
 | `bash scripts/eval.sh --model tuned --seed 0` | about 53 to 57%; 55.2% over three seeds. This set picked step 1's checkpoint, so it flatters the adapter. The fresh contracts are the fairer test |
-| `bash scripts/eval.sh --model tuned --fresh 9000:9025` | new contracts from the held-out families, drawn on your machine |
+| `bash scripts/eval.sh --model tuned --fresh 9200:9250` | exact replay of the 194 pre-registered headline contracts (add `--system-extra prompts/strong_baseline.md` on `--model base` for the prompted arm) |
+| `bash scripts/eval.sh --model tuned --fresh 9300:9310` | new contracts from the held-out families, drawn on your machine |
 | `bash competition/invariantgym/scripts/train_e2.sh` | step 2 on top of step 1: merge, one epoch of SMPO, stack into one rank-128 LoRA |
 | `python3 competition/writeup/numbers.py` | rebuilds every number in this writeup from the stored eval rows and the stage result files, offline |
 
@@ -155,7 +164,7 @@ The commands in `submission.yaml`, and what they should give you:
 
 I built InvariantGym, an environment where a model reads a Solidity contract and writes a Foundry test suite for it. The suite is scored by mutation testing: it has to pass on the real contract, and then it is run against 24 buggy copies of that contract. The score is the share of buggy copies it catches.
 
-The submitted adapter comes from two training steps, and both learn only from Gemma's own graded attempts:
+The submitted adapter comes from two training steps built on Gemma's own graded attempts (plus 26 general-chat rows in step 1):
 
 1. **Self-distillation** (step 1, `ck12` in the code). A rank-64 LoRA trained for one epoch on 262 rows. 236 of them are test suites Gemma wrote itself during two earlier Halo GRPO runs, each kept only if the grader confirmed it caught at least 80% of the bugs. The other 26 are short general chat rows.
 2. **Preference training** (step 2, `e2_ep1` in the code). Step 1 merged into the base, then one epoch of SMPO, Halo's reference-free preference trainer, on 359 pairs, most of them a file the model wrote that failed against the passing suite it reached later on the same training contract. The two LoRAs are then stacked into one rank-128 adapter.
@@ -219,7 +228,7 @@ Everything from here to [Step 2](#step-2-preference-training-on-its-own-mistakes
 The two GRPO runs described below saved every rollout. I went back through them and kept the episodes where the policy being trained, sampling at temperature 1.0, happened to write a good suite. That policy is the base model plus a GRPO LoRA that was between 1 and 26 small update steps old, so the rows are close to what the base model writes, and not strictly its untouched output:
 
 - 527 episodes ended with a passing suite.
-- 71 were dropped because the White Circle checklist flagged them as hollow (see below).
+- 71 were dropped by the White Circle checklist filter after regrade and the 80% kill-rate cut (across all 527 passing episodes: 449 clean, 51 flagged on one policy, 2 on two, and 25 zero-status rows that also cover rate-limit or API errors; see below).
 - 77 were dropped for killing less than 80% of their mutants.
 - 4 did not pass when I regraded them locally, and 1 was a duplicate.
 
@@ -937,12 +946,17 @@ Score a model (one H200, 14 to 26 minutes per model per seed):
 
 ```bash
 cd competition/invariantgym
+# 1. Default manifest split (111 unseen_families contracts: 32.04% base -> 55.19% tuned)
 bash scripts/eval.sh --model base  --seed 0 --out results/base_s0
 bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0
-bash scripts/eval.sh --model tuned --seed 0 --fresh 9000:9025 --out results/tuned_fresh   # new contracts from the held-out families
+# 2. Exact pre-registered headline replay (194 fresh contracts: 33.74% base, 42.04% prompted -> 47.61% tuned)
+bash scripts/eval.sh --model tuned --seed 0 --fresh 9200:9250 --out results/stageE_tuned_s0
+bash scripts/eval.sh --model base  --seed 0 --fresh 9200:9250 --system-extra prompts/strong_baseline.md --out results/stageE_prompt_s0
+# 3. Fresh judge draw (new contracts from the held-out families)
+bash scripts/eval.sh --model tuned --seed 0 --fresh 9300:9310 --out results/tuned_fresh
 ```
 
-`eval.sh` downloads pinned binaries with checked sha256 (forge 1.8.5, solc 0.8.28, Gambit 1.0.6), serves the model with vLLM, and writes `summary.json`. `--model tuned` serves the step-2 adapter from `olaphlol/invariantgym-gemma4-26b-smpo`. It is rank 128, so vLLM needs `--max-lora-rank 128`. Settings: temperature 0.6, 16,384 max tokens, up to 3 turns, 24 mutants, thinking off.
+`eval.sh` downloads pinned binaries with checked sha256 (forge 1.8.5, solc 0.8.28, Gambit 1.0.6), serves the model with vLLM using the pinned training-time chat template (`configs/gemma4-reasoning-effort-12fac07e.jinja`, git blob `0323ffdb`), and writes `summary.json`. `--model tuned` serves the step-2 adapter from `olaphlol/invariantgym-gemma4-26b-smpo`. It is rank 128, so vLLM needs `--max-lora-rank 128`. Settings: temperature 0.6, 16,384 max tokens, up to 3 turns, 24 mutants, thinking off.
 
 Rebuild step 1's training set from saved rollouts:
 
@@ -1027,7 +1041,8 @@ Artifacts:
 ## Platforms used
 
 - **Hugging Face.** Jobs: step 1 was trained and scored on H200 nodes here, apart from the Colab runs listed below. Step 1's SFT run took about 6 minutes on one H200. Each evaluation job used one H200 for 30 to 90 minutes. Jobs that finished add up to about 15 H200-hours. The two full GRPO runs used four H200s each (two vLLM rollout servers and a two-GPU trainer) and ran 2 h 52 min and 1 h 10 min before we stopped them, about 16 H200-hours. Short pilots on three H200s (one rollout server) added about 6 more, so GRPO came to roughly 22 H200-hours. Those jobs were cancelled, and the Jobs API records no end time for cancelled jobs, so these runtimes are read from the first and last log lines on each job page. The three retrains and the checks after the main result took five more jobs and about 70 H200-minutes. The four checks in the last results section took eleven more single-H200 jobs, including one that was cancelled and four short training-command tests. Step 2's real-contract test took three more single-H200 jobs, one per decoding seed, 35 to 44 minutes each and 1.95 H200-hours together. Hub and Buckets: both adapters, both training sets, checkpoints, rollouts and eval rows.
-- **White Circle.** The `hollow_tests` checklist (four policies) scored every GRPO rollout as 30% of the reward. The same scores filtered the self-distillation set (71 of 527 passing episodes were dropped as hollow) and gave step 2 its 25 clean-against-hollow preference pairs.
-- **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration, and the base-model probe that found the thinking-budget problem.
-- **Nebius.** Token Factory: Qwen3-30B-A3B as a second teacher, and a small DeepSeek V4 Pro baseline on the real-bug targets. AI Cloud: two attempts to run GRPO on spot nodes (8x H100, then H200). The first ran out of memory before its first checkpoint and the second was preempted twice, and nothing from those two is in the result. Step 2 is, though: one H200 VM running Halo's own images (`hopper-1.3.0` for training, `vllm-0.32.0-1.3.0` for serving) trained both candidates (E1 in 17 minutes, the step-1 merge in 3, E2 in 5) and ran the Gate 1 screen (about 77 minutes for four models on 191 contracts plus the 100-item checks). The VM lived about 2 hours 6 minutes from creation until a watchdog script deleted it and its disk.
+- **White Circle.** The `hollow_tests` checklist (`whitecircle/policies.json`, four policies) scored GRPO rollouts as 30% of the reward. Across all 527 passing GRPO episodes, 449 scored clean (0.30), 51 were flagged on one policy (0.225), 2 on two policies (0.15), and 25 recorded 0.0 (which also includes rate-limit or API errors). After regrade and the 80% kill-rate filter, 71 passing episodes were excluded solely by this checklist. Step 2's 25 clean-against-hollow preference pairs use only explicitly flagged non-zero scores (`0 < score < 0.29` vs `>= 0.29`), excluding zero-status rows. No matched removal-only ablation was run to isolate the checklist's causal contribution.
+- **Nebius.** AI Cloud trained the released step-2 weights: one H200 VM running Halo's official images (`hopper-1.3.0` for training, `vllm-0.32.0-1.3.0` for serving) trained both step-2 candidates (E1 in 17 minutes, the step-1 merge in 3, and the submitted E2 adapter in 5) and ran the Gate 1 screen (about 77 minutes for four models on 191 contracts plus the 100-item general checks); total VM wall time was 2 hours 6 minutes before a watchdog deleted it and its disk. Two earlier spot GRPO pilots (8x H100 OOM, H200 preempted twice) produced no submitted weights. Token Factory ran Qwen3-30B-A3B as a second teacher and a small DeepSeek V4 Pro baseline on the real-bug targets.
+- **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration on the earlier curated pool, and the base-model probe that found the thinking-budget problem.
+- **Nous Inference API.** Served the post-hoc DeepSeek V4 Pro frontier benchmark across all 194 Gate 2A and 84 Stage F episodes (`inference-api.nousresearch.com/v1`). OpenRouter was configured as a backup fallback for the resumed 65 Gate 2A episodes and never fired.
 - **Google Colab.** A one-GPU smoke test of the environment with a 4B model before spending on H200s, plus the 3-hour Stage D1 fixed-grader follow-up (1,719 episodes on one RTX PRO 6000 with pip `vllm 0.32.0` and Halo's template/parser) and the 32k thinking test (D2). Step 2's later gates ran the same way: Gate 2A held one RTX PRO 6000 for about 7.4 hours, and Gate 2B (general check, the control rescoring, three retrains and their evals) about 7.5 hours in its final session, after three earlier sessions that failed in setup, training or serving. By the balance the runner logged at each start, that was about 90 compute units for Gate 2A and about 111 for Gate 2B including the failed sessions. Before that, about 32 units went on step-2 training attempts whose setup failed, which is why training moved to Nebius. The real-contract test was meant to run here too, but its runner never got a GPU: 604 requests refused over about seven and a half hours, so it moved to HF Jobs.

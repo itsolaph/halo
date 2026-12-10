@@ -12,12 +12,12 @@
 
 ## What changed and why
 
-InvariantGym (`competition/invariantgym`) is a Halo environment. The model reads a Solidity contract and writes a Foundry test suite. The suite must compile and pass, then forge runs it against 24 Gambit mutants, and the score is the share it kills. There is no LLM judge.
+InvariantGym (`competition/invariantgym`) is a Halo environment. The model reads a Solidity contract and writes a Foundry test suite. The suite must compile and pass, then forge runs it against 24 Gambit mutants, and the score is the share it kills. Foundry alone scores all evaluations with no LLM judge (White Circle's checklist was used only in training and filtering).
 
 The adapter comes from two Halo steps on the model's own graded work.
 
 - Step 1 (ck12) is SFT of a rank-64 LoRA for one epoch on 262 rows: the GRPO suites that kill at least 80% of mutants, plus 26 general chat rows.
-- Step 2 uses 377 preference pairs. In 300 of them ck12 first failed and then passed on the same training contract. 52 come from the Round-1 rollouts and 25 are White Circle clean-vs-hollow pairs. 359 of them are for training and the other 18 are held out for the validation loss. ck12 is merged into the base, a rank-64 LoRA is trained on the pairs for one epoch of Halo SMPO, and the two LoRAs are stacked exactly into one rank-128 adapter.
+- Step 2 uses 377 preference pairs: 297 first-shot and 3 repair pairs where ck12 first failed and then passed on the same training contract, 52 from the Round-1 rollouts, and 25 White Circle clean-vs-hollow pairs. 359 of them are for training and the other 18 are held out for the validation loss. ck12 is merged into the base, a rank-64 LoRA is trained on the pairs for one epoch of Halo SMPO, and the two LoRAs are stacked exactly into one rank-128 adapter.
 
 SFT only shows the model good files. The preference step also pushes it away from its own failing ones.
 
@@ -43,12 +43,16 @@ The headline is Stage E: 194 new contracts from the four held-out families (gene
 ## How to reproduce
 
 ```bash
-cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0
+cd competition/invariantgym
+# Default split (111 unseen_families contracts: 32.04 -> 55.19)
+bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0
+# Exact Stage E headline replay (194 fresh contracts: 33.74 base, 42.04 prompted -> 47.61 tuned)
+bash scripts/eval.sh --model tuned --seed 0 --fresh 9200:9250 --out results/stageE_tuned_s0
 ```
 
-- `--model tuned` pulls this adapter from the Hub and serves it with thinking off and `--max-lora-rank 128`.
-- `--model base` scores the base model, `--model ck12` scores step 1, and `--seed 1` or `--seed 2` sets the seed.
-- `--fresh 9200:9250` regenerates the Stage E contracts, and `--system-extra prompts/strong_baseline.md` adds the strong prompt.
+- `--model tuned` pulls this adapter from the Hub and serves it with thinking off, `--max-lora-rank 128`, and the pinned training-time template (`configs/gemma4-reasoning-effort-12fac07e.jinja`).
+- `--model base` scores the base model, `--model ck12` scores step 1, `--system-extra prompts/strong_baseline.md` adds the strong prompt, and `--seed 1` or `--seed 2` sets the seed.
+- Pass a new `--fresh` range to draw brand-new contracts from the held-out families.
 
 The eval needs one H200; the Stage E runs used a 96 GB RTX PRO 6000. On one H200 a seed takes 14 to 18 minutes for base and 17 to 26 for this adapter, downloads and server start included.
 
