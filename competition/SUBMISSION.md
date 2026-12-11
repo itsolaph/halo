@@ -55,7 +55,8 @@ bash scripts/eval.sh --model tuned --seed 0 --out /tmp/igym_tuned_s0
 bash scripts/eval.sh --model tuned --seed 0 --fresh 9200:9250 --out /tmp/igym_stageE_tuned_s0
 ```
 
-- `--model tuned` pulls this adapter from the Hub and serves it with thinking off, `--max-lora-rank 128`, and the pinned training-time template (`configs/gemma4-reasoning-effort-12fac07e.jinja`).
+- `--model tuned` pulls this adapter from the Hub and serves both base and checkpoint with `--default-chat-template-kwargs '{"enable_thinking": false}'` in `vllm serve`, `--max-lora-rank 128` (for tuned), and the pinned training-time template (`configs/gemma4-reasoning-effort-12fac07e.jinja`).
+- Per-episode `.jsonl`/`.log` eval logs are hosted at https://huggingface.co/datasets/olaphlol/invariantgym-eval-logs (summary JSONs and repro scripts stay in Git).
 - `--model base` scores the base model, `--model ck12` scores step 1, `--system-extra prompts/strong_baseline.md` adds the strong prompt, and `--seed 1` or `--seed 2` sets the seed.
 - Pass a new `--fresh` range to draw brand-new contracts from the held-out families.
 

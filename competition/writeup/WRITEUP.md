@@ -4,7 +4,7 @@
 - **Numbers:** on 194 fresh templated contracts (pre-registered, three decoding seeds) the adapter's suites catch 47.6% of bugs, against 33.7% for base (+13.9 points, 95% CI +9.1 to +18.6) and 42.0% for base with a long hand-written prompt (+5.6, CI +0.3 to +10.8), which still wins on fixed-point math (68.2% against 58.1%). On 75 real library files it is 11.3% against 4.9% (+6.4, CI +2.7 to +10.4) and 7.3% (+4.0, CI -0.4 to +8.4).
 - **Repro:** `cd competition/invariantgym && bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0` on one H200. `--model base` gives the baseline ([more](#how-to-reproduce)).
 - **Weakness:** real code. On the 75 real files only 15.1% of the adapter's episodes end with a suite that passes on the original file, and on 43 of them no Gemma arm kills anything. Against DeepSeek V4 Pro there is no clear difference on templated contracts (CI -5.4 to +11.2); DeepSeek wins on real files (20.5% against 11.3%, CI +1.3 to +17.9).
-- **Links:** [code](https://github.com/itsolaph/halo/tree/work/competition) · [adapter](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-smpo) · [preference pairs](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref) · [step 1 adapter](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-selfdistill) · [step 1 data](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft) · [this writeup as a web page](https://huggingface.co/spaces/olaphlol/invariantgym-writeup)
+- **Links:** [code](https://github.com/itsolaph/halo/tree/work/competition) · [adapter](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-smpo) · [preference pairs](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref) · [step 1 adapter](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-selfdistill) · [step 1 data](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft) · [eval logs](https://huggingface.co/datasets/olaphlol/invariantgym-eval-logs) · [this writeup as a web page](https://huggingface.co/spaces/olaphlol/invariantgym-writeup)
 
 Track: ft-gemma. Base model: `google/gemma-4-26B-A4B-it`. Trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo competition.
 
@@ -125,7 +125,7 @@ The eight lost third turns, the 152 mutants that survived every passing suite an
 
 ## For the judges, on one screen
 
-> **Serving and rerun requirement:** Serve and general-check this adapter with **thinking off** (`enable_thinking=false`), `--max-lora-rank 128`, and the pinned template (`configs/gemma4-reasoning-effort-12fac07e.jinja`). Run `eval.sh` in `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` (not the training image); outputs go outside the repo (`--out /tmp/...`).
+> **Serving and rerun requirement:** Pass `--default-chat-template-kwargs '{"enable_thinking": false}'` in the `vllm serve` command for **both the base model and the checkpoint** (alongside `--chat-template configs/gemma4-reasoning-effort-12fac07e.jinja --reasoning-parser gemma4`, plus `--enable-lora --max-lora-rank 128` for the adapter). `eval.sh` sets this flag automatically for both arms. Run `eval.sh` in `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` (not the training image); outputs go outside the repo (`--out /tmp/...`).
 
 | | |
 |---|---|
@@ -138,7 +138,7 @@ The eight lost third turns, the 152 mutants that survived every passing suite an
 | Against a frontier model | Not pre-registered. DeepSeek V4 Pro over an API, reasoning off, one decoding seed, same harness and grader. Fresh 194: 50.4% against 47.6%, no clear difference on templated contracts (+2.8, CI -5.4 to +11.2), with swings from +40 to -35 points by family. 75 real files: 20.5% against 11.3%, +9.3 (CI +1.3 to +17.9), so DeepSeek wins on real files. 7.6 cents per episode at API prices ([details](#a-frontier-model-in-the-same-harness)) |
 | Audits, after the fact | Not pre-registered, run on the stored rows ([Audits](#audits)). Averaged over the submitted run and its three retrains, step 2 is 9.1 points above the prompt (CI +3.1 to +15.0); on decoding seed 0 alone that interval crosses zero. The submitted run is the lowest of the four. Step 2's passing suites are no longer than the other arms'. On all but 2 of the 44 real contracts with no kill, no suite ever passed on the original contract |
 | General ability | Thinking off, within 0.8 points of base on IFEval, GSM8K, MMLU and BFCL; full MMLU 82.19% (base: 82.30% in an earlier run on other hardware) |
-| Serve it with | Thinking off (`chat_template_kwargs: {enable_thinking: false}`) and `--max-lora-rank 128`. With thinking on and a 32k budget it scores 67% on 100 IFEval and 100 GSM8K items against 89% and 88% for base. Step 1 failed the same way (see [General ability, more of it](#general-ability-more-of-it)) |
+| Serve it with | `--default-chat-template-kwargs '{"enable_thinking": false}'` in the `vllm serve` command for both base and checkpoint (set automatically by `eval.sh`), `--chat-template configs/gemma4-reasoning-effort-12fac07e.jinja`, and `--max-lora-rank 128` for the adapter. With thinking on (`enable_thinking=true`, 32,768 max tokens) it scores 67% on 100 IFEval and 100 GSM8K items against 89% and 88% for base. Step 1 failed the same way (see [General ability, more of it](#general-ability-more-of-it)) |
 | Read with care | Step 2 was chosen from three candidates on a 191-contract screen where its lead (+4.9) was not significant; only the fresh 194 count. The fresh runs used pip vLLM 0.32.0 with Halo's patches on a Colab GPU, not the Halo image. Step 1 showed no gain on 57 real OpenZeppelin and solmate files. Step 2's real-contract test was planned for that Colab setup too, but Colab had no GPU for seven and a half hours, so it ran on HF H200s in the Halo image; the switch was written into the plan before the run |
 
 The submitted adapter:
@@ -620,7 +620,7 @@ Platform note: like the step-1 follow-up, this ran on a Google Colab RTX PRO 600
 
 The plan asked for no regression on the full general check and for three retrains, on one H200. They ran on the same Colab setup as Gate 2A instead.
 
-General check, greedy, thinking off, same items as the step-1 check:
+General check, **thinking off** — exact settings: `vllm 0.32.0` with `--chat-template configs/gemma4-reasoning-effort-12fac07e.jinja --default-chat-template-kwargs '{"enable_thinking": false}' --reasoning-parser gemma4` (plus `--enable-lora --max-lora-rank 128` for step 2 / `64` for step 1), `temperature=0.0` (greedy), `seed=42`, per-request `chat_template_kwargs={"enable_thinking": false}`, `max_tokens=4096` (IFEval, GSM8K, BFCL) and `max_tokens=2048` (MMLU), same items as the step-1 check:
 
 | benchmark | items | base | step 1 | step 2 |
 |---|---|---|---|---|
@@ -631,7 +631,7 @@ General check, greedy, thinking off, same items as the step-1 check:
 
 The largest drop against base is 0.7 points, on IFEval. On the full MMLU test set (14,042 items) step 2 scores 82.19%. Base scored 82.30% and step 1 82.24% in the earlier full run, which was on HF Jobs, so the machine differs, but the gap is about a tenth of a point either way. Base and step 1 also come out up to a point different here than on that earlier H200 run (base MMLU 84.6% there, 83.6% here), so I only compare within this table. The plan did not put a number on "no regression". I read it with the screen's 2-point tolerance, and all four benchmarks are inside it.
 
-Thinking on, with a 32,768-token budget, on 100 IFEval and 100 GSM8K items:
+General check, **thinking on** — exact settings: same `vllm 0.32.0` server, template, and parser with `IGYM_THINKING=1` (`enable_thinking=true`), `temperature=0.0` (greedy), `seed=42`, `max_tokens=32768`, on 100 IFEval and 100 GSM8K items:
 
 | | IFEval strict | GSM8K |
 |---|---|---|
@@ -958,7 +958,7 @@ bash scripts/eval.sh --model base  --seed 0 --fresh 9200:9250 --system-extra pro
 bash scripts/eval.sh --model tuned --seed 0 --fresh 9300:9310 --out results/tuned_fresh
 ```
 
-`eval.sh` downloads pinned binaries with checked sha256 (forge 1.8.5, solc 0.8.28, Gambit 1.0.6), serves the model with vLLM using the pinned training-time chat template (`configs/gemma4-reasoning-effort-12fac07e.jinja`, git blob `0323ffdb`), and writes `summary.json`. `--model tuned` serves the step-2 adapter from `olaphlol/invariantgym-gemma4-26b-smpo`. It is rank 128, so vLLM needs `--max-lora-rank 128`. Settings: temperature 0.6, 16,384 max tokens, up to 3 turns, 24 mutants, thinking off.
+`eval.sh` downloads pinned binaries with checked sha256 (forge 1.8.5, solc 0.8.28, Gambit 1.0.6), serves the model with vLLM using `--default-chat-template-kwargs '{"enable_thinking": false}'` (for both base and checkpoint) and the pinned training-time chat template (`configs/gemma4-reasoning-effort-12fac07e.jinja`, git blob `0323ffdb`), and writes `summary.json`. `--model tuned` serves the step-2 adapter from `olaphlol/invariantgym-gemma4-26b-smpo`. It is rank 128, so vLLM needs `--max-lora-rank 128`. Settings: temperature 0.6, 16,384 max tokens, up to 3 turns, 24 mutants, thinking off.
 
 Rebuild step 1's training set from saved rollouts:
 
@@ -975,6 +975,12 @@ Or retrain straight from the published datasets, from the Halo repo root. `finet
 ```bash
 bash competition/invariantgym/scripts/train.sh      # step 1 alone
 bash competition/invariantgym/scripts/train_e2.sh   # step 2 on top of step 1: merge, one epoch of SMPO, stack into one rank-128 LoRA
+```
+
+Summary JSONs, pre-registrations, audit tables, and reproduction scripts are kept in Git under `competition/`. Bulky per-episode evaluation logs (`.jsonl` and `.log`) are hosted externally at [olaphlol/invariantgym-eval-logs](https://huggingface.co/datasets/olaphlol/invariantgym-eval-logs) to keep the repository well under the 100 MB history limit. To pull the raw logs locally before running the offline recompute scripts below:
+
+```bash
+hf download olaphlol/invariantgym-eval-logs --repo-type dataset --local-dir competition/
 ```
 
 Recompute every number in this writeup from the stored eval rows, on a CPU, offline:
@@ -1003,7 +1009,7 @@ python3 selfdistill/audit/stageF_audit.py    # audits: the real contracts with n
 python3 selfdistill/grader_audit.py      # reruns the grader audit (needs forge on PATH)
 ```
 
-The general check against any served model (vLLM on port 8000, adapter loaded as `tuned`):
+The general check against any served model — start `vllm serve` with `--default-chat-template-kwargs '{"enable_thinking": false}'` for **both** the base model and the checkpoint (with `--enable-lora --max-lora-rank 128 --lora-modules tuned=<adapter_dir>` for the adapter, plus `--chat-template configs/gemma4-reasoning-effort-12fac07e.jinja --reasoning-parser gemma4`), then run:
 
 ```bash
 cd competition/invariantgym
@@ -1019,6 +1025,7 @@ Artifacts:
 - Preference pairs, step 2: [olaphlol/invariantgym-smpo-pref](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref)
 - Training set, step 1: [olaphlol/invariantgym-selfdistill-sft](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft)
 - Raw rollout inputs for `build_pref_data.py`: [olaphlol/invariantgym-smpo-build-inputs](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-build-inputs) (separate repo so the training dataset revision stays frozen)
+- Per-episode evaluation logs (`.jsonl` / `.log`, moved out of Git history): [olaphlol/invariantgym-eval-logs](https://huggingface.co/datasets/olaphlol/invariantgym-eval-logs)
 - Interactive companion workbench (Lovable): [invariantgym-lab.lovable.app](https://invariantgym-lab.lovable.app) (source: [itsolaph/invariantgym-lab](https://github.com/itsolaph/invariantgym-lab), 1080p walkthrough: [demo.mp4](https://huggingface.co/spaces/olaphlol/invariantgym-writeup/resolve/main/demo.mp4))
 - Code: [itsolaph/halo, branch `work`, folder `competition/`](https://github.com/itsolaph/halo/tree/work/competition)
 

@@ -90,8 +90,11 @@ print(next(m for m in (8, 16, 32, 64, 128, 256, 512) if m >= r))" "$adir")
   # configs/gemma4-nothink-sft.jinja. Halo 474e08e5 opens past model turns with the closed channel too, a render
   # the adapters never saw in training, so the copy is pinned here (byte-identical, git blob 0323ffdb).
   template=${IGYM_CHAT_TEMPLATE:-$HERE/configs/gemma4-reasoning-effort-12fac07e.jinja}
+  think_val=false
+  [ "${IGYM_THINKING:-0}" = "1" ] && think_val=true
   vllm serve "$BASE" --port 8000 --tensor-parallel-size 1 --gpu-memory-utilization 0.85 --dtype auto \
     --moe-backend triton --enable-prefix-caching "${lora[@]}" --chat-template "$template" \
+    --default-chat-template-kwargs "{\"enable_thinking\": ${think_val}}" \
     --reasoning-parser gemma4 > "$out/vllm.log" 2>&1 &
   vpid=$!
   trap 'kill $vpid 2>/dev/null || true' EXIT
