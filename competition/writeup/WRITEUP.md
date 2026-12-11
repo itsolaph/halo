@@ -125,6 +125,8 @@ The eight lost third turns, the 152 mutants that survived every passing suite an
 
 ## For the judges, on one screen
 
+> **Serving and rerun requirement:** Serve and general-check this adapter with **thinking off** (`enable_thinking=false`), `--max-lora-rank 128`, and the pinned template (`configs/gemma4-reasoning-effort-12fac07e.jinja`). Run `eval.sh` in `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` (not the training image); outputs go outside the repo (`--out /tmp/...`).
+
 | | |
 |---|---|
 | What this is | An environment (InvariantGym: write a Foundry suite, get scored by mutation testing), a two-step recipe that trains Gemma 4 on its own graded attempts, and the LoRA that recipe produced |
@@ -1016,6 +1018,8 @@ Artifacts:
 - Adapter, step 1: [olaphlol/invariantgym-gemma4-26b-selfdistill](https://huggingface.co/olaphlol/invariantgym-gemma4-26b-selfdistill)
 - Preference pairs, step 2: [olaphlol/invariantgym-smpo-pref](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-pref)
 - Training set, step 1: [olaphlol/invariantgym-selfdistill-sft](https://huggingface.co/datasets/olaphlol/invariantgym-selfdistill-sft)
+- Raw rollout inputs for `build_pref_data.py`: [olaphlol/invariantgym-smpo-build-inputs](https://huggingface.co/datasets/olaphlol/invariantgym-smpo-build-inputs) (separate repo so the training dataset revision stays frozen)
+- Interactive companion workbench (Lovable): [invariantgym-lab.lovable.app](https://invariantgym-lab.lovable.app) (source: [itsolaph/invariantgym-lab](https://github.com/itsolaph/invariantgym-lab), 1080p walkthrough: [demo.mp4](https://huggingface.co/spaces/olaphlol/invariantgym-writeup/resolve/main/demo.mp4))
 - Code: [itsolaph/halo, branch `work`, folder `competition/`](https://github.com/itsolaph/halo/tree/work/competition)
 
 ## Third-party materials
@@ -1023,7 +1027,7 @@ Artifacts:
 | what | version | used for | license |
 |---|---|---|---|
 | google/gemma-4-26B-A4B-it | Hub release | base model, and author of every test suite in the training set | Apache-2.0 |
-| Halo | competition branch, base commit `12fac07`, images `hopper-1.3.0` and `vllm-0.32.0-1.3.0` | SFT, SMPO (`scripts/training/preference/smpo.py`), GRPO, serving | Halo License |
+| Halo | competition branch, base commit `d1828363` (pinned Gemma 4 chat template from `12fac07e`), images `hopper-1.3.0` and `vllm-0.32.0-1.3.0` | SFT, SMPO (`scripts/training/preference/smpo.py`), GRPO, serving | Halo License |
 | Foundry (forge) | 1.8.5 | compiling and running suites | MIT / Apache-2.0 |
 | solc | 0.8.28 | compiler | GPL-3.0 |
 | Gambit (Certora) | 1.0.6 | mutant generation | Apache-2.0 |
@@ -1045,5 +1049,5 @@ Artifacts:
 - **Nebius.** AI Cloud trained the released step-2 weights: one H200 VM running Halo's official images (`hopper-1.3.0` for training, `vllm-0.32.0-1.3.0` for serving) trained both step-2 candidates (E1 in 17 minutes, the step-1 merge in 3, and the submitted E2 adapter in 5) and ran the Gate 1 screen (about 77 minutes for four models on 191 contracts plus the 100-item general checks); total VM wall time was 2 hours 6 minutes before a watchdog deleted it and its disk. Two earlier spot GRPO pilots (8x H100 OOM, H200 preempted twice) produced no submitted weights. Token Factory ran Qwen3-30B-A3B as a second teacher and a small DeepSeek V4 Pro baseline on the real-bug targets.
 - **OpenRouter.** Qwen3-Coder teacher rollouts (4 samples on 200 training contracts), reference suites from Claude Sonnet 5.5 and DeepSeek V4 Pro for mutant calibration on the earlier curated pool, and the base-model probe that found the thinking-budget problem.
 - **Nous Inference API.** Served the post-hoc DeepSeek V4 Pro frontier benchmark across all 194 Gate 2A and 84 Stage F episodes (`inference-api.nousresearch.com/v1`). OpenRouter was configured as a backup fallback for the resumed 65 Gate 2A episodes and never fired.
-- **Lovable.** Built and published the public, no-login interactive companion workbench ([invariantgym-lab.lovable.app](https://invariantgym-lab.lovable.app), 37.4 credits used on Lovable Pro) so judges and Solidity engineers can inspect the results directly instead of reading static tables alone. It pairs a real-contract Gambit mutant diff card (`ERC165Checker.10`, `Ownable`, `draft/ERC7739Utils`), a searchable 278-contract Stage E + Stage F matrix explorer with live win/loss filtering and per-contract detail drawers, a side-by-side verbatim Solidity suite and 3-turn Foundry repair comparator across 8 worked examples, and an interactive prompt-token overhead calculator, hydrated from the verified public dataset bundle (`itsolaph/invariantgym` `demo/lovable_data.json`).
+- **Lovable.** Built and published the public, no-login interactive companion workbench ([invariantgym-lab.lovable.app](https://invariantgym-lab.lovable.app), 37.4 credits used on Lovable Pro) so judges and Solidity engineers can inspect the results directly instead of reading static tables alone. It pairs a real-contract Gambit mutant diff card (`ERC165Checker.10`, `Ownable`, `draft/ERC7739Utils`), a searchable 278-contract Stage E + Stage F matrix explorer with live win/loss filtering and per-contract detail drawers, a side-by-side verbatim Solidity suite and 3-turn Foundry repair comparator across 8 worked examples, and an interactive prompt-token overhead calculator, hydrated from the verified public dataset bundle (`itsolaph/invariantgym` `demo/lovable_data.json`), synced to public source repository [itsolaph/invariantgym-lab](https://github.com/itsolaph/invariantgym-lab) with a 1080p showcase clip at [demo.mp4](https://huggingface.co/spaces/olaphlol/invariantgym-writeup/resolve/main/demo.mp4).
 - **Google Colab.** A one-GPU smoke test of the environment with a 4B model before spending on H200s, plus the 3-hour Stage D1 fixed-grader follow-up (1,719 episodes on one RTX PRO 6000 with pip `vllm 0.32.0` and Halo's template/parser) and the 32k thinking test (D2). Step 2's later gates ran the same way: Gate 2A held one RTX PRO 6000 for about 7.4 hours, and Gate 2B (general check, the control rescoring, three retrains and their evals) about 7.5 hours in its final session, after three earlier sessions that failed in setup, training or serving. By the balance the runner logged at each start, that was about 90 compute units for Gate 2A and about 111 for Gate 2B including the failed sessions. Before that, about 32 units went on step-2 training attempts whose setup failed, which is why training moved to Nebius. The real-contract test was meant to run here too, but its runner never got a GPU: 604 requests refused over about seven and a half hours, so it moved to HF Jobs.

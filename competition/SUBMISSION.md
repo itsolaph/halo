@@ -9,7 +9,11 @@
 - Best-use tracks: white-circle, openrouter, nebius, lovable
 - Team lead: @itsolaph
 - Branch of the public fork that holds the final code: work
-- Interactive companion workbench (Lovable): https://invariantgym-lab.lovable.app (278 Stage E + Stage F contracts, 8 worked Solidity suite diffs, 37.4 Lovable Pro credits)
+- Interactive companion workbench (Lovable): https://invariantgym-lab.lovable.app (source repo: https://github.com/itsolaph/invariantgym-lab, 278 Stage E + Stage F contracts, 8 worked Solidity suite diffs, 37.4 Lovable Pro credits)
+- Demo video (1080p): https://huggingface.co/spaces/olaphlol/invariantgym-writeup/resolve/main/demo.mp4
+- Raw preference-builder inputs (`build_pref_data.py`): https://huggingface.co/datasets/olaphlol/invariantgym-smpo-build-inputs
+
+> **Serving and rerun requirement:** Serve and general-check this adapter with **thinking off** (`chat_template_kwargs: {"enable_thinking": false}`), `--max-lora-rank 128`, and the pinned Gemma 4 chat template (`competition/invariantgym/configs/gemma4-reasoning-effort-12fac07e.jinja`). Run `eval.sh` in the Halo vLLM image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` (not the training image). With thinking on at a 32,768-token cap, IFEval and GSM8K drop ~21-22 pp due to reasoning-budget exhaustion.
 
 ## What changed and why
 
@@ -46,9 +50,9 @@ The headline is Stage E: 194 new contracts from the four held-out families (gene
 ```bash
 cd competition/invariantgym
 # Default split (111 unseen_families contracts: 32.04 -> 55.19)
-bash scripts/eval.sh --model tuned --seed 0 --out results/tuned_s0
+bash scripts/eval.sh --model tuned --seed 0 --out /tmp/igym_tuned_s0
 # Exact Stage E headline replay (194 fresh contracts: 33.74 base, 42.04 prompted -> 47.61 tuned)
-bash scripts/eval.sh --model tuned --seed 0 --fresh 9200:9250 --out results/stageE_tuned_s0
+bash scripts/eval.sh --model tuned --seed 0 --fresh 9200:9250 --out /tmp/igym_stageE_tuned_s0
 ```
 
 - `--model tuned` pulls this adapter from the Hub and serves it with thinking off, `--max-lora-rank 128`, and the pinned training-time template (`configs/gemma4-reasoning-effort-12fac07e.jinja`).
